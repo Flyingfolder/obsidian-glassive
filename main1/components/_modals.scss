@@ -4,19 +4,25 @@
 
 
 
-.modal-container .modal  {
-    //出现时的动画
+
+.modal-container {
     --modal-padding: 16px;
     --modal-radius: 44px;
     --liquid-sidebar-accent-opacity: 80%;
 
+    .modal-bg {
+        animation: fade-in $anim-duration-slow ease-out forwards;
+    }
 
-    background-color: var(--background-secondary);
-    background-image: var(--liquid-sidebar-background-image);
-    corner-shape: squircle;
-    animation: 
-        fade-in $anim-duration-moderate ease-out none,
-        pop-in-subtle $anim-duration-moderate ease-out none;
+    .modal {
+        //出现时的动画
+        background-color: var(--background-secondary);
+        background-image: var(--liquid-sidebar-background-image);
+        corner-shape: squircle;
+        animation:
+            fade-in $anim-duration-moderate ease-out none,
+            pop-in-subtle $anim-duration-moderate ease-out none;
+    }
 }
 
 .modal {

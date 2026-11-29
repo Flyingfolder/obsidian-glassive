@@ -18,7 +18,7 @@ body {
   --table-header-color: var(--text-normal);
   --table-line-height: 20px; //var(--line-height-tight);
   --table-text-size: #{$font-size-small};                                     //*
-  --table-text-color: color-mix(in oklch, #{$text-normal} 70%, transparent);  //*
+  --table-text-color: color-mix(in oklch, #{$text-normal} 80%, transparent);  //*
 // 
 //   --table-column-min-width: 6ch;
 //   --table-column-max-width: none;

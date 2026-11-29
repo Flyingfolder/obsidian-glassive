@@ -30,6 +30,7 @@ body {
     border-radius: var(--menu-radius);
     corner-shape: squircle;
     border: var(--menu-border-width) solid var(--menu-border-color);
+    background-color: color-mix(in oklab, $background-primary 50%, transparent);
 
     .menu-scroll {
         padding: 4px;
