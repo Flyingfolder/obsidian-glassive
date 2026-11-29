@@ -274,6 +274,14 @@ settings:
         description.zh: 顶部标题栏使用毛玻璃效果；向上滚动内容时，内容会从标题栏后方模糊穿过。
         type: class-toggle
         default: true
+    -
+        id: glassive-reading-view-card
+        title: Reading view card
+        title.zh: 卡片式阅读视图
+        description: Show the reading view as a rounded card with a soft shadow and generous padding. Requires Readable line length (Reduce line width) to be enabled.
+        description.zh: 让阅读视图以圆角卡片的形式呈现，带柔和投影与更大留白。需要开启「缩减栏宽」（可读行宽）才会生效。
+        type: class-toggle
+        default: false
 
     -
         id: animation
@@ -4096,6 +4104,9 @@ body {
   background-color: unset;
   padding: unset;
   margin-bottom: 20px;
+  position: sticky;
+  z-index: 1;
+  top: 0;
 }
 
 *:has(> div > div > .style-settings-import) > .setting-item:first-child .setting-item-name {
@@ -4468,23 +4479,31 @@ body {
   background-color: color-mix(in oklch, var(--mono-100) 12%, transparent);
 }
 
-.workspace-leaf-content[data-type="markdown"] .markdown-preview-view.markdown-rendered {
+body.glassive-reading-view-card .workspace-leaf-content[data-type="markdown"] .markdown-preview-view.markdown-rendered {
   animation: move-up-far var(--anim-duration-slow) ease, fade-in var(--anim-duration-slow) ease-in;
 }
 
-.workspace-leaf-content[data-type="markdown"] .markdown-preview-view.markdown-rendered.is-readable-line-width {
-  padding-top: 40px;
-}
-
-.workspace-leaf-content[data-type="markdown"] .markdown-preview-view.markdown-rendered.is-readable-line-width .markdown-preview-sizer.markdown-preview-section {
-  box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%);
-  padding: 60px 60px 0;
+body.glassive-reading-view-card .workspace-leaf-content[data-type="markdown"] .markdown-preview-view.markdown-rendered.is-readable-line-width .markdown-preview-sizer.markdown-preview-section {
   max-width: 860px;
   border-radius: 80px;
   corner-shape: squircle;
+  transition: box-shadow var(--anim-duration-fast), padding var(--anim-duration-fast) ease;
+  box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%);
+  padding: 60px 60px 0;
 }
 
-.theme-dark .workspace-leaf-content[data-type="markdown"] .markdown-preview-view.markdown-rendered.is-readable-line-width .markdown-preview-sizer.markdown-preview-section {
+@container workspace-tab-container (width < 700px) {
+  body.glassive-reading-view-card .workspace-leaf-content[data-type="markdown"] .markdown-preview-view.markdown-rendered.is-readable-line-width .markdown-preview-sizer.markdown-preview-section {
+    padding: 0;
+    box-shadow: none;
+  }
+}
+
+body.theme-light.glassive-reading-view-card .workspace-leaf-content[data-type="markdown"] .markdown-preview-view.markdown-rendered.is-readable-line-width .markdown-preview-sizer.markdown-preview-section {
+  background-color: var(--background-primary);
+}
+
+body.theme-dark.glassive-reading-view-card .workspace-leaf-content[data-type="markdown"] .markdown-preview-view.markdown-rendered.is-readable-line-width .markdown-preview-sizer.markdown-preview-section {
   background-color: var(--color-base-30);
 }
 
@@ -6461,6 +6480,27 @@ body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .wor
   border-radius: 99px;
   padding: 4px 8px;
   corner-shape: unset;
+}
+
+.view-actions .view-action:has(> .lucide-edit-3) {
+  background-color: var(--color-accent-1);
+}
+
+.view-actions .view-action:has(> .lucide-edit-3) svg.svg-icon > * {
+  display: none;
+}
+
+.view-actions .view-action:has(> .lucide-edit-3) svg.svg-icon {
+  opacity: 1;
+  background-color: var(--text-on-accent);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2724%27 height=%2724%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 7v14%27/%3E%3Cpath d=%27M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z%27/%3E%3C/svg%3E");
+          mask-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2724%27 height=%2724%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 7v14%27/%3E%3Cpath d=%27M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z%27/%3E%3C/svg%3E");
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+          mask-position: center;
+  -webkit-mask-size: contain;
+          mask-size: contain;
 }
 
 body {

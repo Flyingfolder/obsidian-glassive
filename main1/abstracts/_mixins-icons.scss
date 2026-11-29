@@ -1,0 +1,17 @@
+// 图标替换 ------------------------------------------------------------
+// 把 svg.svg-icon 内部的原有 Lucide 图形隐藏，再用 $mask 作为遮罩重绘。
+// 遮罩只取 alpha 通道，最终颜色交给 background-color。
+//
+// $mask   传 url("data:image/svg+xml,...")，SVG 内部 stroke 用 black 即可。
+// $color  图标颜色，默认跟随 currentColor；放在强调色背景上时传 var(--text-on-accent)。
+@mixin replace-svg-icon($mask, $color: currentColor) {
+    & > * {display: none;}
+
+    // opacity 拉满，避免 Obsidian 未激活图标的半透明状态影响最终颜色
+    opacity: 1;
+    background-color: $color;
+    mask-image: $mask;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+}

@@ -35,6 +35,9 @@
     background-color: unset;
     padding: unset;
     margin-bottom: 20px;
+    position: sticky;
+    z-index: 1;
+    top: 0;
 
     .setting-item-name {
         overflow: visible

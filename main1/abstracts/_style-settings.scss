@@ -105,6 +105,14 @@ settings:
         description.zh: 顶部标题栏使用毛玻璃效果；向上滚动内容时，内容会从标题栏后方模糊穿过。
         type: class-toggle
         default: true
+    -
+        id: glassive-reading-view-card
+        title: Reading view card
+        title.zh: 卡片式阅读视图
+        description: Show the reading view as a rounded card with a soft shadow and generous padding. Requires Readable line length (Reduce line width) to be enabled.
+        description.zh: 让阅读视图以圆角卡片的形式呈现，带柔和投影与更大留白。需要开启「缩减栏宽」（可读行宽）才会生效。
+        type: class-toggle
+        default: false
 
     -
         id: animation

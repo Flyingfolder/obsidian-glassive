@@ -4,30 +4,52 @@
 @use '../abstracts' as *;
 
 
-.workspace-leaf-content[data-type="markdown"] .markdown-preview-view.markdown-rendered {
-    animation: 
-        move-up-far $anim-duration-slow ease,
-        fade-in $anim-duration-slow ease-in;
+// 卡片式阅读视图
+// 由 Style Settings 里的 `glassive-reading-view-card` 开关控制，默认关闭。
+body.glassive-reading-view-card {
+    .workspace-leaf-content[data-type="markdown"] .markdown-preview-view.markdown-rendered {
+        animation:
+            move-up-far $anim-duration-slow ease,
+            fade-in $anim-duration-slow ease-in;
 
+        &.is-readable-line-width {
+            .markdown-preview-sizer.markdown-preview-section {
+                max-width: 860px;
+                border-radius: 80px;
+                corner-shape: squircle;
+                transition:
+                    box-shadow $anim-duration-fast,
+                    padding $anim-duration-fast ease;
+                box-shadow: $shadow-raised-control-item;
+                padding: 60px 60px 0;
 
-    &.is-readable-line-width {
-        padding-top: 40px;
+                // 窄 tab 下不再保留卡片感的留白与投影，正文直接贴边。
+                @container #{$query-container-workspace-tab-container} (width < 700px) {
+                    padding: 0;
+                    box-shadow: none;
+                }
+            }
+        }
+    }
+}
 
-        .markdown-preview-sizer.markdown-preview-section {
-            box-shadow: $shadow-raised-control-item;
-            padding: 60px 60px 0;
-            max-width: 860px;
-            border-radius: 80px;
-            corner-shape: squircle;
+// 卡片底色。主题类和开关类都挂在 body 上，只能把 body 类放在 `&` 前面；
+// 作用域与上面的卡片保持一致，避免 popover、嵌入笔记里的 sizer 也被染色。
+.workspace-leaf-content[data-type="markdown"] .markdown-preview-view.markdown-rendered.is-readable-line-width {
+    .markdown-preview-sizer.markdown-preview-section {
+        body.theme-light.glassive-reading-view-card & {
+            background-color: $background-primary;
+        }
 
-
-            .theme-dark & {background-color: var(--color-base-30);}
+        body.theme-dark.glassive-reading-view-card & {
+            background-color: var(--color-base-30);
         }
     }
 }
 
 
+// 所有阅读视图通用：轻微淡入，不受开关影响。
 .markdown-preview-view.markdown-rendered {
-    animation: 
+    animation:
         fade-in-partial $anim-duration-fast ease-in;
 }
