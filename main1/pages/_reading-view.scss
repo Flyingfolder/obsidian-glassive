@@ -14,11 +14,12 @@
         padding-top: 40px;
 
         .markdown-preview-sizer.markdown-preview-section {
-            box-shadow: var(--shadow-card-mini);
-            padding: 60px;
+            box-shadow: $shadow-raised-control-item;
+            padding: 60px 60px 0;
             max-width: 860px;
             border-radius: 80px;
             corner-shape: squircle;
+
 
             .theme-dark & {background-color: var(--color-base-30);}
         }

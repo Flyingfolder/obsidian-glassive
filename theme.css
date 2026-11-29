@@ -349,6 +349,11 @@ body {
   container-name: left-split;
 }
 
+.workspace-tab-container {
+  container-type: inline-size;
+  container-name: workspace-tab-container;
+}
+
 body {
   --input-corner-shape: squircle;
 }
@@ -4472,8 +4477,8 @@ body {
 }
 
 .workspace-leaf-content[data-type="markdown"] .markdown-preview-view.markdown-rendered.is-readable-line-width .markdown-preview-sizer.markdown-preview-section {
-  box-shadow: var(--shadow-card-mini);
-  padding: 60px;
+  box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%);
+  padding: 60px 60px 0;
   max-width: 860px;
   border-radius: 80px;
   corner-shape: squircle;

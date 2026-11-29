@@ -9,3 +9,11 @@
     container-type: inline-size;
     container-name: $query-container-left-split;
 }
+
+// .nav-header 所在的 tab 容器，作为 @container 的查询容器。
+// inline-size：只测量宽度，不测量高度（比 size 更轻，也不会塌高）。
+// 命名后查询用 @container workspace-tab-container (...)，避免与本主题/核心的匿名容器串味。
+.workspace-tab-container {
+    container-type: inline-size;
+    container-name: $query-container-workspace-tab-container;
+}
