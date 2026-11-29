@@ -1,0 +1,11 @@
+@use '../abstracts' as *;
+
+// ── 查询容器声明 ────────────────────────────────────────────────
+// 全站 container-type / container-name 的唯一声明处。
+// 这里只建立尺寸测量上下文，不写任何视觉样式；
+// 具体的 @container 查询留在组件文件里就近维护（和 @media 同一原则）。
+
+.workspace-split.mod-left-split {
+    container-type: inline-size;
+    container-name: $query-container-left-split;
+}

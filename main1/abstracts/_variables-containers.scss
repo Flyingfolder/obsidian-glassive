@@ -1,0 +1,8 @@
+
+// ── 查询容器 token ──────────────────────────────────────────────
+// 这里只保存名字，不产出任何 CSS。
+//   声明 → layout/_containers.scss（container-type / container-name）
+//   查询 → 各自的组件文件里：@container #{$token} (width > 280px) { … }
+// 注意 at-rule 的 prelude 需要插值 #{$token}，声明里则直接写 $token。
+
+$query-container-left-split: left-split;

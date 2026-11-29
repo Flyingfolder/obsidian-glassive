@@ -12,7 +12,10 @@
 @use 'main1/base/color'; // 目前为空
 @use 'main1/base/font';
 
-// 3. Components — 可复用组件
+// 3. Layout — 布局层（查询容器声明）
+@use 'main1/layout/containers';
+
+// 4. Components — 可复用组件
 
 @use 'main1/components/buttons';
 @use 'main1/components/embed';
@@ -34,14 +37,14 @@
 @use 'main1/components/tooltips';
 @use 'main1/components/vault-profile';
 
-// 4. Editor — 编辑区（阅读/源码模式）样式
+// 5. Editor — 编辑区（阅读/源码模式）样式
 @use 'main1/editor/basic';
 @use 'main1/editor/callouts';
 @use 'main1/editor/find-and-replace';
 @use 'main1/editor/tables';
 @use 'main1/editor/links';
 
-// // 5. Pages — 页面级样式
+// // 6. Pages — 页面级样式
 @use 'main1/pages/base/base-basic';
 @use 'main1/pages/base/base-menus';
 @use 'main1/pages/base/base-menus-toolbar';
@@ -84,14 +87,14 @@
 @use 'main1/pages/modal-rename-file';
 
 
-// 6. Plugins — 插件专属样式
+// 7. Plugins — 插件专属样式
 @use 'main1/plugins/another-callout-suggestions';
 @use 'main1/plugins/better-export-pdf';
 @use 'main1/plugins/excalidraw';
 @use 'main1/plugins/oh-my-claudian';
 @use 'main1/plugins/menu-hider';
 
-// 7. Themes — 主题级覆盖
+// 8. Themes — 主题级覆盖
 @use 'main1/themes/sidebar-bg';
 @use 'main1/themes/liquid-variables';
 @use 'main1/themes/accent-color';

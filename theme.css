@@ -115,7 +115,7 @@ body {
 
 @keyframes pop-in-subtle {
   0% {
-    scale: 0.97;
+    scale: 0.96;
   }
 
   50% {
@@ -344,6 +344,11 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.workspace-split.mod-left-split {
+  container-type: inline-size;
+  container-name: left-split;
+}
+
 body {
   --input-corner-shape: squircle;
 }
@@ -533,6 +538,7 @@ body {
   border-radius: var(--menu-radius);
   corner-shape: squircle;
   border: var(--menu-border-width) solid var(--menu-border-color);
+  background-color: color-mix(in oklab, var(--background-primary) 50%, transparent);
 }
 
 .menu .menu-scroll {
@@ -625,11 +631,17 @@ body {
   color: var(--text-on-accent);
 }
 
-.modal-container .modal {
+.modal-container {
   --modal-padding: 16px;
   --modal-radius: 44px;
   --liquid-sidebar-accent-opacity: 80%;
+}
 
+.modal-container .modal-bg {
+  animation: fade-in var(--anim-duration-slow) ease-out forwards;
+}
+
+.modal-container .modal {
   background-color: var(--background-secondary);
   background-image: var(--liquid-sidebar-background-image);
   corner-shape: squircle;
@@ -1481,11 +1493,6 @@ body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-tabs:last-chi
   padding-bottom: 64px;
 }
 
-.workspace-split.mod-left-split {
-  container-type: inline-size;
-  container-name: left-split;
-}
-
 @container left-split (width > 280px) {
   body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher {
     box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
@@ -1643,7 +1650,7 @@ body {
   --table-header-color: var(--text-normal);
   --table-line-height: 20px;
   --table-text-size: 14px;
-  --table-text-color: color-mix(in oklch, var(--color-base-100) 70%, transparent);
+  --table-text-color: color-mix(in oklch, var(--color-base-100) 80%, transparent);
   --table-column-first-border-width: 0;
   --table-column-last-border-width: 0;
   --table-row-background-hover: var(--table-background);
