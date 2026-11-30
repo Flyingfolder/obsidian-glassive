@@ -12,6 +12,8 @@
 }
 
 .community-modal-details {
+    position: relative;
+
     .setting-page-titlebar {
         position: absolute;
         top: 0;
@@ -220,11 +222,6 @@
 // 右侧的界面 ----------------------------------------------
 
 .community-modal-details {
-    position: relative;
-    border: unset;
-
-
-
     .community-modal-meta {
         background-color: var(--card-background);
         padding: 20px 20px 20px;

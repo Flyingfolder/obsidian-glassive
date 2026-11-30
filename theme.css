@@ -5084,6 +5084,10 @@ body.theme-dark.glassive-reading-view-card .workspace-leaf-content[data-type="ma
   background-image: unset;
 }
 
+.community-modal-details {
+  position: relative;
+}
+
 .community-modal-details .setting-page-titlebar {
   position: absolute;
   top: 0;
@@ -5419,11 +5423,6 @@ body.theme-dark.glassive-reading-view-card .workspace-leaf-content[data-type="ma
 .modal.mod-community-modal .modal-sidebar:has(+ .community-modal-details) .community-modal-search + .setting-item.mod-toggle {
   height: 24px;
   margin: 12px 0 0;
-}
-
-.community-modal-details {
-  position: relative;
-  border: unset;
 }
 
 .community-modal-details .community-modal-meta {
@@ -6360,24 +6359,24 @@ body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top {
   --height-tab-header-cover: calc(var(--header-height) + 35px);
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-tab-container:has(.workspace-leaf:not([style*="display: none"]) > [data-type="markdown"]) {
+body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-tab-container .workspace-leaf:not([style*="display: none"]):has(> [data-type="markdown"]) {
   --height-document-search-container: 45px;
   --height-document-search-container-mod-replace: 81px;
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-tab-container:has(.workspace-leaf:not([style*="display: none"]) > [data-type="markdown"]):has(.document-search-container) {
+body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-tab-container .workspace-leaf:not([style*="display: none"]):has(> [data-type="markdown"]):has(.document-search-container) {
   --height-tab-header-cover: calc(var(--header-height) + 35px + var(--height-document-search-container));
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-tab-container:has(.workspace-leaf:not([style*="display: none"]) > [data-type="markdown"]):has(.document-search-container.mod-replace-mode) {
+body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-tab-container .workspace-leaf:not([style*="display: none"]):has(> [data-type="markdown"]):has(.document-search-container.mod-replace-mode) {
   --height-tab-header-cover: calc(var(--header-height) + 35px + var(--height-document-search-container-mod-replace));
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-tab-container:has(.workspace-leaf:not([style*="display: none"]) > [data-type="markdown"]) {
+body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-tab-container .workspace-leaf:not([style*="display: none"]):has(> [data-type="markdown"]) {
   margin-top: -40px;
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-tab-container:has(.workspace-leaf:not([style*="display: none"]) > [data-type="markdown"]) .workspace-leaf-content[data-type="markdown"]::before {
+body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-tab-container .workspace-leaf:not([style*="display: none"]):has(> [data-type="markdown"]) .workspace-leaf-content[data-type="markdown"]::before {
   content: "";
   display: block;
   position: absolute;
@@ -6391,7 +6390,7 @@ body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .wor
           backdrop-filter: blur(4px) var(--backgrop-filter-brightness-tab-header);
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-tab-container:has(.workspace-leaf:not([style*="display: none"]) > [data-type="markdown"]) .workspace-leaf-content[data-type="markdown"] .view-header {
+body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-tab-container .workspace-leaf:not([style*="display: none"]):has(> [data-type="markdown"]) .workspace-leaf-content[data-type="markdown"] .view-header {
   position: absolute;
   top: 40px;
   width: 100%;
@@ -6399,14 +6398,14 @@ body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .wor
   --top-header-bg: transparent;
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-tab-container:has(.workspace-leaf:not([style*="display: none"]) > [data-type="markdown"]) .workspace-leaf-content[data-type="markdown"] .document-search-container {
+body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-tab-container .workspace-leaf:not([style*="display: none"]):has(> [data-type="markdown"]) .workspace-leaf-content[data-type="markdown"] .document-search-container {
   position: relative;
   top: 75px;
   background-color: transparent;
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-tab-container:has(.workspace-leaf:not([style*="display: none"]) > [data-type="markdown"]) .workspace-leaf-content[data-type="markdown"] .view-content > .markdown-reading-view .markdown-preview-view,
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-tab-container:has(.workspace-leaf:not([style*="display: none"]) > [data-type="markdown"]) .workspace-leaf-content[data-type="markdown"] .view-content > .node-insert-event > div > .cm-scroller {
+body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-tab-container .workspace-leaf:not([style*="display: none"]):has(> [data-type="markdown"]) .workspace-leaf-content[data-type="markdown"] .view-content > .markdown-reading-view .markdown-preview-view,
+body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-tab-container .workspace-leaf:not([style*="display: none"]):has(> [data-type="markdown"]) .workspace-leaf-content[data-type="markdown"] .view-content > .node-insert-event > div > .cm-scroller {
   padding-top: 107px;
 }
 
