@@ -49,7 +49,7 @@ body.glassive-view-header {
 .workspace-split.mod-root .workspace-tabs.mod-top {
     --height-tab-header-cover: calc(var(--header-height) + 35px);
 
-    .workspace-tab-container .workspace-leaf:not([style*="display: none"]):has(>[data-type="markdown"]) {
+    .workspace-tab-container:has(.workspace-leaf:not([style*="display: none"])>[data-type="markdown"]) {
         --height-document-search-container: 45px;
         --height-document-search-container-mod-replace: 81px;
 
