@@ -3,7 +3,7 @@
 
 
 body {
-    --tab-and-view-header--height: calc( var(--header-height) + 35px);
+    --tab-and-view-header-height: calc( var(--header-height) + 35px);
 }
 
 .workspace-split.mod-sidedock > * .workspace-leaf-resize-handle  {
@@ -51,7 +51,7 @@ body {
     bottom: 0;
     // top: calc( var(--header-height) * 2);
     width: var(--divider-width-hover);
-    height: calc(var(--divider-vertical-height) - var(--tab-and-view-header--height));
+    height: calc(var(--divider-vertical-height) - var(--tab-and-view-header-height));
 }
 
 

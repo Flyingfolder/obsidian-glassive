@@ -45,7 +45,11 @@
 @use 'main1/editor/links';
 @use 'main1/editor/mermaid';
 
+
+
 // // 6. Pages — 页面级样式
+
+// base
 @use 'main1/pages/base/base-basic';
 @use 'main1/pages/base/base-menus';
 @use 'main1/pages/base/base-menus-toolbar';
@@ -56,7 +60,8 @@
 @use 'main1/pages/base/base-view-table';
 @use 'main1/pages/base/base-view-kanban';
 @use 'main1/pages/base/base-view-card';
-// 
+
+// core plugin
 @use 'main1/pages/corePlugin-canvas-UI';
 @use 'main1/pages/corePlugin-canvas';
 @use 'main1/pages/corePlugin-fileRecovery';
@@ -76,9 +81,9 @@
 // @use 'main1/pages/plugin-modalForm-newform_header';      //有问题，容易导致css动画卡顿
 // @use 'main1/pages/plugin-modalForm-newform_static';      //有问题，容易导致css动画卡顿
 // @use 'main1/pages/plugin-modalForm-newform_template';    //有问题，容易导致css动画卡顿
-// @use 'main1/pages/plugin-pdf-plus';
 
-// @use 'main1/pages/plugin-quickAdd-others';
+
+
 @use 'main1/pages/plugin-quickAdd-setting-page';
 // @use 'main1/pages/plugin-quickAdd-templatesbuilder';
 

@@ -669,7 +669,7 @@ body {
   inset: 8px 8px auto auto;
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
   border: unset;
-  padding: 3px;
+  padding: 4px;
   margin: unset;
   border-radius: 99px;
   corner-shape: unset;
@@ -689,13 +689,12 @@ body {
 }
 
 .modal .modal-header-button {
-  width: 32px;
   height: 100%;
   max-height: 32px;
 }
 
 .modal .modal-header-button svg.svg-icon {
-  --icon-size: 18px;
+  --icon-size: 16px;
   --icon-stroke: 1.7px;
 
   filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100)/100%));
@@ -816,7 +815,7 @@ body {
 .modal-setting-titlebar button {
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
   border: unset;
-  padding: 3px;
+  padding: 4px;
   margin: unset;
   border-radius: 99px;
   corner-shape: unset;
@@ -836,13 +835,12 @@ body {
 }
 
 .modal-setting-titlebar button {
-  width: 32px;
   height: 100%;
   max-height: 32px;
 }
 
 .modal-setting-titlebar button svg.svg-icon {
-  --icon-size: 18px;
+  --icon-size: 16px;
   --icon-stroke: 1.7px;
 
   filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100)/100%));
@@ -873,7 +871,7 @@ body {
 .modal-setting-titlebar button.clickable-icon {
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
   border: unset;
-  padding: 3px;
+  padding: 4px;
   margin: unset;
   border-radius: 99px;
   corner-shape: unset;
@@ -893,13 +891,12 @@ body {
 }
 
 .modal-setting-titlebar button.clickable-icon {
-  width: 32px;
   height: 100%;
   max-height: 32px;
 }
 
 .modal-setting-titlebar button.clickable-icon svg.svg-icon {
-  --icon-size: 18px;
+  --icon-size: 16px;
   --icon-stroke: 1.7px;
 
   filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100)/100%));
@@ -1442,8 +1439,7 @@ body {
 .tooltip {
   --background-modifier-message: rgb(255,255,255 / 20%);
 
-  box-shadow: 0 1px 15px rgb(0 0 0 / 10.5%), 0 4px 27px rgb(0 0 0 / 8.4%);
-  box-shadow: var(shadow-s);
+  box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%);
   background: var(--glassive-control-background);
   -webkit-backdrop-filter: blur(4px) brightness(1.1);
           backdrop-filter: blur(4px) brightness(1.1);
@@ -1510,7 +1506,7 @@ body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-tabs:last-chi
   body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher {
     box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
     border: unset;
-    padding: 3px;
+    padding: 4px;
     margin: unset;
     border-radius: 99px;
     corner-shape: unset;
@@ -1530,13 +1526,12 @@ body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-tabs:last-chi
   }
 
   body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher {
-    width: 32px;
     height: 100%;
     max-height: 32px;
   }
 
   body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher svg.svg-icon {
-    --icon-size: 18px;
+    --icon-size: 16px;
     --icon-stroke: 1.7px;
 
     filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100)/100%));
@@ -1796,6 +1791,36 @@ body {
   background-position: right 0 top 0.15em;
   background-size: 0.7em;
   padding-inline-end: 0.8em;
+}
+
+body {
+  --menu-scroll-mask: var(--scroll-mask-small);
+  --mermaid-background: var(--background-primary);
+  --mermaid-text-color: var(--text-normal);
+  --mermaid-muted-color: var(--text-muted);
+  --mermaid-line-color: var(--text-muted);
+  --mermaid-surface: var(--background-secondary);
+  --mermaid-surface-alt: var(--background-primary-alt);
+  --mermaid-border-color: var(--background-modifier-border-hover);
+  --mermaid-accent: var(--interactive-accent);
+  --mermaid-critical: var(--color-red);
+  --mermaid-error: var(--text-error);
+  --mermaid-radius: var(--radius-l);
+  --mermaid-title-weight: var(--font-semibold);
+  --mermaid-heading-weight: var(--font-semibold);
+  --mermaid-bold-weight: var(--bold-weight);
+  --mermaid-color-1: var(--color-blue);
+  --mermaid-color-2: var(--color-orange);
+  --mermaid-color-3: var(--color-green);
+  --mermaid-color-4: var(--color-red);
+  --mermaid-color-5: var(--color-cyan);
+  --mermaid-color-6: var(--color-yellow);
+  --mermaid-color-7: var(--color-purple);
+  --mermaid-color-8: var(--color-pink);
+}
+
+.pele-node {
+  box-shadow: 0 1.8px 7.3px rgb(0 0 0 / 5.1%), 0 8px 35.7px rgb(0 0 0 / 14.2%), 0 20px 60px rgb(0 0 0 / 20%);
 }
 
 body {
@@ -2324,7 +2349,7 @@ body {
 .workspace-leaf-content[data-type="bases"] .bases-toolbar .bases-toolbar-item:not(.bases-toolbar-result-count) .text-icon-button {
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
   border: unset;
-  padding: 3px;
+  padding: 4px;
   margin: unset;
   border-radius: 99px;
   corner-shape: unset;
@@ -2344,13 +2369,12 @@ body {
 }
 
 .workspace-leaf-content[data-type="bases"] .bases-toolbar .bases-toolbar-item:not(.bases-toolbar-result-count) .text-icon-button {
-  width: 32px;
   height: 100%;
   max-height: 32px;
 }
 
 .workspace-leaf-content[data-type="bases"] .bases-toolbar .bases-toolbar-item:not(.bases-toolbar-result-count) .text-icon-button svg.svg-icon {
-  --icon-size: 18px;
+  --icon-size: 16px;
   --icon-stroke: 1.7px;
 
   filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100)/100%));
@@ -2379,7 +2403,7 @@ body {
 
   --icon-color-hover: var(--text-normal);
 
-  padding: 0 3px;
+  padding: 0 4px;
   gap: 0;
 }
 
@@ -2460,7 +2484,7 @@ body {
 .bases-search-row:has(~ [data-view-type="cards"]) {
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
   border: unset;
-  padding: 3px;
+  padding: 4px;
   margin: unset;
   border-radius: 99px;
   corner-shape: unset;
@@ -2483,14 +2507,13 @@ body {
 
 .bases-search-row:has(~ [data-view-type="list"]),
 .bases-search-row:has(~ [data-view-type="cards"]) {
-  width: 32px;
   height: 100%;
   max-height: 32px;
 }
 
 .bases-search-row:has(~ [data-view-type="list"]) svg.svg-icon,
 .bases-search-row:has(~ [data-view-type="cards"]) svg.svg-icon {
-  --icon-size: 18px;
+  --icon-size: 16px;
   --icon-stroke: 1.7px;
 
   filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100)/100%));
@@ -2881,7 +2904,7 @@ body {
 .bases-kanban-placeholder .text-icon-button.mod-pill {
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
   border: unset;
-  padding: 3px;
+  padding: 4px;
   margin: unset;
   border-radius: 99px;
   corner-shape: unset;
@@ -2901,13 +2924,12 @@ body {
 }
 
 .bases-kanban-placeholder .text-icon-button.mod-pill {
-  width: 32px;
   height: 100%;
   max-height: 32px;
 }
 
 .bases-kanban-placeholder .text-icon-button.mod-pill svg.svg-icon {
-  --icon-size: 18px;
+  --icon-size: 16px;
   --icon-stroke: 1.7px;
 
   filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100)/100%));
@@ -3025,7 +3047,7 @@ body {
 .canvas-controls .canvas-control-group {
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
   border: unset;
-  padding: 3px;
+  padding: 4px;
   margin: unset;
   border-radius: 99px;
   corner-shape: unset;
@@ -3045,13 +3067,12 @@ body {
 }
 
 .canvas-controls .canvas-control-group {
-  width: 32px;
   height: 100%;
   max-height: 32px;
 }
 
 .canvas-controls .canvas-control-group svg.svg-icon {
-  --icon-size: 18px;
+  --icon-size: 16px;
   --icon-stroke: 1.7px;
 
   filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100)/100%));
@@ -3066,7 +3087,7 @@ body {
 .canvas-controls .canvas-control-group > :is(div) {
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
   border: unset;
-  padding: 3px;
+  padding: 4px;
   margin: unset;
   border-radius: 99px;
   corner-shape: unset;
@@ -3086,13 +3107,12 @@ body {
 }
 
 .canvas-controls .canvas-control-group > :is(div) {
-  width: 32px;
   height: 100%;
   max-height: 32px;
 }
 
 .canvas-controls .canvas-control-group > :is(div) svg.svg-icon {
-  --icon-size: 18px;
+  --icon-size: 16px;
   --icon-stroke: 1.7px;
 
   filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100)/100%));
@@ -3136,7 +3156,7 @@ body {
   transform: translateX(-50%);
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
   border: unset;
-  padding: 3px;
+  padding: 4px;
   margin: unset;
   border-radius: 99px;
   corner-shape: unset;
@@ -3156,13 +3176,12 @@ body {
 }
 
 .canvas-wrapper .canvas-card-menu {
-  width: 32px;
   height: 100%;
   max-height: 32px;
 }
 
 .canvas-wrapper .canvas-card-menu svg.svg-icon {
-  --icon-size: 18px;
+  --icon-size: 16px;
   --icon-stroke: 1.7px;
 
   filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100)/100%));
@@ -3177,7 +3196,7 @@ body {
 .canvas-wrapper .canvas-card-menu > :is(div) {
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
   border: unset;
-  padding: 3px;
+  padding: 4px;
   margin: unset;
   border-radius: 99px;
   corner-shape: unset;
@@ -3197,13 +3216,12 @@ body {
 }
 
 .canvas-wrapper .canvas-card-menu > :is(div) {
-  width: 32px;
   height: 100%;
   max-height: 32px;
 }
 
 .canvas-wrapper .canvas-card-menu > :is(div) svg.svg-icon {
-  --icon-size: 18px;
+  --icon-size: 16px;
   --icon-stroke: 1.7px;
 
   filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100)/100%));
@@ -3261,7 +3279,7 @@ body {
 .canvas-menu-container :is(.canvas-menu, .canvas-submenu) {
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
   border: unset;
-  padding: 3px;
+  padding: 4px;
   margin: unset;
   border-radius: 99px;
   corner-shape: unset;
@@ -3281,13 +3299,12 @@ body {
 }
 
 .canvas-menu-container :is(.canvas-menu, .canvas-submenu) {
-  width: 32px;
   height: 100%;
   max-height: 32px;
 }
 
 .canvas-menu-container :is(.canvas-menu, .canvas-submenu) svg.svg-icon {
-  --icon-size: 18px;
+  --icon-size: 16px;
   --icon-stroke: 1.7px;
 
   filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100)/100%));
@@ -3302,7 +3319,7 @@ body {
 .canvas-menu-container :is(.canvas-menu, .canvas-submenu) > :is(button) {
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
   border: unset;
-  padding: 3px;
+  padding: 4px;
   margin: unset;
   border-radius: 99px;
   corner-shape: unset;
@@ -3322,13 +3339,12 @@ body {
 }
 
 .canvas-menu-container :is(.canvas-menu, .canvas-submenu) > :is(button) {
-  width: 32px;
   height: 100%;
   max-height: 32px;
 }
 
 .canvas-menu-container :is(.canvas-menu, .canvas-submenu) > :is(button) svg.svg-icon {
-  --icon-size: 18px;
+  --icon-size: 16px;
   --icon-stroke: 1.7px;
 
   filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100)/100%));
@@ -3535,7 +3551,7 @@ body {
 .sync-history-content .modal-setting-titlebar .modal-setting-titlebar-actions > .modal-setting-titlebar-toggle {
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
   border: unset;
-  padding: 3px;
+  padding: 4px;
   margin: unset;
   border-radius: 99px;
   corner-shape: unset;
@@ -3555,13 +3571,12 @@ body {
 }
 
 .sync-history-content .modal-setting-titlebar .modal-setting-titlebar-actions > .modal-setting-titlebar-toggle {
-  width: 32px;
   height: 100%;
   max-height: 32px;
 }
 
 .sync-history-content .modal-setting-titlebar .modal-setting-titlebar-actions > .modal-setting-titlebar-toggle svg.svg-icon {
-  --icon-size: 18px;
+  --icon-size: 16px;
   --icon-stroke: 1.7px;
 
   filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100)/100%));
@@ -3630,7 +3645,7 @@ body {
 .modal.callout-editor-modal .titlebar-control-group {
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
   border: unset;
-  padding: 3px;
+  padding: 4px;
   margin: unset;
   border-radius: 99px;
   corner-shape: unset;
@@ -3650,13 +3665,12 @@ body {
 }
 
 .modal.callout-editor-modal .titlebar-control-group {
-  width: 32px;
   height: 100%;
   max-height: 32px;
 }
 
 .modal.callout-editor-modal .titlebar-control-group svg.svg-icon {
-  --icon-size: 18px;
+  --icon-size: 16px;
   --icon-stroke: 1.7px;
 
   filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100)/100%));
@@ -3671,7 +3685,7 @@ body {
 .modal.callout-editor-modal .titlebar-control-group .clickable-icon {
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
   border: unset;
-  padding: 3px;
+  padding: 4px;
   margin: unset;
   border-radius: 99px;
   corner-shape: unset;
@@ -3691,13 +3705,12 @@ body {
 }
 
 .modal.callout-editor-modal .titlebar-control-group .clickable-icon {
-  width: 32px;
   height: 100%;
   max-height: 32px;
 }
 
 .modal.callout-editor-modal .titlebar-control-group .clickable-icon svg.svg-icon {
-  --icon-size: 18px;
+  --icon-size: 16px;
   --icon-stroke: 1.7px;
 
   filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100)/100%));
@@ -3732,7 +3745,7 @@ body {
 .modal.callout-editor-modal .mod-callout-type > button {
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
   border: unset;
-  padding: 3px;
+  padding: 4px;
   margin: unset;
   border-radius: 99px;
   corner-shape: unset;
@@ -3752,13 +3765,12 @@ body {
 }
 
 .modal.callout-editor-modal .mod-callout-type > button {
-  width: 32px;
   height: 100%;
   max-height: 32px;
 }
 
 .modal.callout-editor-modal .mod-callout-type > button svg.svg-icon {
-  --icon-size: 18px;
+  --icon-size: 16px;
   --icon-stroke: 1.7px;
 
   filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100)/100%));
@@ -3833,7 +3845,7 @@ body {
 .modal.iconic-rule-picker .modal-content > .setting-item:first-child .setting-item-control {
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
   border: unset;
-  padding: 3px;
+  padding: 4px;
   margin: unset;
   border-radius: 99px;
   corner-shape: unset;
@@ -3853,13 +3865,12 @@ body {
 }
 
 .modal.iconic-rule-picker .modal-content > .setting-item:first-child .setting-item-control {
-  width: 32px;
   height: 100%;
   max-height: 32px;
 }
 
 .modal.iconic-rule-picker .modal-content > .setting-item:first-child .setting-item-control svg.svg-icon {
-  --icon-size: 18px;
+  --icon-size: 16px;
   --icon-stroke: 1.7px;
 
   filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100)/100%));
@@ -3910,7 +3921,7 @@ body {
 .modal.iconic-rule-picker .modal-content > .setting-item:first-child + .setting-item.setting-item-heading .setting-item-control .clickable-icon {
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
   border: unset;
-  padding: 3px;
+  padding: 4px;
   margin: unset;
   border-radius: 99px;
   corner-shape: unset;
@@ -3930,13 +3941,12 @@ body {
 }
 
 .modal.iconic-rule-picker .modal-content > .setting-item:first-child + .setting-item.setting-item-heading .setting-item-control .clickable-icon {
-  width: 32px;
   height: 100%;
   max-height: 32px;
 }
 
 .modal.iconic-rule-picker .modal-content > .setting-item:first-child + .setting-item.setting-item-heading .setting-item-control .clickable-icon svg.svg-icon {
-  --icon-size: 18px;
+  --icon-size: 16px;
   --icon-stroke: 1.7px;
 
   filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100)/100%));
@@ -3998,6 +4008,72 @@ body {
 
 .modal-container > .modal.iconic-rule-editor .modal-content > .setting-item:first-child > .setting-item-control .checkbox-container {
   display: none;
+}
+
+.modal-container > .modal.iconic-rule-editor .modal-content .setting-item.setting-item-heading:last-child {
+  position: absolute;
+  margin: unset;
+  inset: 8px 48px auto auto;
+}
+
+.modal-container > .modal.iconic-rule-editor .modal-content .setting-item.setting-item-heading:last-child .setting-item-info {
+  display: none;
+}
+
+.modal-container > .modal.iconic-rule-editor .modal-content .setting-item.setting-item-heading:last-child .setting-item-control .clickable-icon {
+  box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
+  border: unset;
+  padding: 4px;
+  margin: unset;
+  border-radius: 99px;
+  corner-shape: unset;
+  background: var(--glassive-control-background);
+  -webkit-backdrop-filter: var(--glassive-control-backdrop-filter);
+          backdrop-filter: var(--glassive-control-backdrop-filter);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.modal-container > .modal.iconic-rule-editor .modal-content .setting-item.setting-item-heading:last-child .setting-item-control .clickable-icon, .modal-container > .modal.iconic-rule-editor .modal-content .setting-item.setting-item-heading:last-child .setting-item-control .clickable-icon * {
+  color: var(--mono-100);
+}
+
+.modal-container > .modal.iconic-rule-editor .modal-content .setting-item.setting-item-heading:last-child .setting-item-control .clickable-icon {
+  height: 100%;
+  max-height: 32px;
+}
+
+.modal-container > .modal.iconic-rule-editor .modal-content .setting-item.setting-item-heading:last-child .setting-item-control .clickable-icon svg.svg-icon {
+  --icon-size: 16px;
+  --icon-stroke: 1.7px;
+
+  filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100)/100%));
+}
+
+.theme-light .modal-container > .modal.iconic-rule-editor .modal-content .setting-item.setting-item-heading:last-child .setting-item-control .clickable-icon:hover {
+  background-color: var(--color-base-25);
+}
+
+.theme-dark .modal-container > .modal.iconic-rule-editor .modal-content .setting-item.setting-item-heading:last-child .setting-item-control .clickable-icon:hover {
+  background-color: color-mix(in oklch, rgb(80 80 80) 95%, var(--color-accent-1));
+}
+
+.theme-light .modal-container > .modal.iconic-rule-editor .modal-content .setting-item.setting-item-heading:last-child .setting-item-control .clickable-icon:active {
+  background-color: var(--color-base-30);
+}
+
+.theme-dark .modal-container > .modal.iconic-rule-editor .modal-content .setting-item.setting-item-heading:last-child .setting-item-control .clickable-icon:active {
+  background-color: color-mix(in oklch, rgb(80 80 80) 95%, var(--color-accent-1));
+}
+
+.modal-container > .modal.iconic-rule-editor .modal-content .setting-item.setting-item-heading:last-child .setting-item-control .clickable-icon {
+  padding: 4px;
+  min-width: 32px;
+  min-height: 32px;
 }
 
 .modal-content .setting-item.cmdr-mm-item {
@@ -4116,7 +4192,7 @@ body {
 *:has(> div > div > .style-settings-import) > .setting-item:first-child .search-input-container {
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
   border: unset;
-  padding: 3px;
+  padding: 4px;
   margin: unset;
   border-radius: 99px;
   corner-shape: unset;
@@ -4136,13 +4212,12 @@ body {
 }
 
 *:has(> div > div > .style-settings-import) > .setting-item:first-child .search-input-container {
-  width: 32px;
   height: 100%;
   max-height: 32px;
 }
 
 *:has(> div > div > .style-settings-import) > .setting-item:first-child .search-input-container svg.svg-icon {
-  --icon-size: 18px;
+  --icon-size: 16px;
   --icon-stroke: 1.7px;
 
   filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100)/100%));
@@ -4168,7 +4243,7 @@ body {
 *:has(> div > div > .style-settings-import) > .setting-item:first-child a {
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
   border: unset;
-  padding: 3px;
+  padding: 4px;
   margin: unset;
   border-radius: 99px;
   corner-shape: unset;
@@ -4188,13 +4263,12 @@ body {
 }
 
 *:has(> div > div > .style-settings-import) > .setting-item:first-child a {
-  width: 32px;
   height: 100%;
   max-height: 32px;
 }
 
 *:has(> div > div > .style-settings-import) > .setting-item:first-child a svg.svg-icon {
-  --icon-size: 18px;
+  --icon-size: 16px;
   --icon-stroke: 1.7px;
 
   filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100)/100%));
@@ -4283,7 +4357,7 @@ body {
 .modal.modal-style-settings .modal-content > .setting-item:first-child a {
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
   border: unset;
-  padding: 3px;
+  padding: 4px;
   margin: unset;
   border-radius: 99px;
   corner-shape: unset;
@@ -4303,13 +4377,12 @@ body {
 }
 
 .modal.modal-style-settings .modal-content > .setting-item:first-child a {
-  width: 32px;
   height: 100%;
   max-height: 32px;
 }
 
 .modal.modal-style-settings .modal-content > .setting-item:first-child a svg.svg-icon {
-  --icon-size: 18px;
+  --icon-size: 16px;
   --icon-stroke: 1.7px;
 
   filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100)/100%));
@@ -4343,7 +4416,7 @@ body {
 .modal.modal-style-settings textarea ~ button {
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
   border: unset;
-  padding: 3px;
+  padding: 4px;
   margin: unset;
   border-radius: 99px;
   corner-shape: unset;
@@ -4363,13 +4436,12 @@ body {
 }
 
 .modal.modal-style-settings textarea ~ button {
-  width: 32px;
   height: 100%;
   max-height: 32px;
 }
 
 .modal.modal-style-settings textarea ~ button svg.svg-icon {
-  --icon-size: 18px;
+  --icon-size: 16px;
   --icon-stroke: 1.7px;
 
   filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100)/100%));
@@ -4420,7 +4492,7 @@ body {
 .modal.modal-style-settings .setting-item:has(#style-settings-import-input) {
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
   border: unset;
-  padding: 3px;
+  padding: 4px;
   margin: unset;
   border-radius: 99px;
   corner-shape: unset;
@@ -4440,13 +4512,12 @@ body {
 }
 
 .modal.modal-style-settings .setting-item:has(#style-settings-import-input) {
-  width: 32px;
   height: 100%;
   max-height: 32px;
 }
 
 .modal.modal-style-settings .setting-item:has(#style-settings-import-input) svg.svg-icon {
-  --icon-size: 18px;
+  --icon-size: 16px;
   --icon-stroke: 1.7px;
 
   filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100)/100%));
@@ -5025,7 +5096,7 @@ body.theme-dark.glassive-reading-view-card .workspace-leaf-content[data-type="ma
 .setting-page-titlebar .setting-page-back-button {
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
   border: unset;
-  padding: 3px;
+  padding: 4px;
   margin: unset;
   border-radius: 99px;
   corner-shape: unset;
@@ -5045,13 +5116,12 @@ body.theme-dark.glassive-reading-view-card .workspace-leaf-content[data-type="ma
 }
 
 .setting-page-titlebar .setting-page-back-button {
-  width: 32px;
   height: 100%;
   max-height: 32px;
 }
 
 .setting-page-titlebar .setting-page-back-button svg.svg-icon {
-  --icon-size: 18px;
+  --icon-size: 16px;
   --icon-stroke: 1.7px;
 
   filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100)/100%));
@@ -5135,7 +5205,7 @@ body.theme-dark.glassive-reading-view-card .workspace-leaf-content[data-type="ma
 .modal.mod-community-modal .modal-sidebar .community-modal-controls .community-modal-search .search-input-container {
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
   border: unset;
-  padding: 3px;
+  padding: 4px;
   margin: unset;
   border-radius: 99px;
   corner-shape: unset;
@@ -5155,13 +5225,12 @@ body.theme-dark.glassive-reading-view-card .workspace-leaf-content[data-type="ma
 }
 
 .modal.mod-community-modal .modal-sidebar .community-modal-controls .community-modal-search .search-input-container {
-  width: 32px;
   height: 100%;
   max-height: 32px;
 }
 
 .modal.mod-community-modal .modal-sidebar .community-modal-controls .community-modal-search .search-input-container svg.svg-icon {
-  --icon-size: 18px;
+  --icon-size: 16px;
   --icon-stroke: 1.7px;
 
   filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100)/100%));
@@ -5187,7 +5256,7 @@ body.theme-dark.glassive-reading-view-card .workspace-leaf-content[data-type="ma
 .modal.mod-community-modal .modal-sidebar .community-modal-controls .community-modal-search .clickable-icon {
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
   border: unset;
-  padding: 3px;
+  padding: 4px;
   margin: unset;
   border-radius: 99px;
   corner-shape: unset;
@@ -5207,13 +5276,12 @@ body.theme-dark.glassive-reading-view-card .workspace-leaf-content[data-type="ma
 }
 
 .modal.mod-community-modal .modal-sidebar .community-modal-controls .community-modal-search .clickable-icon {
-  width: 32px;
   height: 100%;
   max-height: 32px;
 }
 
 .modal.mod-community-modal .modal-sidebar .community-modal-controls .community-modal-search .clickable-icon svg.svg-icon {
-  --icon-size: 18px;
+  --icon-size: 16px;
   --icon-stroke: 1.7px;
 
   filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100)/100%));
@@ -5249,7 +5317,7 @@ body.theme-dark.glassive-reading-view-card .workspace-leaf-content[data-type="ma
   margin-left: 12px;
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
   border: unset;
-  padding: 3px;
+  padding: 4px;
   margin: unset;
   border-radius: 99px;
   corner-shape: unset;
@@ -5269,13 +5337,12 @@ body.theme-dark.glassive-reading-view-card .workspace-leaf-content[data-type="ma
 }
 
 .modal.mod-community-modal .modal-sidebar .community-modal-controls .community-modal-search + .setting-item.mod-toggle {
-  width: 32px;
   height: 100%;
   max-height: 32px;
 }
 
 .modal.mod-community-modal .modal-sidebar .community-modal-controls .community-modal-search + .setting-item.mod-toggle svg.svg-icon {
-  --icon-size: 18px;
+  --icon-size: 16px;
   --icon-stroke: 1.7px;
 
   filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100)/100%));
@@ -5698,7 +5765,7 @@ body.theme-dark.glassive-reading-view-card .workspace-leaf-content[data-type="ma
 .claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-leading button {
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
   border: unset;
-  padding: 3px;
+  padding: 4px;
   margin: unset;
   border-radius: 99px;
   corner-shape: unset;
@@ -5718,13 +5785,12 @@ body.theme-dark.glassive-reading-view-card .workspace-leaf-content[data-type="ma
 }
 
 .claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-leading button {
-  width: 32px;
   height: 100%;
   max-height: 32px;
 }
 
 .claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-leading button svg.svg-icon {
-  --icon-size: 18px;
+  --icon-size: 16px;
   --icon-stroke: 1.7px;
 
   filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100)/100%));
@@ -5755,7 +5821,7 @@ body.theme-dark.glassive-reading-view-card .workspace-leaf-content[data-type="ma
 .claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-actions {
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
   border: unset;
-  padding: 3px;
+  padding: 4px;
   margin: unset;
   border-radius: 99px;
   corner-shape: unset;
@@ -5775,13 +5841,12 @@ body.theme-dark.glassive-reading-view-card .workspace-leaf-content[data-type="ma
 }
 
 .claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-actions {
-  width: 32px;
   height: 100%;
   max-height: 32px;
 }
 
 .claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-actions svg.svg-icon {
-  --icon-size: 18px;
+  --icon-size: 16px;
   --icon-stroke: 1.7px;
 
   filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100)/100%));
@@ -5796,7 +5861,7 @@ body.theme-dark.glassive-reading-view-card .workspace-leaf-content[data-type="ma
 .claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-actions > :is(button) {
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
   border: unset;
-  padding: 3px;
+  padding: 4px;
   margin: unset;
   border-radius: 99px;
   corner-shape: unset;
@@ -5816,13 +5881,12 @@ body.theme-dark.glassive-reading-view-card .workspace-leaf-content[data-type="ma
 }
 
 .claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-actions > :is(button) {
-  width: 32px;
   height: 100%;
   max-height: 32px;
 }
 
 .claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-actions > :is(button) svg.svg-icon {
-  --icon-size: 18px;
+  --icon-size: 16px;
   --icon-stroke: 1.7px;
 
   filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100)/100%));
@@ -5974,9 +6038,11 @@ body {
   --card-background: var(--background-primary);
   --background-modifier-border: rgb( 200 200 200 / 30%);
   --background-glass: rgb(246 246 246 / 50%);
-  --backdrop-filter-glass: blur(10px) saturate(140%) brightness(1.06);
+  --backdrop-filter-glass: blur(8px) contrast(0.8) brightness(1.06) saturate(190%);
   --background-glass-subtle: rgb(255 255 255 / 60%);
   --backdrop-filter-glass-subtle: blur(4px) saturate(190%) brightness(1.03);
+  --backdrop-filter-scrolledge: blur(6px) saturate(125%) brightness(1.03);
+  --background-scrolledge-todo: rgb(255 255 255/ 80%);
   --backgrop-filter-brightness-tab-header: brightness(1.08);
   --backdrop-filter-brightness-modal-bg: brightness(1.02);
   --glass-shadow-inset-for-control:
@@ -6029,7 +6095,7 @@ body {
   --background-glass-subtle: rgb(60 60 60 / 40%);
   --backdrop-filter-glass-subtle: blur(6px) saturate(190%) brightness(1.28);
   --background-glass: rgb(40 40 40 / 60%);
-  --backdrop-filter-glass: blur(10px) saturate(180%) brightness(1.8);
+  --backdrop-filter-glass: blur(8px) contrast(0.8) brightness(0.78) saturate(230%);
   --backgrop-filter-brightness-tab-header: brightness(0.9);
   --backdrop-filter-brightness-modal-bg: brightness(0.96);
   --glass-shadow-inset-for-control:
@@ -6578,7 +6644,7 @@ body:is(.mod-macos, .mod-windows, .mod-linux) .view-header-title-parent.mod-exte
 }
 
 body {
-  --tab-and-view-header--height: calc( var(--header-height) + 35px);
+  --tab-and-view-header-height: calc( var(--header-height) + 35px);
 }
 
 .workspace-split.mod-sidedock > * .workspace-leaf-resize-handle {
@@ -6617,7 +6683,7 @@ body {
   inset-inline-end: 0;
   bottom: 0;
   width: var(--divider-width-hover);
-  height: calc(var(--divider-vertical-height) - var(--tab-and-view-header--height));
+  height: calc(var(--divider-vertical-height) - var(--tab-and-view-header-height));
 }
 
 .workspace-split.mod-sidedock > hr {

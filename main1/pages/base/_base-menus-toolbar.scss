@@ -24,11 +24,13 @@
 
 
 
-.menu.bases-toolbar-menu {
+.menu.bases-toolbar-menu  .menu-scroll {
     // menu item --------------------------------------------------------
     .bases-toolbar-menu-item {
+        margin: 0 4px;
         padding: 4px 4px 4px 8px;
-        min-height: $control-height-m;
+        height: $control-height-m;
+        width: auto;
         corner-shape: squircle;
         border-radius: 99px;
 
@@ -36,6 +38,7 @@
 
         
         [type="checkbox"] {display: none;}
+        &+ .bases-toolbar-menu-item {margin-top: 1px;}
 
         // “更多”按钮右箭头 → 改为 lucide: ellipsis
         .bases-toolbar-menu-item-icon {
@@ -59,8 +62,6 @@
                     line {display: none;}
                 }
             }
-            
-            cursor: default;
         }
 
         &:hover .bases-toolbar-menu-item-icon {
@@ -82,13 +83,11 @@
     // actions buttons ------------------------------------------------
     .bases-toolbar-menu-actions,
     .suggestion-group[data-group="actions"] {
-        padding: 4px;
-
         .bases-toolbar-menu-item {
             min-height: unset;
             height: 20px;
             padding: 0 8px 0 4px;
-            margin: 4px;
+            margin: 4px 8px;
             width: fit-content;
             border-radius: 99px;
             corner-shape: squircle;
@@ -107,6 +106,7 @@
 
     // search input --------------------------------------------------------
     .search-input-container {
+        margin: unset;
         padding: unset;
         border: unset;
         background-color: var(--background-modifier-form-field);
