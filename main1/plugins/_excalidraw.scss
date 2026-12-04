@@ -12,10 +12,6 @@
 .excalidraw .context-menu-popover,
 .excalidraw .context-menu-popover .context-menu,
 .excalidraw .dropdown-menu .dropdown-menu-container{
-    // @include liquid-glass-bg-normal($with-shadow: false);
-        // background-color: var(--background-glass);
-    // backdrop-filter: var(--backdrop-filter-glass);
-    
     padding: 6px;
     border-radius: 24px;
     corner-shape: squircle;

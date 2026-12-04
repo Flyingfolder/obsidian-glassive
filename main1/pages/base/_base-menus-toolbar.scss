@@ -5,14 +5,6 @@
 
 
 
-.bases-toolbar-menu.bases-toolbar-properties-menu,
-.bases-toolbar-menu.bases-toolbar-views-menu,
-.bases-toolbar-menu.bases-toolbar-filter-menu {
-    .menu-scroll {
-        padding: unset;
-    }
-}
-
 
 .menu.bases-toolbar-menu {
     @include pop-in-anim;
@@ -21,148 +13,6 @@
     box-shadow: var(--shadow-card), var(--glass-shadow-inset-l), var(--glass-shadow-inset-edge);
     border-radius: 40px;
 }
-
-
-
-.menu.bases-toolbar-menu  .menu-scroll {
-    // menu item --------------------------------------------------------
-    .bases-toolbar-menu-item {
-        margin: 0 4px;
-        padding: 4px 4px 4px 8px;
-        height: $control-height-m;
-        width: auto;
-        corner-shape: squircle;
-        border-radius: 99px;
-
-        --bases-property-menu-item-radius: 99px;
-
-        
-        [type="checkbox"] {display: none;}
-        &+ .bases-toolbar-menu-item {margin-top: 1px;}
-
-        // “更多”按钮右箭头 → 改为 lucide: ellipsis
-        .bases-toolbar-menu-item-icon {
-            opacity: 0;
-
-            .svg-icon.lucide-chevron-right {
-                
-
-                // lucide/ellipsis：三个半径 1 的圆点，圆心 cx 5 / 12 / 19，cy 12
-                // mask 只取 alpha 通道，所以 stroke 写 black 即可，颜色交给 background-color
-                background-color: var(--icon-color, currentColor);
-                mask-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2724%27 height=%2724%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%271%27/%3E%3Ccircle cx=%2719%27 cy=%2712%27 r=%271%27/%3E%3Ccircle cx=%275%27 cy=%2712%27 r=%271%27/%3E%3C/svg%3E");
-                mask-repeat: no-repeat;
-                mask-position: center center;
-                mask-size: contain;
-
-                // 隐藏原 chevron 的描边，只保留遮罩出来的图标
-                .svg-icon.lucide-chevron-right{
-                    path,
-                    polyline,
-                    line {display: none;}
-                }
-            }
-        }
-
-        &:hover .bases-toolbar-menu-item-icon {
-            opacity: 1;
-            &:hover {background-color: unset;}
-        }
-
-        &.mod-active {
-            color: $interactive-accent;
-
-            --icon-color: #{$interactive-accent};
-
-            background-color: $background-modifier-hover;
-            .bases-toolbar-menu-item-icon {opacity: 1;}
-        }
-    }
-
-
-    // actions buttons ------------------------------------------------
-    .bases-toolbar-menu-actions,
-    .suggestion-group[data-group="actions"] {
-        .bases-toolbar-menu-item {
-            min-height: unset;
-            height: 20px;
-            padding: 0 8px 0 4px;
-            margin: 4px 8px;
-            width: fit-content;
-            border-radius: 99px;
-            corner-shape: squircle;
-
-            
-            --icon-color: #{$interactive-accent};
-
-            font-weight: 600;
-            color: $interactive-accent;
-            background-color: hsl(var(--interactive-accent-hsl), 10%);
-            &:active {opacity: 0.7;}
-
-            .bases-toolbar-menu-item-info {gap: 4px;}
-        }
-    }
-
-    // search input --------------------------------------------------------
-    .search-input-container {
-        margin: unset;
-        padding: unset;
-        border: unset;
-        background-color: var(--background-modifier-form-field);
-        border-radius: 99px;
-        box-shadow: 0 0 0 1px var(--background-modifier-border);
-        margin: 8px 8px 2px;
-    }
-}
-
-
-
-
-
-.bases-query-container .grip-handle {
-    position: absolute;
-    inset: 0 auto 0 -20px;
-    z-index: 10;
-
-    .filter-row.mod-group>& {
-        inset: 16px auto auto -20px;
-    }
-}
-
-.bases-group-page .bases-group-row.mod-hidden,
-.bases-group-page .bases-group-row.is-editing {
-    .grip-handle {
-        opacity: 0;
-    }
-}
-
-:is(.bases-toolbar-menu-item, .base-toolbar-sort-item) {
-    position: relative;
-
-    .grip-handle {
-        position: absolute;
-        inset: 0 auto 0 -14px;
-        opacity: 0;
-    }
-
-    &:hover .grip-handle {
-        opacity: 1;
-    }
-}
-
-
-
-
-
-// ==================================================================================================================================
-// Filter menu ----------------------------------------------------------------------------------------------------------------------
-
-
-
-
-
-
 
 
 
@@ -188,7 +38,7 @@
 }
 
 // ==================================================================================================================================
-// gropu menu ----------------------------------------------------------------------------------------------------------------------
+// group menu ----------------------------------------------------------------------------------------------------------------------
 
 .base-toolbar-sort-item, .base-toolbar-groupby-item {
     --metadata-property-background: transparent;

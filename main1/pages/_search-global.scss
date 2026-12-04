@@ -6,26 +6,11 @@
     margin: unset;
     padding: 4px 8px;
     min-height: 40px;
-    border-bottom: 1px solid $background-modifier-seperator;
+    border-bottom: 1px solid $background-modifier-seperator-subtle;
 
-    .search-input-container.global-search-input-container input {
-        border: unset;
-        animation: none;
-    }
+
 }
 
-
-
-.search-params {
-    gap: unset;
-    margin: unset;
-    padding: $form-group-padding 12px 0;
-
-    .setting-item {
-        margin: unset;
-        min-height: 32px;
-    }
-}
 
 
 .search-results-info {
@@ -35,33 +20,78 @@
 
 
 
+// 顶部的搜索区
+.global-search-input-container input {
+    box-shadow: unset;
+    background-color: unset;
+    animation: none;
+    border: unset;
+    
 
-.search-input-container.global-search-input-container input {
-  box-shadow: unset;
-  background-color: unset;
+    --background-modifier-form-field-hover: transparent;
+
+}
+
+
+// 设置点击文件名才能打开文件 -------------------------------------------------------
+
+.tree-item-self.search-result-file-title {
+
+    
+    &>*{pointer-events: all;}
+    & {pointer-events: none;}
+    body:not(.is-grabbing) &:hover {background-color: unset;}
+
+    .tree-item-inner {
+        color: var(--link-color);
+        cursor: pointer;
+        &:hover {text-decoration: underline;}
+    }
+
+    .tree-item-icon.collapse-icon:hover {
+        svg.svg-icon {color: $text-normal;}
+    }
+
+    .tree-item-flair-outer  {
+        .tree-item-flair {color: $text-faint;}
+    }
 }
 
 
 
-.search-result-container.mod-global-search {
-    .tree-item-self.search-result-file-title {
 
-        
-        &>*{pointer-events: all;}
-        & {pointer-events: none;}
-        &:hover {background-color: unset;}
+// 通用的样式
 
-        .tree-item-inner {
-            color: var(--link-color);
-            cursor: pointer;
-        }
+.tree-item.search-result {
+    .search-result-file-matches {
+        margin-bottom: 20px;
+    }
 
-        .tree-item-icon.collapse-icon:hover {
-            svg.svg-icon {color: $text-normal;}
-        }
+    & + .tree-item.search-result {
+        transition: margin $anim-duration-fast ease;
+        margin-top: 20px;
+    }
 
-        .tree-item-flair-outer  {
-            .tree-item-flair {color: $text-faint;}
+    & + .tree-item.search-result.is-collapsed {
+        margin: 0;
+    } 
+}
+
+
+.search-result-file-matches {
+    border-radius: 24px;
+    corner-shape: squircle;
+    color: $text-normal;
+    background-color: $background-modifier-hover-exsubtle;
+
+    .search-result-file-match {
+        border: unset;
+
+        + .search-result-file-match::before {
+            content: '';
+            position: absolute;
+            inset: 0 24px auto 10px ;
+            border-top: 1px solid $background-modifier-seperator;
         }
     }
 }
@@ -69,11 +99,17 @@
 
 
 
-.search-result-file-matches {
-    border-radius: 24px;
-    corner-shape: squircle;
-    color: $text-normal;
-}
 
+
+
+
+.node-insert-event,
+.node-insert-event.search-result-container.mod-global-search {
+    padding-bottom: 40px;
+
+    &:is(.markdown-source-view, .markdown-preview-view ) {
+        padding-bottom: 0;
+    }
+}
 
 

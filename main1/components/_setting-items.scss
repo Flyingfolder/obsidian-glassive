@@ -3,7 +3,34 @@
 
 
 
+// basic
+.setting-item {
+    --setting-items-padding-x: 16px;
+    --setting-items-padding-y: 8px;
 
+    corner-shape: squircle;
+
+    .setting-items &:first-child {
+        padding-top: calc(var(--setting-items-padding-y) + 4px);
+    }
+
+    .setting-items &:last-child {
+        padding-bottom: calc(var(--setting-items-padding-y) + 4px);
+    }
+}
+
+
+.setting-items {
+    padding-top: 4px;
+    &:has(.setting-item:first-child) {padding-top: 0;}
+
+    padding-bottom: 4px;
+    &:has(.setting-item:last-child) {padding-bottom: 0;}
+}
+
+
+
+// advanced
 
 .modal:not(.mod-settings) {
     .setting-item:not(.setting-item-heading) {
@@ -38,12 +65,9 @@
 }
 
 .setting-item-info {
-    // background-color: antiquewhite;
     .setting-item-name {
-        // line-height: 28px ! important;
         line-height: 28px;
         font-size: 14px;
-        // -webkit-font-smoothing: antialiased;
     }
 
     .setting-item-description {
@@ -55,18 +79,11 @@
 .setting-group {
     --setting-items-radius: 40px;
 
-    .setting-item:not(.setting-item-heading) {
-        --setting-items-padding-x: 16px;
-        --setting-items-padding-y: 8px;
-    }
+
 
     .setting-items {
         corner-shape: squircle;
         padding: 4px 0;
-    }
-
-    .setting-item {
-        corner-shape: squircle;
     }
 
     .setting-item-control {
@@ -83,6 +100,3 @@
     }
 }
 
-// .modal:not(.mod-settings) .setting-item {
-//     align-items: center;
-// }

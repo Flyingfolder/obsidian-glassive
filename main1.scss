@@ -44,6 +44,7 @@
 @use 'main1/editor/tables';
 @use 'main1/editor/links';
 @use 'main1/editor/mermaid';
+@use 'main1/editor/yaml';
 
 
 
@@ -51,9 +52,9 @@
 
 // base
 @use 'main1/pages/base/base-basic';
-@use 'main1/pages/base/base-menus';
+@use 'main1/pages/base/base-menu-components';
 @use 'main1/pages/base/base-menus-toolbar';
-@use 'main1/pages/base/base-menus-filter-form-item';
+@use 'main1/pages/base/base-menu-filter-form-item';
 // 
 @use 'main1/pages/base/base-embed';
 @use 'main1/pages/base/base-toolbar-layout';

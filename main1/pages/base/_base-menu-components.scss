@@ -1,0 +1,220 @@
+@use '../../abstracts' as *;
+
+// lucide/circle-ellipsis（24×24, stroke 2），用于替换 Bases 菜单“更多”按钮的右箭头
+$icon-circle-ellipsis: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2724%27 height=%2724%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%2710%27/%3E%3Cpath d=%27M17%2012h.01%27/%3E%3Cpath d=%27M12%2012h.01%27/%3E%3Cpath d=%27M7%2012h.01%27/%3E%3C/svg%3E");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// ================================================================================================================
+// grip-handle 调节顺序 按钮 -----------------------------------------------------------------------------------------------------
+
+.bases-query-container .grip-handle {
+    position: absolute;
+    inset: 0 auto 0 -20px;
+    z-index: 10;
+
+    .filter-row.mod-group>& {
+        inset: 16px auto auto -20px;
+    }
+}
+
+.bases-group-page .bases-group-row.mod-hidden,
+.bases-group-page .bases-group-row.is-editing {
+    .grip-handle {
+        opacity: 0;
+    }
+}
+
+:is(.bases-toolbar-menu-item, .base-toolbar-sort-item) {
+    position: relative;
+
+    .grip-handle {
+        position: absolute;
+        inset: 0 auto 0 -14px;
+        opacity: 0;
+    }
+
+    &:hover .grip-handle {
+        opacity: 1;
+    }
+}
+
+
+
+
+
+
+
+
+// ================================================================================================================
+// actions buttons ------------------------------------------------------------------------------------------------------------------------------------------------
+
+.menu.bases-toolbar-menu  {
+    .bases-toolbar-menu-actions,
+    .suggestion-group[data-group="actions"] {
+        .bases-toolbar-menu-item {
+            min-height: unset;
+            height: 20px;
+            padding: 0 8px 0 4px;
+            margin: 4px 8px;
+            width: fit-content;
+            border-radius: 99px;
+            corner-shape: squircle;
+
+            
+            --icon-color: #{$interactive-accent};
+
+            font-weight: 600;
+            color: $interactive-accent;
+            background-color: hsl(var(--interactive-accent-hsl), 10%);
+            &:active {opacity: 0.7;}
+
+            .bases-toolbar-menu-item-info {gap: 4px;}
+        }
+    }
+
+}
+
+
+// ================================================================================================================
+// .bases-toolbar-menu-item ------------------------------------------------------------------------------------------------------------------------------------------------
+
+.menu.bases-toolbar-menu .bases-toolbar-menu-item {
+    --bases-property-menu-item-radius: 99px;
+
+    // margin: 0 4px;
+    padding: 4px 4px 4px 8px;
+    height: $control-height-m;
+    width: auto;
+    corner-shape: squircle;
+    border-radius: 99px;
+
+    [type="checkbox"] {display: none;}
+    &+ .bases-toolbar-menu-item {margin-top: 1px;}
+
+    // “更多”按钮右箭头 → 改为 lucide: circle-ellipsis
+    .bases-toolbar-menu-item-icon {
+        opacity: 0;
+        .svg-icon.lucide-chevron-right {@include replace-svg-icon($icon-circle-ellipsis, var(--icon-color, currentColor));}
+    }
+
+    :is(&.mod-active, &:hover) .bases-toolbar-menu-item-icon {
+        opacity: 1;
+        background-color: transparent; //包含了hover transparen
+    }
+
+    &.mod-active {
+        --icon-color: #{$interactive-accent};
+
+        color: $interactive-accent;
+        background-color: $background-modifier-hover;
+    }
+}
+
+
+
+
+
+// ================================================================================================================
+// menu中的 search input container -------------------------------------------------------------------------------------------
+
+.menu.bases-toolbar-menu .bases-toolbar-menu-container {
+    .search-input-container {
+        padding: unset;
+        border: unset;
+        background-color: var(--background-modifier-form-field);
+        border-radius: 99px;
+        box-shadow: 0 0 0 1px var(--background-modifier-border);
+        margin: 4px 4px 2px;
+        input {animation: none;}
+    }
+}
+
+
+
+// ================================================================================================================
+// 点开“更多”之后展开的 form menu -------------------------------------------------------------------------------------------
+
+
+
+.menu.bases-toolbar-menu .bases-toolbar-menu-container.mod-form {
+    animation:
+        fade-in $anim-duration-moderate ease-out none,
+        pop-in-subtle $anim-duration-moderate ease-out none;
+
+
+    // form header ---------------------------------------------------------------
+    .bases-toolbar-menu-container-header {
+        padding: 8px 8px 0;
+        .close-icon {display: none;}
+
+        .back-button {
+            pointer-events: none;
+            padding: unset;
+            background-color: unset;
+        }
+        
+        .back-label {
+            margin-left: auto;
+            margin-right: auto;
+            color: $text-muted;
+        }
+
+        .clickable-icon,
+        .back-icon {
+            padding: 4px;
+            corner-shape: unset;
+            border-radius: 99px;
+            pointer-events: auto;
+            width: $control-height-s;
+            height: $control-height-s;
+            &:hover {background-color: $background-modifier-hover;}
+        }
+    }
+
+    // form body ---------------------------------------------------------------
+    .bases-toolbar-menu-form {
+        // padding: unset;
+        padding: 4px 16px 8px;
+        gap: 0;
+
+        .input-row {
+            padding: 12px 0;
+            display: flex;
+            flex-direction: column;
+            row-gap: 12px;
+
+            &+.input-row {border-top: 1px solid $background-modifier-seperator;}
+
+            .input-row-label {
+                padding: unset;
+            }
+
+            .input-row-content:not(:first-child) {
+                padding-left: 24px;
+                .dropdown {text-align: unset;}
+            }
+
+            &:has(.checkbox-container) {
+                flex-direction:  row;
+                justify-content: space-between;
+                .input-row-content {width: fit-content;}
+            }
+        }
+    }
+}
+
+
+
+

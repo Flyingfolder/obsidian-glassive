@@ -17,7 +17,7 @@ body {
 
 
 .view-header {
-    border-bottom: 1px solid $background-modifier-seperator;
+    border-bottom: 1px solid $background-modifier-seperator-subtle;
     min-height: var(--header-height);
     height: unset;
 
@@ -30,7 +30,7 @@ body {
 
     &::before {
         height: calc( var(--header-height) + 35px);
-        border-color: $background-modifier-seperator;
+        border-color: $background-modifier-seperator-subtle;
     }
 }
 

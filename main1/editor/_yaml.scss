@@ -1,0 +1,72 @@
+
+@use '../abstracts' as *; 
+
+
+body {
+    // --metadata-background: transparent;
+    // --metadata-display-reading: block;
+    // --metadata-display-editing: block;
+    // --metadata-max-width: none;
+    // --metadata-padding: var(--size-4-2) 0;
+    // --metadata-border-color: var(--background-modifier-border);
+    // --metadata-border-radius: 0;
+    // --metadata-border-width: 0;
+    // --metadata-divider-color: var(--background-modifier-border);
+    // --metadata-divider-color-hover: transparent;
+    // --metadata-divider-color-focus: transparent;
+    // --metadata-divider-width: 0;
+    --metadata-gap: 0px;
+    // property
+    --metadata-property-padding: 0;
+    --metadata-property-radius: 24px;
+    --metadata-property-radius-hover: 24px;
+    --metadata-property-radius-focus: 24px;
+    --metadata-property-corner-shape: squircle;
+    --metadata-property-corner-shape-hover: squircle;
+    --metadata-property-corner-shape-focus: squircle;
+    // --metadata-property-background: transparent;
+    // --metadata-property-background-hover: transparent;
+    // --metadata-property-background-active: var(--background-modifier-hover);
+    // --metadata-property-box-shadow-hover: 0 0 0 var(--border-width) var(--background-modifier-border-hover);
+    // --metadata-property-box-shadow-focus: 0 0 0 2px var(--background-modifier-border-focus);
+    //  label
+    // --metadata-label-background: transparent;
+    // --metadata-label-background-hover: transparent;
+    // --metadata-label-background-active: var(--background-modifier-hover);
+    // --metadata-label-font: var(--font-interface);
+    // --metadata-label-font-size: var(--font-smaller);
+    // --metadata-label-font-weight: inherit;
+    // --metadata-label-text-color: var(--text-muted);
+    // --metadata-label-text-color-hover: var(--text-muted);
+    // --metadata-label-width: 9em;
+    // input
+    // --metadata-input-height: calc(var(--font-preferred-size) * 1.75);
+    // --metadata-input-text-color: var(--text-normal);
+    // --metadata-input-font: var(--font-interface);
+    // --metadata-input-font-size: var(--font-smaller);
+    // --metadata-input-background: transparent;
+    // --metadata-input-background-hover: transparent;
+    // --metadata-input-background-active: var(--background-modifier-hover);
+    // --metadata-input-longtext-lines: 3;
+    // --metadata-input-padding: var(--size-4-1) var(--size-4-2);
+    // --metadata-sidebar-label-font-size: var(--font-ui-small);
+    // --metadata-sidebar-input-font-size: var(--font-ui-small);
+}
+
+
+.metadata-properties .metadata-property {
+    --input-height: 28px;
+
+    line-height: 20px;
+
+    .metadata-property-value {
+        min-height: $control-height-m;
+    }
+
+     input {
+        animation: none;
+    }
+
+}
+
+

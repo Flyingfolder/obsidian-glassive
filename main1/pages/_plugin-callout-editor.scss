@@ -22,8 +22,6 @@
 
 .modal.callout-editor-modal {
     .modal-button-container {
-        bottom: -16px;
-
         button:first-child {
             background-color: color-mix(in oklch, $background-modifier-hover-subtle 20%, $background-primary);
             &:hover {background-color: color-mix(in oklch, $background-modifier-hover-strong 30%, var(--color-base-35));}

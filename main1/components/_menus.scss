@@ -96,7 +96,7 @@ body {
     // 有多个menu的时候，关于第一个menu的选中状态
     .menu:has( ~ .menu:hover) &,
     .menu:has( ~ .menu):not(:hover) & {
-        background-color: var(--background-modifier-hover-plus);
+        background-color: $background-modifier-hover-strong;
 
         //bug
         color: initial;

@@ -23,10 +23,7 @@ $background-primary: var(--background-primary);
 $background-primary-alt: var(--background-primary-alt);
 $background-secondary: var(--background-secondary);
 
-// $background-modifier-hover-exsubtle:rgba(var(--mono-rgb-100), 0.035); 
-// $background-modifier-hover-subtle: rgba(var(--mono-rgb-100), 0.050); 
-// $background-modifier-hover:        rgba(var(--mono-rgb-100), 0.075); 
-// $background-modifier-hover-strong: rgba(var(--mono-rgb-100), 0.120); 
+
 
 $background-modifier-hover-exsubtle: color-mix(in oklch, var(--mono-100) 3.5%, transparent); 
 $background-modifier-hover-subtle:   color-mix(in oklch, var(--mono-100) 5%,   transparent); 
@@ -36,7 +33,8 @@ $background-modifier-hover-strong:   color-mix(in oklch, var(--mono-100) 12%,  t
 $background-modifier-active-hover: hsl(var(--interactive-accent-hsl), 10%);
 
 
-$background-modifier-seperator: rgb(var(--mono-rgb-100), 12%);
+$background-modifier-seperator-subtle:   color-mix(in oklch, var(--mono-100) 7%,  transparent);
+$background-modifier-seperator:   color-mix(in oklch, var(--mono-100) 12%,  transparent);
 $background-modifier-border: var(--color-base-30);
 $background-modifier-border-hover: var(--color-base-35);
 $background-modifier-border-focus: var(--color-base-40);
