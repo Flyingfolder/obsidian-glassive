@@ -108,6 +108,18 @@
         // 删掉一个 toggle
         .checkbox-container {display: none;}
     }
+
+
+    .modal-content .setting-item.setting-item-heading:last-child {
+        position: absolute;
+        margin: unset;
+        inset: 8px 48px auto auto;
+        .setting-item-info {display: none;}
+
+        .setting-item-control .clickable-icon {
+            @include glassive-control-icon;
+        }
+    }
 }
 
 

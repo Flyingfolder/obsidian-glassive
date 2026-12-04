@@ -1,0 +1,36 @@
+
+@use '../abstracts' as *; 
+
+body {
+    --menu-scroll-mask: var(--scroll-mask-small);
+    --mermaid-background: var(--background-primary);
+    --mermaid-text-color: var(--text-normal);
+    --mermaid-muted-color: var(--text-muted);
+    --mermaid-line-color:  var(--text-muted); //var(--text-normal);
+    --mermaid-surface: var(--background-secondary);
+    --mermaid-surface-alt: var(--background-primary-alt);
+    --mermaid-border-color: var(--background-modifier-border-hover);
+    // 
+    --mermaid-accent: var(--interactive-accent);
+    --mermaid-critical: var(--color-red);
+    --mermaid-error: var(--text-error);
+    --mermaid-radius: var(--radius-l);
+    // 
+    --mermaid-title-weight: var(--font-semibold);
+    --mermaid-heading-weight: var(--font-semibold);
+    --mermaid-bold-weight: var(--bold-weight);
+    // 
+    --mermaid-color-1: var(--color-blue);
+    --mermaid-color-2: var(--color-orange);
+    --mermaid-color-3: var(--color-green);
+    --mermaid-color-4: var(--color-red);
+    --mermaid-color-5: var(--color-cyan);
+    --mermaid-color-6: var(--color-yellow);
+    --mermaid-color-7: var(--color-purple);
+    --mermaid-color-8: var(--color-pink);
+}
+
+
+.pele-node {
+    box-shadow: $shadow-raised-xl;
+}
