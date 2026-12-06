@@ -19,20 +19,17 @@
 
     .bases-toolbar .bases-toolbar-item:not(.bases-toolbar-result-count) .text-icon-button {
         // @include glassive-control-text($selected-modifier: '.is-active');
-        @include glassive-control-text;
+        @include glassive-control-text-icon($icon-class: '.text-button-icon');
+        .text-button-label {padding: 0 4px 0 2px;}
 
-        --icon-color-hover: var(--text-normal);
+        // --icon-color-hover: var(--text-normal);
 
-        padding: 0 4px;
-        gap: 0;
+        
 
         .text-button-icon:first-child {
             padding: 4px;
             border-radius: 99px;
         }
-
-        .text-button-label {padding: 0 4px 0 2px;}
-
         
         &.has-active-menu {background-color: var(--color-base-30);}
 
@@ -60,6 +57,7 @@
 .bases-search-row {
     border: unset;
     padding: 2px 4px;
+    input {animation: none !important;}
 }
 
 

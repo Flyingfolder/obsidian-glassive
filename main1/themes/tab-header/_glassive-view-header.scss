@@ -12,13 +12,14 @@
     width: 100%;
     min-height: var(--height-tab-header-cover);
     z-index: 1;
-    background-color: color-mix(in oklab, $background-primary 60%, transparent);
-    background: linear-gradient(to top,
-        color-mix(in oklab, $background-primary 60%, transparent) 0,
-        color-mix(in oklab, $background-primary 40%, transparent) 8px,
-        color-mix(in oklab, $background-primary 60%, transparent) 100%,
+    background: linear-gradient(to bottom,
+        color-mix(in oklab, $background-primary 80%, transparent) 0,
+        color-mix(in oklab, $background-primary 25%, transparent) calc(100% - 10px),
+        color-mix(in oklab, $background-primary 50%, transparent) 100%,
     );
-    backdrop-filter: blur(4px) var(--backgrop-filter-brightness-tab-header);
+    background-color: color-mix(in oklab, $background-primary 30%, transparent);
+    // backdrop-filter: blur(4px) var(--backgrop-filter-brightness-tab-header);
+    backdrop-filter: var(--backdrop-filter-glass);
 }
 
 @mixin floating-view-header {
@@ -44,6 +45,12 @@
         // backdrop-filter: blur(6px) var(--backgrop-filter-brightness-tab-header);
     }
 }
+
+
+// 下次可以试试新的技术：使用 margin 往上推，然后用padding 拉回来
+
+
+
 
 body.glassive-view-header {
 .workspace-split.mod-root .workspace-tabs.mod-top {

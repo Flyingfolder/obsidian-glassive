@@ -66,28 +66,30 @@
 
         // search input
         .community-modal-search {
-            max-width: 400px;
+            // max-width: 400px;
             width: 100%; //顶飞强制换航
             flex-grow: 1;
 
-            .search-input-container {@include glassive-control-search($control-max-width: unset);}
-            .clickable-icon {@include glassive-control-icon;}     //filter
+            .search-input-container {
+                @include glassive-control-search($control-max-width: unset);
+
+                max-width: 320px;
+                margin-right: auto;
+            }
+            .clickable-icon {@include glassive-control-text-icon($icon-class: ".text-button-icon");}     //filter
         }
         
 
-        // show installed
+        // show installed 注意：这部分代码在2027年2月28日删除
         .community-modal-search+.setting-item.mod-toggle {
             .setting-item-info {display: none;}
-
-            margin-left: 12px;
 
             @include glassive-control-text-changingfromtoggles($label: 'Installed');
 
             margin-left: 12px;
-
-
         }
 
+        // wrapper
         &+.community-modal-search-results-wrapper {
             border: unset;
 
@@ -300,22 +302,60 @@
 
 
 
+.modal.mod-community-modal {
+    overflow: visible;
+    transition: 
+        translate $anim-duration-fast ease,
+        scale $anim-duration-fast ease;
 
 
-// .community-modal-details {
-//     position: absolute;
-//     z-index: 1;
-//     width: 100%;
-//     height: 100%;
-//     // background-color: $background-primary;
-//     border-radius: var(--modal-radius);
-//     corner-shape: squircle;
-//     box-shadow: $shadow-l;
+    &:has(>.modal-content>.community-modal-details) {
+        .modal-header-button {
+            opacity: 0.5;
+            filter: blur(1px);
+            pointer-events: none;
+        }
 
-// }
+       
+        .community-modal-sidebar {
+            pointer-events: none;
+        }
+    }
+}
 
 
-// .modal-sidebar.community-modal-sidebar.is-showing-details {
-//     translate: 0 -100px 0;
-//     scale: 0.4;
-// }
+.community-modal-sidebar {
+    .community-modal-search {
+        padding-inline-end: 40px !important;
+    }
+
+    &.is-showing-details {
+        opacity: 0.5;
+        filter: blur(1px);
+    }
+
+}
+
+.community-modal-details {
+    position: absolute;
+    z-index: 1;
+    width: 55%;
+    height: 85%;
+    border-radius: var(--modal-radius);
+    corner-shape: squircle;
+    box-shadow: $shadow-l;
+    left: 50%;
+    translate: -50% 60px;
+    animation:             
+        fade-in $anim-duration-moderate ease-out none,
+        pop-in-subtle $anim-duration-moderate ease-out none;
+    border: 1px solid $background-modifier-seperator-subtle;
+    background: var(--liquid-sidebar-background-image);
+    background-color: $background-primary;
+
+    .community-modal-meta {
+        // background-color: var(--color-base-25);
+        background-color: $background-modifier-hover-subtle;
+    }
+}
+

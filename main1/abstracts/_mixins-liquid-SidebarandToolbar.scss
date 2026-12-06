@@ -10,6 +10,7 @@ $titlebar-height: 48px;
 // @use '../components/buttons' as *;
 
 @mixin liquid-glass-bg-normal($with-shadow: true, $with-border: true) {
+    background-color: transparent;
     background: var(--background-glass);
     backdrop-filter: var(--backdrop-filter-glass);
     

@@ -161,6 +161,22 @@
 }
 
 
+@mixin glassive-control-text-icon($icon-class, $selected-modifier: null) {
+    @include _glassive-controls-base();
+    @include glassive-controls-states($selected-modifier); 
+
+    padding: 0 4px;
+    gap: 0px;
+    min-width: fit-content;
+    min-height: 32px;
+
+    :is( #{$icon-class} ) {
+        padding: 4px;
+    }
+}
+
+
+
 
 @mixin glassive-control-search($control-max-width: 320px) {
     @include _glassive-controls-base();
