@@ -6,6 +6,11 @@
 
 
 
+// lucide/x（24×24, stroke 2），用于替换社区插件详情页“返回”按钮的左箭头
+$icon-x: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2724%27 height=%2724%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M18 6 6 18%27/%3E%3Cpath d=%27m6 6 12 12%27/%3E%3C/svg%3E");
+
+
+
 .modal.mod-community-modal  {
     background-color: $background-primary;
     background-image: unset;
@@ -57,26 +62,23 @@
         padding: 8px 8px 20px;
         height: 60px;
 
-        // 效果：压暗
-        // background: linear-gradient(to bottom,
-        //     color-mix(in oklch, $background-primary 90%, transparent) 0,
-        //     color-mix(in oklch, $background-primary 60%, transparent) 80%,
-        //     color-mix(in oklch, $background-primary 20%, transparent) 100%);
-
 
         // search input
         .community-modal-search {
             // max-width: 400px;
             width: 100%; //顶飞强制换航
             flex-grow: 1;
+            -webkit-app-region: drag;
 
             .search-input-container {
-                @include glassive-control-search($control-max-width: unset);
+                @include glassive-control-search($control-max-width: 320px);
 
-                max-width: 320px;
                 margin-right: auto;
             }
-            .clickable-icon {@include glassive-control-text-icon($icon-class: ".text-button-icon");}     //filter
+
+            .clickable-icon {
+                @include glassive-control-text-icon($icon-class: ".text-button-icon");
+            }     //filter
         }
         
 
@@ -93,7 +95,9 @@
         &+.community-modal-search-results-wrapper {
             border: unset;
 
-            .community-modal-search-results {padding: 80px 20px;}
+            .community-modal-search-results {
+                gap: 32px 20px;
+            }
         }
 
     }
@@ -101,15 +105,22 @@
 
 
 .community-modal-search-results-wrapper {
-    border: unset;
-        mask-image: linear-gradient(to bottom,
-            rgb(0 0 0 /20%) 0,
-            rgb(0 0 0 /50%) 56px,
-            black 80px);
+    mask-image: linear-gradient(to bottom,
+        rgb(0 0 0 /20%) 0,
+        rgb(0 0 0 /50%) 36px,
+        black 60px);
+    // scrollbar-color: auto;
+    // &::-webkit-scrollbar { width: 8px; }
+    // &::-webkit-scrollbar-track { margin-top: 60px; }
+    // &::-webkit-scrollbar-thumb { background: green; border-radius: 4px; }
+
+
+    @include macos-scroll-bar($top-offset: 60px);
+
+    
 
     .community-modal-search-results {
-        gap: 32px 20px;
-
+        padding: 72px 20px;
     }
 }
 
@@ -137,7 +148,6 @@
 .community-modal-search-results-wrapper .community-modal-search-results .community-item {
     border-radius: 32px;
     corner-shape: squircle;
-    max-width: 280px;
     overflow: hidden;
     background-color: unset;
     background-color: $background-modifier-hover-exsubtle;
@@ -294,6 +304,36 @@
 
 
 
+// body.is-frameless.in-progress,
+// body.is-frameless.is-hidden-frameless.starter,
+body.is-frameless.is-hidden-frameless.is-popout-modal:not(.is-fullscreen),
+// body.is-frameless:not(.is-hidden-frameless, .is-fullscreen) 
+{
+    padding-top: unset;
+
+    --traffic-lights-offset-x: 50px;
+    --traffic-lights-offset-y: 50px;
+
+    .titlebar {
+        display: none;
+    }
+
+
+    .modal.mod-settings {
+        .setting-search-container {
+            // --input-height: 28px;
+
+            padding-top: 48px;
+            -webkit-app-region: drag;
+        }
+    }
+
+    .modal.mod-community-modal {
+        .community-modal-controls {
+            padding: 8px 8px 20px 96px;
+        }
+    }
+}
 
 
 
@@ -301,24 +341,29 @@
 
 
 
+
+// 全新的 community page
 
 .modal.mod-community-modal {
-    overflow: visible;
     transition: 
         translate $anim-duration-fast ease,
         scale $anim-duration-fast ease;
 
 
     &:has(>.modal-content>.community-modal-details) {
+        --glassive-control-background: var(--background-secondary);
+
         .modal-header-button {
             opacity: 0.5;
-            filter: blur(1px);
+            // filter: blur(1px);
             pointer-events: none;
         }
 
        
         .community-modal-sidebar {
             pointer-events: none;
+            opacity: 0.5;
+            // filter: blur(1px);
         }
     }
 }
@@ -326,12 +371,7 @@
 
 .community-modal-sidebar {
     .community-modal-search {
-        padding-inline-end: 40px !important;
-    }
-
-    &.is-showing-details {
-        opacity: 0.5;
-        filter: blur(1px);
+        // padding-inline-end: 40px !important;
     }
 
 }
@@ -356,6 +396,15 @@
     .community-modal-meta {
         // background-color: var(--color-base-25);
         background-color: $background-modifier-hover-subtle;
+    }
+
+    .setting-page-titlebar {
+        justify-content: flex-end;
+        padding: 8px 8px 20px;
+    }
+
+    .setting-page-back-button .svg-icon.lucide-chevron-left {
+        @include replace-svg-icon($icon-x, var(--icon-color, currentColor));
     }
 }
 

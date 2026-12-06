@@ -84,3 +84,160 @@
         &:focus-within {box-shadow: $shadow-focus-border;}
     }
 }
+
+
+
+
+
+/* 必须放在样式表最外层：驱动伪元素平滑淡入淡出 */
+@property --mac-sb-alpha {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+}
+
+/**
+ * macOS 27 (Golden Gate) 风格滚动条复刻
+ * @param {Length} $top-offset    纵向轨道顶部留白（如通顶窗口需避开顶栏/红绿灯区可传 152px）
+ * @param {Length} $bottom-offset 纵向轨道底部留白（避开 macOS 27 窗口圆角）
+ * @param {Length} $inline-offset 横向轨道左右留白
+ * @param {Boolean} $reveal-on-hover 是否在鼠标移入容器时即浮现（设为 false 则仅在滚动/聚焦时浮现，需配合 JS data-scrolling）
+ */
+@mixin macos-scroll-bar(
+    $top-offset: 6px,
+    $bottom-offset: 6px,
+    $inline-offset: 6px,
+    $reveal-on-hover: true
+) {
+    /* 强制恢复 ::-webkit-scrollbar 渲染权（防止全局 scrollbar-width: thin 禁用伪元素） */
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+
+    /* 颜色源：优先读取自定义变量或 Obsidian --text-normal，兜底自适应系统深浅色 */
+    --mac-sb-base: var(--mac-sb-color, var(--text-normal, light-dark(#000, #fff)));
+    --mac-sb-rim: light-dark(#fff, #fff);
+    --mac-sb-alpha: 0;
+
+    /* 移出/停止滚动后驻留 0.5s 再平滑淡出（贴合 macOS 原生消失节奏） */
+    transition: --mac-sb-alpha 0.35s cubic-bezier(0.25, 0.1, 0.25, 1) 0.5s;
+
+    @if $reveal-on-hover {
+        &:hover {
+            --mac-sb-alpha: 0.42; /* macOS 26/27 提高了常规态对比度 */
+
+            transition: --mac-sb-alpha 0.12s ease-out 0s;
+        }
+    }
+
+    /* 支持键盘导航聚焦，以及配合 JS 实现原生“仅滚动时浮现” */
+    &:focus-within,
+    &[data-scrolling="true"] {
+        --mac-sb-alpha: 0.42;
+
+        transition: --mac-sb-alpha 0.12s ease-out 0s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+
+        &:hover,
+        &:focus-within,
+        &[data-scrolling="true"] {
+            transition: none;
+        }
+    }
+
+    /* 槽位总尺寸 14px（对齐 macOS NSScroller 常规槽宽） */
+    &::-webkit-scrollbar {
+        width: 14px;
+        height: 14px;
+        background: transparent;
+    }
+
+    /* 区分纵/横轨道边距，防止 margin-top 污染横向滚动条 */
+    &::-webkit-scrollbar-track:vertical {
+        margin-top: $top-offset;
+        margin-bottom: $bottom-offset;
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-track:horizontal {
+        margin-left: $inline-offset;
+        margin-right: $inline-offset;
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-corner {
+        background: transparent;
+    }
+
+    /* 滑块公共材质：Liquid Glass 微反差高光内描边 + 胶囊裁切 */
+    &::-webkit-scrollbar-thumb {
+        border-style: solid;
+        border-color: transparent;
+        background-clip: content-box;
+        background-color: rgb(from var(--mac-sb-base) r g b / var(--mac-sb-alpha));
+
+        /* 随透明度同步缩放的 0.5px 玻璃微高光内描边，防止透明度为 0 时残留幽灵框 */
+        box-shadow: inset 0 0 0 0.5px rgb(from var(--mac-sb-rim) r g b / calc(var(--mac-sb-alpha) * 0.45));
+    }
+
+    /* ================= 纵向滑块（右侧锚定 2px，悬停仅向左侧内容区加宽） ================= */
+    &::-webkit-scrollbar-thumb:vertical {
+        min-height: 36px; /* 扣除上下各 2px 边框后，最短视觉长度为 32px */
+
+        /* 上 2px | 右(外侧) 2px | 下 2px | 左(内侧) 6px -> 视觉宽度 6px */
+        border-width: 2px 2px 2px 6px;
+
+        /* 椭圆圆角精确补偿：确保扣除 6px/2px 非对称边框后，内部四角的圆角半径严格等于 3px */
+        border-radius: 9px 5px 5px 9px / 5px;
+    }
+
+    /* RTL（从右到左语言）镜像支持：纵向滚动条在左侧时改为向右加宽 */
+    &:dir(rtl)::-webkit-scrollbar-thumb:vertical {
+        border-width: 2px 6px 2px 2px;
+        border-radius: 5px 9px 9px 5px / 5px;
+    }
+
+    /* 纵向悬停：外侧 2px 与上下 2px 绝对静止（零纵向抖动），仅向内侧从 6px 生长至 10px */
+    &::-webkit-scrollbar-thumb:vertical:hover,
+    &:dir(rtl)::-webkit-scrollbar-thumb:vertical:hover {
+        border-width: 2px;
+        border-radius: 999px; /* 四边均为 2px，7px - 2px = 5px 完美对称半圆 */
+        background-color: rgb(from var(--mac-sb-base) r g b / 58%);
+        box-shadow: inset 0 0 0 0.5px rgb(from var(--mac-sb-rim) r g b / 28%);
+    }
+
+    &::-webkit-scrollbar-thumb:vertical:active,
+    &:dir(rtl)::-webkit-scrollbar-thumb:vertical:active {
+        border-width: 2px;
+        border-radius: 999px;
+        background-color: rgb(from var(--mac-sb-base) r g b / 72%);
+        box-shadow: inset 0 0 0 0.5px rgb(from var(--mac-sb-rim) r g b / 35%);
+    }
+
+    /* ================= 横向滑块（底边锚定 2px，悬停仅向上方内容区加高） ================= */
+    &::-webkit-scrollbar-thumb:horizontal {
+        min-width: 36px; /* 防止宽表格横向滑块缩成圆点 */
+
+        /* 上(内侧) 6px | 右 2px | 下(外侧) 2px | 左 2px -> 视觉高度 6px */
+        border-width: 6px 2px 2px 2px;
+
+        /* 椭圆圆角精确补偿：内部四角半径严格等于 3px */
+        border-radius: 5px / 9px 9px 5px 5px;
+    }
+
+    &::-webkit-scrollbar-thumb:horizontal:hover {
+        border-width: 2px;
+        border-radius: 999px;
+        background-color: rgb(from var(--mac-sb-base) r g b / 58%);
+        box-shadow: inset 0 0 0 0.5px rgb(from var(--mac-sb-rim) r g b / 28%);
+    }
+
+    &::-webkit-scrollbar-thumb:horizontal:active {
+        border-width: 2px;
+        border-radius: 999px;
+        background-color: rgb(from var(--mac-sb-base) r g b / 72%);
+        box-shadow: inset 0 0 0 0.5px rgb(from var(--mac-sb-rim) r g b / 35%);
+    }
+}
