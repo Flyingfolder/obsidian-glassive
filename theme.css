@@ -542,16 +542,14 @@ body {
 }
 
 .menu {
+  background-color: transparent;
   background: var(--background-glass);
   -webkit-backdrop-filter: var(--backdrop-filter-glass);
           backdrop-filter: var(--backdrop-filter-glass);
   border: 1px solid color-mix(in oklch, var(--mono-100) 12%, transparent);
   box-shadow: var(--shadow-s), var(--glass-shadow-inset-l);
   line-height: 16px;
-  border-radius: var(--menu-radius);
   corner-shape: squircle;
-  border: var(--menu-border-width) solid var(--menu-border-color);
-  background-color: color-mix(in oklab, var(--background-primary) 50%, transparent);
 }
 
 .menu .menu-scroll {
@@ -1106,6 +1104,7 @@ input.prompt-input:focus-visible {
 }
 
 .prompt .prompt-results {
+  background-color: transparent;
   background: var(--background-glass);
   -webkit-backdrop-filter: var(--backdrop-filter-glass);
           backdrop-filter: var(--backdrop-filter-glass);
@@ -1256,6 +1255,7 @@ body.mod-macos div [type="range"]:active::-webkit-slider-thumb {
 .suggestion-container {
   transform-origin: 50% -20%;
   animation: fade-in var(--anim-duration-moderate) ease-out none, pop-in var(--anim-duration-moderate) cubic-bezier(0.32, 0.1, 0.2, 0.99) forwards;
+  background-color: transparent;
   background: var(--background-glass);
   -webkit-backdrop-filter: var(--backdrop-filter-glass);
           backdrop-filter: var(--backdrop-filter-glass);
@@ -1264,6 +1264,7 @@ body.mod-macos div [type="range"]:active::-webkit-slider-thumb {
 }
 
 .suggestion-container.mod-search-suggestion {
+  background-color: transparent;
   background: var(--background-glass);
   -webkit-backdrop-filter: var(--backdrop-filter-glass);
           backdrop-filter: var(--backdrop-filter-glass);
@@ -1310,6 +1311,7 @@ body.mod-macos div [type="range"]:active::-webkit-slider-thumb {
 }
 
 .suggestion-container:has(.search-input-container) .search-input-container {
+  background-color: transparent;
   background: var(--background-glass);
   -webkit-backdrop-filter: var(--backdrop-filter-glass);
           backdrop-filter: var(--backdrop-filter-glass);
@@ -1325,6 +1327,7 @@ body.mod-macos div [type="range"]:active::-webkit-slider-thumb {
   border-radius: 16px;
   padding: 8px;
   box-shadow: var(--shadow-l), var(--glass-shadow-inset-l), var(--glass-shadow-inset-edge);
+  background-color: transparent;
   background: var(--background-glass);
   -webkit-backdrop-filter: var(--backdrop-filter-glass);
           backdrop-filter: var(--backdrop-filter-glass);
@@ -2453,23 +2456,23 @@ body {
 }
 
 .workspace-leaf-content[data-type="bases"] .bases-toolbar .bases-toolbar-item:not(.bases-toolbar-result-count) .text-icon-button {
-  padding: 0 12px;
+  padding: 0 4px;
+  gap: 0px;
   min-width: fit-content;
   min-height: 32px;
+}
 
-  --icon-color-hover: var(--text-normal);
+.workspace-leaf-content[data-type="bases"] .bases-toolbar .bases-toolbar-item:not(.bases-toolbar-result-count) .text-icon-button :is(.text-button-icon) {
+  padding: 4px;
+}
 
-  padding: 0 4px;
-  gap: 0;
+.workspace-leaf-content[data-type="bases"] .bases-toolbar .bases-toolbar-item:not(.bases-toolbar-result-count) .text-icon-button .text-button-label {
+  padding: 0 4px 0 2px;
 }
 
 .workspace-leaf-content[data-type="bases"] .bases-toolbar .bases-toolbar-item:not(.bases-toolbar-result-count) .text-icon-button .text-button-icon:first-child {
   padding: 4px;
   border-radius: 99px;
-}
-
-.workspace-leaf-content[data-type="bases"] .bases-toolbar .bases-toolbar-item:not(.bases-toolbar-result-count) .text-icon-button .text-button-label {
-  padding: 0 4px 0 2px;
 }
 
 .workspace-leaf-content[data-type="bases"] .bases-toolbar .bases-toolbar-item:not(.bases-toolbar-result-count) .text-icon-button.has-active-menu {
@@ -2497,6 +2500,10 @@ body {
 .bases-search-row {
   border: unset;
   padding: 2px 4px;
+}
+
+.bases-search-row input {
+  animation: none !important;
 }
 
 .workspace-leaf-content[data-type="bases"] {
@@ -5276,7 +5283,6 @@ body:not(.is-grabbing) .tree-item-self.search-result-file-title:hover {
 }
 
 .modal.mod-community-modal .modal-sidebar .community-modal-controls .community-modal-search {
-  max-width: 400px;
   width: 100%;
   flex-grow: 1;
 }
@@ -5332,6 +5338,11 @@ body:not(.is-grabbing) .tree-item-self.search-result-file-title:hover {
   background: var(--glassive-control-background);
 }
 
+.modal.mod-community-modal .modal-sidebar .community-modal-controls .community-modal-search .search-input-container {
+  max-width: 320px;
+  margin-right: auto;
+}
+
 .modal.mod-community-modal .modal-sidebar .community-modal-controls .community-modal-search .clickable-icon {
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
   border: unset;
@@ -5383,9 +5394,14 @@ body:not(.is-grabbing) .tree-item-self.search-result-file-title:hover {
 }
 
 .modal.mod-community-modal .modal-sidebar .community-modal-controls .community-modal-search .clickable-icon {
-  padding: 4px;
-  min-width: 32px;
+  padding: 0 4px;
+  gap: 0px;
+  min-width: fit-content;
   min-height: 32px;
+}
+
+.modal.mod-community-modal .modal-sidebar .community-modal-controls .community-modal-search .clickable-icon :is(.text-button-icon) {
+  padding: 4px;
 }
 
 .modal.mod-community-modal .modal-sidebar .community-modal-controls .community-modal-search + .setting-item.mod-toggle .setting-item-info {
@@ -5393,7 +5409,6 @@ body:not(.is-grabbing) .tree-item-self.search-result-file-title:hover {
 }
 
 .modal.mod-community-modal .modal-sidebar .community-modal-controls .community-modal-search + .setting-item.mod-toggle {
-  margin-left: 12px;
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
   border: unset;
   padding: 4px;
@@ -5621,6 +5636,50 @@ body:not(.is-grabbing) .tree-item-self.search-result-file-title:hover {
   padding: 4px 0;
 }
 
+.modal.mod-community-modal {
+  overflow: visible;
+  transition: translate var(--anim-duration-fast) ease, scale var(--anim-duration-fast) ease;
+}
+
+.modal.mod-community-modal:has(> .modal-content > .community-modal-details) .modal-header-button {
+  opacity: 0.5;
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+.modal.mod-community-modal:has(> .modal-content > .community-modal-details) .community-modal-sidebar {
+  pointer-events: none;
+}
+
+.community-modal-sidebar .community-modal-search {
+  padding-inline-end: 40px !important;
+}
+
+.community-modal-sidebar.is-showing-details {
+  opacity: 0.5;
+  filter: blur(1px);
+}
+
+.community-modal-details {
+  position: absolute;
+  z-index: 1;
+  width: 55%;
+  height: 85%;
+  border-radius: var(--modal-radius);
+  corner-shape: squircle;
+  box-shadow: var(--shadow-l);
+  left: 50%;
+  translate: -50% 60px;
+  animation: fade-in var(--anim-duration-moderate) ease-out none, pop-in-subtle var(--anim-duration-moderate) ease-out none;
+  border: 1px solid color-mix(in oklch, var(--mono-100) 7%, transparent);
+  background: var(--liquid-sidebar-background-image);
+  background-color: var(--background-primary);
+}
+
+.community-modal-details .community-modal-meta {
+  background-color: color-mix(in oklch, var(--mono-100) 5%, transparent);
+}
+
 .modal.mod-file-browser .modal-view-options-toolbar {
   color: var(--mono-100);
   box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
@@ -5775,6 +5834,7 @@ body:not(.is-grabbing) .tree-item-self.search-result-file-title:hover {
 }
 
 .context-menu {
+  background-color: transparent;
   background: var(--background-glass);
   -webkit-backdrop-filter: var(--backdrop-filter-glass);
           backdrop-filter: var(--backdrop-filter-glass);
@@ -6118,10 +6178,10 @@ body {
   --background-modifier-border: color-mix(in oklch, var(--mono-100) 7%, transparent);
   --background-glass: linear-gradient(
       180deg,
-      rgb(255 255 255 / 58%) 0%,
-      rgb(255 255 255 / 35%) 100%
+      rgb(255 255 255 / 75%) 0%,
+      rgb(255 255 255 / 55%) 100%
     );
-  --backdrop-filter-glass: blur(8px) contrast(1.10) saturate(180%) brightness(1.13);
+  --backdrop-filter-glass: blur(6px) contrast(1.06) saturate(180%) brightness(1.06);
   --background-glass-subtle: rgb(255 255 255 / 60%);
   --backdrop-filter-glass-subtle: blur(4px) saturate(190%) brightness(1.03);
   --backdrop-filter-scrolledge: blur(6px) saturate(125%) brightness(1.03);
@@ -6537,10 +6597,10 @@ body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .wor
   width: 100%;
   min-height: var(--height-tab-header-cover);
   z-index: 1;
-  background-color: color-mix(in oklab, var(--background-primary) 60%, transparent);
-  background: linear-gradient(to top, color-mix(in oklab, var(--background-primary) 60%, transparent) 0, color-mix(in oklab, var(--background-primary) 40%, transparent) 8px, color-mix(in oklab, var(--background-primary) 60%, transparent) 100%);
-  -webkit-backdrop-filter: blur(4px) var(--backgrop-filter-brightness-tab-header);
-          backdrop-filter: blur(4px) var(--backgrop-filter-brightness-tab-header);
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--background-primary) 80%, transparent) 0, color-mix(in oklab, var(--background-primary) 25%, transparent) calc(100% - 10px), color-mix(in oklab, var(--background-primary) 50%, transparent) 100%);
+  background-color: color-mix(in oklab, var(--background-primary) 30%, transparent);
+  -webkit-backdrop-filter: var(--backdrop-filter-glass);
+          backdrop-filter: var(--backdrop-filter-glass);
 }
 
 body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-tab-container:has(.workspace-leaf:not([style*="display: none"]) > [data-type="markdown"]) .workspace-leaf-content[data-type="markdown"] .view-header {
@@ -6574,10 +6634,10 @@ body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .wor
   width: 100%;
   min-height: var(--height-tab-header-cover);
   z-index: 1;
-  background-color: color-mix(in oklab, var(--background-primary) 60%, transparent);
-  background: linear-gradient(to top, color-mix(in oklab, var(--background-primary) 60%, transparent) 0, color-mix(in oklab, var(--background-primary) 40%, transparent) 8px, color-mix(in oklab, var(--background-primary) 60%, transparent) 100%);
-  -webkit-backdrop-filter: blur(4px) var(--backgrop-filter-brightness-tab-header);
-          backdrop-filter: blur(4px) var(--backgrop-filter-brightness-tab-header);
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--background-primary) 80%, transparent) 0, color-mix(in oklab, var(--background-primary) 25%, transparent) calc(100% - 10px), color-mix(in oklab, var(--background-primary) 50%, transparent) 100%);
+  background-color: color-mix(in oklab, var(--background-primary) 30%, transparent);
+  -webkit-backdrop-filter: var(--backdrop-filter-glass);
+          backdrop-filter: var(--backdrop-filter-glass);
 }
 
 body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-tab-container:has(.workspace-leaf:not([style*="display: none"]) > [data-type="canvas"]) .workspace-leaf-content[data-type="canvas"] .view-header {
@@ -6615,7 +6675,6 @@ body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .wor
 .view-header .view-actions .clickable-icon {
   border-radius: 99px;
   corner-shape: unset;
-  padding: 3px 7px;
   margin: 0;
 }
 
