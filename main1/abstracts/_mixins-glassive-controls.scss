@@ -16,9 +16,10 @@
 @mixin _glassive-controls-base() {
     
     box-shadow: $shadow-raised-control-item, var(--shadow-glass-border);
-    border: unset;
-    padding: 4px;
+    min-width: 28px;
     margin: unset;
+    padding: 4px;
+    border: unset;
     border-radius: 99px;
     corner-shape: unset;
     background: $glassive-control-background;
@@ -31,20 +32,20 @@
     font-size: $font-ui-small;
     line-height: 18px;
     // 
-    &,* {color: var(--mono-100);}
+    & {color: var(--mono-100);}
 
     // 
     // width: 32px; //似乎width 不适合设计
-
+    
     height: 100%;
     max-height: 32px;
+}
 
-
+@mixin _glassive-control-icons-inner {
     svg.svg-icon {
+        // color: ;
         --icon-size: 16px;
         --icon-stroke: 1.7px;
-
-        filter: drop-shadow(0 0 10px rgb(var(--mono-rgb-100) / 100%));
     }
 }
 
@@ -79,6 +80,7 @@
 
 @mixin glassive-control-group-with-icons($auto-detect-only-child: false, $button-type: div) {
     @include _glassive-controls-base();
+    @include _glassive-control-icons-inner();
 
 
     gap: 3px;
@@ -101,17 +103,9 @@
         //只有一个icon：让按钮直接填充整个大小
         &:has(>*:only-child) {
             padding: unset;
-
-            &>* {
-                width: 32px;
-                height: 32px;
-            }
+            width: 32px; 
+            //这样写似乎可以避免引发community page 的卡顿
         } 
-
-        // &>#{$button-type}:only-child {
-            // padding: 8px;
-            // width: 24px;
-        // }
     }
 
     @else {
@@ -129,6 +123,7 @@
 
 @mixin glassive-control-icon($is-grouped: false) {
     @include _glassive-controls-base();
+    @include _glassive-control-icons-inner();
     @include glassive-controls-states;
 
 
@@ -163,9 +158,10 @@
 
 @mixin glassive-control-text-icon($icon-class, $selected-modifier: null) {
     @include _glassive-controls-base();
+    @include _glassive-control-icons-inner();
     @include glassive-controls-states($selected-modifier); 
 
-    padding: 0 4px;
+    padding: 0 5px 0 4px;
     gap: 0px;
     min-width: fit-content;
     min-height: 32px;
@@ -201,6 +197,7 @@
 
 @mixin glassive-control-text-changingfromtoggles($label) {
     @include _glassive-controls-base();
+    @include _glassive-control-icons-inner();
     @include glassive-controls-states;
 
     padding: 0 12px;

@@ -33,21 +33,25 @@ $icon-x: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 w
 }
 
 
+// ================================================================================================================================================
+// title bar ------------------------------------------------------------------------------------------------------------------------------
 
 
+body:not(.is-popout-modal) .modal.mod-community-modal .community-modal-sidebar .community-modal-search {
+    padding: $modal-titlebar-padding;
+}
+
+.community-modal-sidebar .community-modal-search {
+    padding: $popout-modal-titlebar-padding-modmacos;
+    margin: unset;
+}
 
 .modal.mod-community-modal .modal-sidebar  {
     position: relative;
     min-width: 320px;
-    z-index: 1;
     padding: unset;
     
     .community-modal-search-summary.u-muted {display: none;}
-
-    .community-modal-controls>* {
-        margin: unset;
-        padding: unset;
-    }
 
     // 当没有右侧的详情页面的时候：
     // 把头部的 各个控件都做成悬浮的样式 ---–---–---–---–---–---–---–---–---–---–
@@ -59,14 +63,11 @@ $icon-x: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 w
         width: 100%;
         z-index: 1;
         backdrop-filter: unset;
-        padding: 8px 8px 20px;
-        height: 60px;
-
 
         // search input
         .community-modal-search {
             // max-width: 400px;
-            width: 100%; //顶飞强制换航
+            // width: 100%; //顶飞强制换航
             flex-grow: 1;
             -webkit-app-region: drag;
 
@@ -104,20 +105,16 @@ $icon-x: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 w
 }
 
 
+
+// 遮罩效果 scroll edge --------------------------------------------------------------------------------------------------------------
+
 .community-modal-search-results-wrapper {
     mask-image: linear-gradient(to bottom,
         rgb(0 0 0 /20%) 0,
         rgb(0 0 0 /50%) 36px,
         black 60px);
-    // scrollbar-color: auto;
-    // &::-webkit-scrollbar { width: 8px; }
-    // &::-webkit-scrollbar-track { margin-top: 60px; }
-    // &::-webkit-scrollbar-thumb { background: green; border-radius: 4px; }
 
-
-    @include macos-scroll-bar($top-offset: 60px);
-
-    
+    // @include macos-scroll-bar($top-offset: 60px);
 
     .community-modal-search-results {
         padding: 72px 20px;
@@ -181,7 +178,7 @@ $icon-x: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 w
         margin: 0 0 8px;
     }
 
-    &>*:not(.community-item-screenshot) {
+    &>div {
         padding-inline-start: 12px;
     }
 }
@@ -328,11 +325,7 @@ body.is-frameless.is-hidden-frameless.is-popout-modal:not(.is-fullscreen),
         }
     }
 
-    .modal.mod-community-modal {
-        .community-modal-controls {
-            padding: 8px 8px 20px 96px;
-        }
-    }
+
 }
 
 
@@ -340,7 +333,7 @@ body.is-frameless.is-hidden-frameless.is-popout-modal:not(.is-fullscreen),
 
 
 
-
+body.glassive-community-page {
 
 // 全新的 community page
 
@@ -351,50 +344,79 @@ body.is-frameless.is-hidden-frameless.is-popout-modal:not(.is-fullscreen),
 
 
     &:has(>.modal-content>.community-modal-details) {
-        --glassive-control-background: var(--background-secondary);
+        // --glassive-control-background: var(--background-secondary);
 
-        .modal-header-button {
-            opacity: 0.5;
-            // filter: blur(1px);
-            pointer-events: none;
-        }
+        // .modal-header-button {
+        //     opacity: 0.5;
+        //     // filter: blur(1px);
+        //     pointer-events: none;
+        // }
 
        
-        .community-modal-sidebar {
+        // .community-modal-sidebar {
+        //     pointer-events: none;
+        //     opacity: 0.5;
+        //     // filter: blur(1px);
+        // }
+        
+        
+    }
+
+    .community-modal-sidebar {
+        &::after {
+            content: '';
+            position: absolute;
+            z-index: 3;
+            inset: 0;
+            background-color: var(--mono-100);
+            // background-color: red;
+            opacity: 0;
+            transition: opacity $anim-duration-moderate;
             pointer-events: none;
-            opacity: 0.5;
-            // filter: blur(1px);
+        }
+
+        &.is-showing-details::after {
+            opacity: 0.08;
+        }
+
+        &.is-showing-details {
+            filter: blur(1px);
+            // opacity: 0.8;
+
+            // 用来避免用户点击后面的卡片
+            &::before {
+                content: '';
+                position: absolute;
+                z-index: 3;
+                inset: 0;
+            }
+
         }
     }
-}
-
-
-.community-modal-sidebar {
-    .community-modal-search {
-        // padding-inline-end: 40px !important;
-    }
 
 }
 
+
+// 插件详情页面。卡片形式展示
 .community-modal-details {
     position: absolute;
     z-index: 1;
     width: 55%;
-    height: 85%;
+    height: 90%;
     border-radius: var(--modal-radius);
     corner-shape: squircle;
     box-shadow: $shadow-l;
     left: 50%;
-    translate: -50% 60px;
+    translate: -50% 50px;
     animation:             
         fade-in $anim-duration-moderate ease-out none,
         pop-in-subtle $anim-duration-moderate ease-out none;
     border: 1px solid $background-modifier-seperator-subtle;
     background: var(--liquid-sidebar-background-image);
     background-color: $background-primary;
+    border-radius: 40px;
 
     .community-modal-meta {
-        // background-color: var(--color-base-25);
         background-color: $background-modifier-hover-subtle;
     }
 
@@ -408,3 +430,4 @@ body.is-frameless.is-hidden-frameless.is-popout-modal:not(.is-fullscreen),
     }
 }
 
+}

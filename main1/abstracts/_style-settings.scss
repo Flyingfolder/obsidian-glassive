@@ -113,7 +113,14 @@ settings:
         description.zh: 让阅读视图以圆角卡片的形式呈现，带柔和投影与更大留白。需要开启「缩减栏宽」（可读行宽）才会生效。
         type: class-toggle
         default: false
-
+    -
+        id: glassive-community-page
+        title: New plugin/theme page
+        title.zh: 全新的插件和主题界面
+        description: 
+        description.zh: 
+        type: class-toggle
+        default: true
     -
         id: animation
         title: Animation

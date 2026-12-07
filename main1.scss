@@ -37,7 +37,7 @@
 @use 'main1/components/tooltips';
 @use 'main1/components/vault-profile';
 
-// 5. Editor — 编辑区（阅读/源码模式）样式
+// // 5. Editor — 编辑区（阅读/源码模式）样式
 @use 'main1/editor/basic';
 @use 'main1/editor/callouts';
 @use 'main1/editor/find-and-replace';
@@ -48,7 +48,7 @@
 
 
 
-// // 6. Pages — 页面级样式
+// 6. Pages — 页面级样式
 
 // base
 @use 'main1/pages/base/base-basic';
@@ -57,49 +57,39 @@
 @use 'main1/pages/base/base-menu-filter-form-item';
 // 
 @use 'main1/pages/base/base-embed';
-@use 'main1/pages/base/base-toolbar-layout';
+@use 'main1/pages/base/base-toolbar-layout'; 
 @use 'main1/pages/base/base-view-table';
 @use 'main1/pages/base/base-view-kanban';
 @use 'main1/pages/base/base-view-card';
 
-// core plugin
-@use 'main1/pages/corePlugin-canvas-UI';
+// // core plugin
+@use 'main1/pages/corePlugin-canvas-UI'; 
 @use 'main1/pages/corePlugin-canvas';
 @use 'main1/pages/corePlugin-fileRecovery';
 @use 'main1/pages/plugin-callout-editor';
-@use 'main1/pages/plugin-iconic';
-// @use 'main1/pages/plugin-commander';
 @use 'main1/pages/detailed-pages/commander-macros';
-@use 'main1/pages/plugin-style-settings';
-@use 'main1/pages/plugin-vertical-tabs';
+@use 'main1/pages/plugin-style-settings'; 
 @use 'main1/pages/reading-view';
 @use 'main1/pages/search-global';
 @use 'main1/pages/empty-tab';
 @use 'main1/pages/workspace-leaf-content';
 @use 'main1/pages/file-explorer';
 @use 'main1/pages/empty-search-result';
-// @use 'main1/pages/plugin-modalForm-newform_datatype';    //有问题，容易导致css动画卡顿
-// @use 'main1/pages/plugin-modalForm-newform_header';      //有问题，容易导致css动画卡顿
-// @use 'main1/pages/plugin-modalForm-newform_static';      //有问题，容易导致css动画卡顿
-// @use 'main1/pages/plugin-modalForm-newform_template';    //有问题，容易导致css动画卡顿
-
-
-
 @use 'main1/pages/plugin-quickAdd-setting-page';
-// @use 'main1/pages/plugin-quickAdd-templatesbuilder';
-
 @use 'main1/pages/settings';
-@use 'main1/pages/modal-community';
+@use 'main1/pages/modal-community'; 
 @use 'main1/pages/modal-file-browser-delete-attachments';
 @use 'main1/pages/modal-rename-file';
 
 
-// 7. Plugins — 插件专属样式
+// // 7. Plugins — 插件专属样式
 @use 'main1/plugins/another-callout-suggestions';
 @use 'main1/plugins/better-export-pdf';
 @use 'main1/plugins/excalidraw';
 @use 'main1/plugins/oh-my-claudian';
 @use 'main1/plugins/menu-hider';
+@use 'main1/plugins/plugin-iconic';
+@use 'main1/plugins/plugin-vertical-tabs';
 
 // 8. Themes — 主题级覆盖
 @use 'main1/themes/sidebar-bg';
@@ -108,12 +98,8 @@
 @use 'main1/themes/tab-header/tab-header-container-in-root';
 @use 'main1/themes/tab-header/tab-header-container-in-sidebar';
 @use 'main1/themes/tab-header/glassive-view-header';
-@use 'main1/themes/tab-header/tab-header-icons';
+@use 'main1/themes/tab-header/tab-header-icons'; 
 @use 'main1/themes/tab-header/folder-icon-in-file-path';
-
-// @use 'main1/themes/hide-properties-in-sidebar';
-// @use 'main1/themes/macos-close-button';
-// @use 'main1/themes/right-side-bar-multi-tabs';
 @use 'main1/themes/divider-horizontal-in-root';
 @use 'main1/themes/divider-in-sidedock';
 @use 'main1/themes/root-autocollapse-tab-header';
