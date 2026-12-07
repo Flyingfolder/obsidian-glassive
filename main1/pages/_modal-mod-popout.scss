@@ -1,0 +1,18 @@
+
+
+// body.is-frameless.in-progress,
+// body.is-frameless.is-hidden-frameless.starter,
+body.is-frameless.is-hidden-frameless.is-popout-modal:not(.is-fullscreen),
+// body.is-frameless:not(.is-hidden-frameless, .is-fullscreen) 
+{
+    padding-top: unset;
+
+    --traffic-lights-offset-x: 50px;
+    --traffic-lights-offset-y: 50px;
+
+    .titlebar {
+        display: none;
+    }
+
+
+}

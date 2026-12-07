@@ -35,7 +35,7 @@ body.mod-linux {
 // 交给 Obsidian 自身的 text-overflow 去省略。
 
 body:is(.mod-macos, .mod-windows, .mod-linux) {
-    .view-header-title-parent .view-header-breadcrumb {
+    .view-header-title-parent.mod-external-file .view-header-breadcrumb {
         // corner-shape: unset;
         // border-radius: 99px;
         // padding: 2px 6px;

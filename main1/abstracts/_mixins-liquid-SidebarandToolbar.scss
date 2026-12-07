@@ -7,14 +7,20 @@
 // $titlebar-height: 48px;
 $titlebar-padding-bottom: calc(8px + var(--titlebar-safe-area));
 $titlebar-padding-start-with-traffic-light: 96px;
-$titlebar-padding-end-with-modal-close-button: 48px;
+$titlebar-margin-end-with-modal-close-button: 40px;
 
-$modal-titlebar-padding: 8px $titlebar-padding-end-with-modal-close-button $titlebar-padding-bottom 8px;
+$modal-titlebar-padding: 8px 8px $titlebar-padding-bottom 8px;
 $popout-modal-titlebar-padding-modmacos: 8px 8px $titlebar-padding-bottom $titlebar-padding-start-with-traffic-light;
 
 body {
     --titlebar-safe-area: 12px;
 }
+
+
+
+
+
+
 
 
 // @use '../components/buttons' as *;

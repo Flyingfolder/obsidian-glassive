@@ -14,6 +14,13 @@
 
 
     // 左侧 ------------------------------------------
+
+    .setting-search-container {
+        padding-top: 48px;
+        -webkit-app-region: drag;
+    }
+
+
     .setting-search-results {
         gap: 4px;
 

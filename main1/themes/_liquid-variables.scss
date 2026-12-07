@@ -33,9 +33,10 @@ body {
 
 
 .is-focused.theme-light {
+  --glassive-control-background-color: rgb(255 255 255 / 20%);
   --glassive-control-background: 
       linear-gradient(rgb(255 255 255 / 40%), rgb(255 255 255 / 20%)),  
-    rgb(255 255 255 / 20%);
+      var(--glassive-control-background-color);
   // --glassive-control-dropdown-background: 
   //     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23000' opacity='0.9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' %3E%3Cpath d='m7 15 5 5 5-5'/%3E%3Cpath d='m7 9 5-5 5 5'/%3E%3C/svg%3E"),
   //     radial-gradient(ellipse,var(--dropdown-icon-background) 48%,transparent 50%), 
@@ -51,11 +52,13 @@ body {
 
 
 .is-focused.theme-dark {
+  --glassive-control-background-color: color-mix(in oklch, rgb(255 255 255) 7%, transparent);
   --glassive-control-background:
       linear-gradient(
           hsl(var(--interactive-accent-hsl), 4%), 
           hsl(var(--interactive-accent-hsl), 4%)), 
-      color-mix(in oklch, rgb(255 255 255) 7%, transparent);
+      var(--glassive-control-background-color);
+      
   // --glassive-control-dropdown-background:
   //     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23FFF' opacity='0.6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' %3E%3Cpath d='m7 15 5 5 5-5'/%3E%3Cpath d='m7 9 5-5 5 5'/%3E%3C/svg%3E"),
   //     radial-gradient(ellipse,var(--dropdown-icon-background) 48%,transparent 50%),

@@ -36,14 +36,20 @@ $icon-x: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 w
 // ================================================================================================================================================
 // title bar ------------------------------------------------------------------------------------------------------------------------------
 
-
-body:not(.is-popout-modal) .modal.mod-community-modal .community-modal-sidebar .community-modal-search {
+body:not(.is-popout-modal) .modal.mod-community-modal .community-modal-sidebar .community-modal-controls .community-modal-search {
     padding: $modal-titlebar-padding;
+    margin-right: $titlebar-margin-end-with-modal-close-button;
 }
 
 .community-modal-sidebar .community-modal-search {
     padding: $popout-modal-titlebar-padding-modmacos;
     margin: unset;
+}
+
+.modal.mod-community-modal:has(.community-modal-details) {
+    .modal-header-button {
+        filter: blur(1px);
+    }
 }
 
 .modal.mod-community-modal .modal-sidebar  {
@@ -193,41 +199,6 @@ body:not(.is-popout-modal) .modal.mod-community-modal .community-modal-sidebar .
 
 
 
-
-
-
-
-
-
-
-
-
-
-// 展开的时候 ------------------------------------------------------------------------------------------
-.modal.mod-community-modal .modal-sidebar:has(+.community-modal-details) {
-    .community-modal-search-results-wrapper {
-        // padding-right: 40px;
-    }
-
-    .community-modal-search+.setting-item.mod-toggle {
-        .setting-item-info {display: none;}
-
-        // @include glassive-control-text-changingfromtoggles($label: 'Installed');
-
-        height: 24px;
-        margin: 12px 0 0;
-    }
-}
-
-
-
-
-
-
-
-
-
-
 // 右侧的界面 ----------------------------------------------
 
 .community-modal-details {
@@ -301,32 +272,6 @@ body:not(.is-popout-modal) .modal.mod-community-modal .community-modal-sidebar .
 
 
 
-// body.is-frameless.in-progress,
-// body.is-frameless.is-hidden-frameless.starter,
-body.is-frameless.is-hidden-frameless.is-popout-modal:not(.is-fullscreen),
-// body.is-frameless:not(.is-hidden-frameless, .is-fullscreen) 
-{
-    padding-top: unset;
-
-    --traffic-lights-offset-x: 50px;
-    --traffic-lights-offset-y: 50px;
-
-    .titlebar {
-        display: none;
-    }
-
-
-    .modal.mod-settings {
-        .setting-search-container {
-            // --input-height: 28px;
-
-            padding-top: 48px;
-            -webkit-app-region: drag;
-        }
-    }
-
-
-}
 
 
 
@@ -341,26 +286,6 @@ body.glassive-community-page {
     transition: 
         translate $anim-duration-fast ease,
         scale $anim-duration-fast ease;
-
-
-    &:has(>.modal-content>.community-modal-details) {
-        // --glassive-control-background: var(--background-secondary);
-
-        // .modal-header-button {
-        //     opacity: 0.5;
-        //     // filter: blur(1px);
-        //     pointer-events: none;
-        // }
-
-       
-        // .community-modal-sidebar {
-        //     pointer-events: none;
-        //     opacity: 0.5;
-        //     // filter: blur(1px);
-        // }
-        
-        
-    }
 
     .community-modal-sidebar {
         &::after {
@@ -382,6 +307,7 @@ body.glassive-community-page {
         &.is-showing-details {
             filter: blur(1px);
             // opacity: 0.8;
+            // --glassive-control-background-color: #{$background-secondary};
 
             // 用来避免用户点击后面的卡片
             &::before {
@@ -401,8 +327,9 @@ body.glassive-community-page {
 .community-modal-details {
     position: absolute;
     z-index: 1;
-    width: 55%;
+    width: max(55%, 600px);
     height: 90%;
+    min-height: 400px;
     border-radius: var(--modal-radius);
     corner-shape: squircle;
     box-shadow: $shadow-l;
