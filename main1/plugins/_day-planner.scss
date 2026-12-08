@@ -1,0 +1,13 @@
+
+
+@use '../abstracts' as *; 
+
+
+:is([data-type="planner-timeline"], [data-type="planner-time-tracker"], [data-type="planner-weekly"]) .view-content {
+    --border-base: 1px solid #{$background-modifier-seperator-subtle};
+}
+
+
+// .padding.svelte-13lckf4 {
+//     height: 80px;
+// }

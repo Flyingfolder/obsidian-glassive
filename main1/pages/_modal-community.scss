@@ -17,8 +17,6 @@ $icon-x: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 w
 }
 
 .community-modal-details {
-    position: relative;
-
     .setting-page-titlebar {
         position: absolute;
         top: 0;
@@ -37,13 +35,11 @@ $icon-x: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 w
 // title bar ------------------------------------------------------------------------------------------------------------------------------
 
 body:not(.is-popout-modal) .modal.mod-community-modal .community-modal-sidebar .community-modal-controls .community-modal-search {
-    padding: $modal-titlebar-padding;
-    margin-right: $titlebar-margin-end-with-modal-close-button;
+    @include titlebar-with-modal-close-button;
 }
 
 .community-modal-sidebar .community-modal-search {
-    padding: $popout-modal-titlebar-padding-modmacos;
-    margin: unset;
+    @include titlebar-with-traffic-light;
 }
 
 .modal.mod-community-modal:has(.community-modal-details) {
@@ -75,7 +71,7 @@ body:not(.is-popout-modal) .modal.mod-community-modal .community-modal-sidebar .
             // max-width: 400px;
             // width: 100%; //顶飞强制换航
             flex-grow: 1;
-            -webkit-app-region: drag;
+            
 
             .search-input-container {
                 @include glassive-control-search($control-max-width: 320px);
@@ -293,7 +289,7 @@ body.glassive-community-page {
             position: absolute;
             z-index: 3;
             inset: 0;
-            background-color: var(--mono-100);
+            background-color: #000;
             // background-color: red;
             opacity: 0;
             transition: opacity $anim-duration-moderate;
@@ -306,7 +302,6 @@ body.glassive-community-page {
 
         &.is-showing-details {
             filter: blur(1px);
-            // opacity: 0.8;
             // --glassive-control-background-color: #{$background-secondary};
 
             // 用来避免用户点击后面的卡片

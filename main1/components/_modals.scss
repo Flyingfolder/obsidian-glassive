@@ -57,12 +57,12 @@
         // 需要定位，否则 ::before 会相对 .modal（position: relative）定位，跑到弹窗顶部
         position: relative;
 
-        &::before {
-            content: '';
-            position: absolute;
-            inset: 0 -16px auto -16px;
-            border-top: 1px solid $background-modifier-seperator;
-        }
+        // &::before {
+        //     content: '';
+        //     position: absolute;
+        //     inset: 0 -16px auto -16px;
+        //     border-top: 1px solid $background-modifier-seperator;
+        // }
     }
 
 
@@ -81,20 +81,19 @@
 
 .modal.mod-scrollable-content {
     .modal-header {
-        margin: unset;
+        // margin: unset;
     }
+
+    .modal-title {
+        padding-top: 8px;
+    }
+
 
     .modal-content {
         margin-bottom: -62px;
         padding-bottom: 82px;
         margin-top: -60px;
         padding-top: 60px;
-        mask-image: linear-gradient(
-            to bottom,
-            rgb(0 0 0/ 20%) 0,
-            rgb(0 0 0/ 50%) 40px,
-            black 55px
-        );
     }
 
     .modal-button-container:last-child {
@@ -102,10 +101,17 @@
         // position: absolute;
         bottom: 0;
         width: 100%;
+        border-top: 1px solid $background-modifier-seperator-subtle;
 
         @include liquid-glass-bg-subtle;
     }
 }
+
+
+
+
+
+
 
 // ==============================================================================================================
 // modal-header ----------------------------------------------------------------------------------------------------------------
@@ -144,28 +150,32 @@
     }
 }
 
-// 布丁
-.modal.mod-scrollable-content .modal-title {
-    padding-top: 8px;
-}
+
+
+
+
+
+
+
+
+
 
 // ==============================================================================================================
 // 其他页面的titlebar 比如 filerecovery --------------------------------------------------------------------------------
 
 .modal-setting-titlebar {
-    width: 100%;
-    padding: 8px 52px calc(8px + 12px) 8px;
-    border: unset;
+    @include titlebar-with-modal-close-button;
+
     font-size: $font-ui-small;
     z-index: 1;
 
     .modal-setting-titlebar-actions {
-        gap: 12px;
+        gap: 8px;
     }
 
     .modal-setting-title {
-        font-size: inherit;
-        font-weight: 500;
+        font-size: $font-ui-small;
+        font-weight: 600;
     }
 
     & button {@include glassive-control-text;}

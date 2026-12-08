@@ -21,4 +21,20 @@
 
     box-shadow: var(--shadow-card), var(--shadow-glass-border-tilted);
 
+    // @include pop-in-anim(180% 50%, $anim-duration-fast, $anim-duration-moderate);
+    @include pop-in-anim(
+        $transform-origin: 50% -140%,
+        $opacity-animation-duration: $anim-duration-fast,
+        $pop-up-animation-duration: $anim-duration-moderate
+    );
+
+    transform: none !important;
+}
+
+
+.notice.is-closing {
+    scale: 0.7;
+    opacity: 0.4;
+    transition: all $anim-duration-fast !important;
+
 }

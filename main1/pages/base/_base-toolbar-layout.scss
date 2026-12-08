@@ -160,7 +160,7 @@
 
 // ========================================================================================
 // table --------------------------------------------------------------------------------
-.bases-header:has(~[data-view-type="table"]) {
+.workspace-leaf-content[data-type="bases"] .bases-header:has(~[data-view-type="table"]) {
     position: absolute;
     width: 100%;
 } 

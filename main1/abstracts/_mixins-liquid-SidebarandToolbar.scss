@@ -7,17 +7,27 @@
 // $titlebar-height: 48px;
 $titlebar-padding-bottom: calc(8px + var(--titlebar-safe-area));
 $titlebar-padding-start-with-traffic-light: 96px;
-$titlebar-margin-end-with-modal-close-button: 40px;
-
-$modal-titlebar-padding: 8px 8px $titlebar-padding-bottom 8px;
-$popout-modal-titlebar-padding-modmacos: 8px 8px $titlebar-padding-bottom $titlebar-padding-start-with-traffic-light;
+$titlebar-padding-end-with-modal-close-button: 48px;
 
 body {
     --titlebar-safe-area: 12px;
 }
 
+@mixin titlebar-with-traffic-light {
+    width: 100%;
+    padding: 8px 8px $titlebar-padding-bottom $titlebar-padding-start-with-traffic-light;
+    margin: unset;
+    border: unset;
+    app-region: drag;
+}
 
-
+@mixin titlebar-with-modal-close-button {
+    width: 100%;
+    padding: 8px 48px $titlebar-padding-bottom 8px;
+    margin: unset;
+    border: unset;
+    app-region: no-drag;
+}
 
 
 

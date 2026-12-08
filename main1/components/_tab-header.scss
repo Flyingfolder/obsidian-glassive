@@ -41,7 +41,8 @@
     z-index: 2;
     inset: auto 6px auto auto;
     background: linear-gradient(to right, 
-        color-mix(in oklch, var(--card-background) 60%, transparent),
+        color-mix(in oklch, var(--card-background) 60%, transparent) 0,
+        color-mix(in oklch, var(--card-background) 90%, transparent) 8px,
         color-mix(in oklch, var(--card-background) 90%, transparent));
     &:hover {background-color: var(--color-base-30);}
 }
