@@ -197,7 +197,7 @@
 // kanban --------------------------------------------------------------------------------
 
 
-.bases-header:has(~[data-view-type="kanban"]) {
+.workspace-leaf-content[data-type="bases"] .bases-header:has(~[data-view-type="kanban"]) {
     position: absolute;
     width: 100%;
 } 
