@@ -46,7 +46,8 @@ body {
     }
 
     @if $with-shadow {
-        box-shadow: var(--glass-shadow-inset-l), var(--shadow-card), var(--glass-shadow-inset-edge);
+        // box-shadow: var(--glass-shadow-inset-l), var(--shadow-card), var(--glass-shadow-inset-edge);
+        box-shadow: var(--glass-shadow-inset-l), var(--shadow-card);
     }
 }
 
@@ -59,7 +60,8 @@ body {
     }
 
     @if $with-shadow {
-        box-shadow: var(--glass-shadow-inset-l), var(--shadow-card), var(--glass-shadow-inset-edge);
+        // box-shadow: var(--glass-shadow-inset-l), var(--shadow-card), var(--glass-shadow-inset-edge);
+        box-shadow: var(--glass-shadow-inset-l), var(--shadow-card);
     }
 }
 

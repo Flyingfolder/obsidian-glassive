@@ -18,7 +18,6 @@
         color-mix(in oklab, $background-primary 50%, transparent) 100%,
     );
     background-color: color-mix(in oklab, $background-primary 30%, transparent);
-    // backdrop-filter: blur(4px) var(--backgrop-filter-brightness-tab-header);
     backdrop-filter: var(--backdrop-filter-glass);
 }
 
@@ -42,7 +41,7 @@
         //     color-mix(in oklab, $background-primary 20%, transparent),
         //     color-mix(in oklab, $background-primary 20%, transparent),
         // );
-        // backdrop-filter: blur(6px) var(--backgrop-filter-brightness-tab-header);
+
     }
 }
 

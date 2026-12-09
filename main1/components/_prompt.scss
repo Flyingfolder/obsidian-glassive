@@ -11,10 +11,9 @@
 
 // 
 .modal-bg:has(+.prompt) {
-    // opacity: 0 !important;
-    background-color: transparent;
+    background-color: color-mix(in oklch, #000 0%, transparent);
     animation: fade-in $anim-duration-moderate ease-out forwards;
-    backdrop-filter: blur(1px) var(--backdrop-filter-brightness-modal-bg);
+    backdrop-filter: blur(1px);
 }
 
 input.prompt-input:hover,
@@ -119,7 +118,7 @@ input.prompt-input:focus-visible {
     top: 20vh;
 
     .prompt-input-container {
-        @include liquid-glass-bg-subtle($with-border: true, $with-shadow: false);
+        @include liquid-glass-bg-normal($with-border: true, $with-shadow: false);
 
         border-radius: 40px;
         corner-shape: unset;
@@ -135,7 +134,8 @@ input.prompt-input:focus-visible {
         @include pop-in-anim;
 
         animation-delay: 50ms;
-        box-shadow: var(--glass-shadow-inset-l), var(--glass-shadow-inset-edge), $shadow-raised-xl;
+        // box-shadow: var(--glass-shadow-inset-l), var(--glass-shadow-inset-edge), $shadow-raised-xl;
+        box-shadow: var(--glass-shadow-inset-l), $shadow-raised-xl;
         order: 1;
         border-radius: 40px;
         corner-shape: squircle;
