@@ -10,7 +10,7 @@
     @include pop-in-anim;
     @include liquid-glass-bg-subtle($with-border: true);
 
-    box-shadow: var(--shadow-card), var(--glass-shadow-inset-l), var(--glass-shadow-inset-edge);
+    box-shadow: var(--shadow-card), var(--glass-shadow-inset-s), var(--glass-shadow-inset-edge);
     border-radius: 40px;
 }
 

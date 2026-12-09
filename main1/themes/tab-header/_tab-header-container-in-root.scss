@@ -3,6 +3,9 @@
 @use '../../abstracts' as *;
 
 
+body {
+    --view-header-height: 35px;
+}
 
 
 .workspace .mod-root .workspace-tab-header-inner::after, //纵向分割线

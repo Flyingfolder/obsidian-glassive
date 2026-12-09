@@ -119,7 +119,7 @@
 
 
 
-body.glassive-view-header {
+// body.glassive-view-header {
 // .workspace-split.mod-root .workspace-tabs.mod-top {
 //     --height-tab-header-cover: calc(var(--header-height) + 35px);
 
@@ -177,6 +177,113 @@ body.glassive-view-header {
 
 
 
+
+
+
+// }
+
+
+
+
+
+
+$tab-header-height: calc(var(--view-header-height) + var(--header-height));
+$scroll-edge-height: $tab-header-height;
+$active-markdown-leaf: '.workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"]';
+$active-canvas-leaf: '.workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="canvas"]';
+
+body.glassive-view-header {
+  .workspace-split.mod-root .workspace-tabs.mod-top {
+    // 初始化 -----------------
+    >.workspace-tab-container {
+        margin-top: calc(-1 * var(--header-height));
+    }
+
+    .view-header {
+        margin-top: var(--header-height);
+        width: 100%;
+        background-color: transparent;
+        z-index: 2; //位于 Flat Blurred Header 上方
+    }
+
+
+    // markdown datatype ------------------
+    #{$active-markdown-leaf} {
+        
+
+        // scroll 区域 --------------
+        .view-content {
+            margin-top: -75px;
+        }
+
+        .view-content>.markdown-source-view.mod-cm6>.cm-editor>.cm-scroller,
+        .view-content .markdown-preview-view {
+            padding-top: calc(var(--header-height) + var(--view-header-height) + 32px);
+        }
+
+        // scrollheader ----------
+  
+        .markdown-reading-view::after,
+        .markdown-source-view>.cm-editor::after {
+            content: '';
+            height: $scroll-edge-height;
+            position: absolute;
+            z-index: 1;
+            backdrop-filter: var(--backdrop-filter-scroll-edge-hard);
+            background: var(--background-scroll-edge-hard); //bug 待修复。
+            width: 100%;
+            transition: height $anim-duration-fast ease;
+        }
+
+
+        // bug补丁：searh replace 区域 ------
+        .document-search-container {
+            position: absolute;
+            top: 75px;
+            background-color: transparent;
+        }
+
+        .markdown-reading-view:has(.document-search-container)::after,
+        .document-search-container~.cm-editor::after {
+            height: calc( $scroll-edge-height + 45px );
+        }
+
+        .document-search-container.mod-replace-mode~.cm-editor::after {
+            height: calc( $scroll-edge-height + 81px );
+        }
+    }
+
+
+    #{$active-canvas-leaf} {
+        .view-content {
+            margin-top: -75px;
+        }
+
+        .view-content::after {
+            content: '';
+            height: $scroll-edge-height;
+            position: absolute;
+            z-index: 1;
+            backdrop-filter: var(--backdrop-filter-scroll-edge-hard);
+            background: var(--background-scroll-edge-hard); //bug 待修复。
+            width: 100%;
+            transition: height $anim-duration-fast ease;
+        }
+    
+
+        .canvas-controls {
+            margin-top: 75px;
+        }
+
+        .canvas-card-menu {
+            top: calc($tab-header-height + 8px);
+        }
+
+
+    }
+
+
+}
 
 
 
