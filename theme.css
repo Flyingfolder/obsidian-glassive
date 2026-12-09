@@ -1002,10 +1002,10 @@ body {
 }
 
 .modal-bg:has(+ .prompt) {
-  background-color: transparent;
+  background-color: color-mix(in oklch, #000 0%, transparent);
   animation: fade-in var(--anim-duration-moderate) ease-out forwards;
-  -webkit-backdrop-filter: blur(1px) var(--backdrop-filter-brightness-modal-bg);
-          backdrop-filter: blur(1px) var(--backdrop-filter-brightness-modal-bg);
+  -webkit-backdrop-filter: blur(1px);
+          backdrop-filter: blur(1px);
 }
 
 input.prompt-input:hover,
@@ -1099,9 +1099,10 @@ input.prompt-input:focus-visible {
 }
 
 .prompt .prompt-input-container {
-  background-color: var(--background-glass-subtle);
-  -webkit-backdrop-filter: var(--backdrop-filter-glass-subtle);
-          backdrop-filter: var(--backdrop-filter-glass-subtle);
+  background-color: transparent;
+  background: var(--background-glass);
+  -webkit-backdrop-filter: var(--backdrop-filter-glass);
+          backdrop-filter: var(--backdrop-filter-glass);
   border: 1px solid color-mix(in oklch, var(--mono-100) 12%, transparent);
   border-radius: 40px;
   corner-shape: unset;
@@ -1116,11 +1117,11 @@ input.prompt-input:focus-visible {
   -webkit-backdrop-filter: var(--backdrop-filter-glass);
           backdrop-filter: var(--backdrop-filter-glass);
   border: 1px solid color-mix(in oklch, var(--mono-100) 12%, transparent);
-  box-shadow: var(--glass-shadow-inset-l), var(--shadow-card), var(--glass-shadow-inset-edge);
+  box-shadow: var(--glass-shadow-inset-l), var(--shadow-card);
   transform-origin: 50% -20%;
   animation: fade-in var(--anim-duration-moderate) ease-out backwards, pop-in var(--anim-duration-moderate) cubic-bezier(0.32, 0.1, 0.2, 0.99) backwards;
   animation-delay: 50ms;
-  box-shadow: var(--glass-shadow-inset-l), var(--glass-shadow-inset-edge), 0 1.8px 7.3px rgb(0 0 0 / 5.1%), 0 8px 35.7px rgb(0 0 0 / 14.2%), 0 20px 60px rgb(0 0 0 / 20%);
+  box-shadow: var(--glass-shadow-inset-l), 0 1.8px 7.3px rgb(0 0 0 / 5.1%), 0 8px 35.7px rgb(0 0 0 / 14.2%), 0 20px 60px rgb(0 0 0 / 20%);
   order: 1;
   border-radius: 40px;
   corner-shape: squircle;
@@ -1267,7 +1268,7 @@ body.mod-macos div [type="range"]:active::-webkit-slider-thumb {
   -webkit-backdrop-filter: var(--backdrop-filter-glass);
           backdrop-filter: var(--backdrop-filter-glass);
   border: 1px solid color-mix(in oklch, var(--mono-100) 12%, transparent);
-  box-shadow: var(--glass-shadow-inset-l), var(--shadow-card), var(--glass-shadow-inset-edge);
+  box-shadow: var(--glass-shadow-inset-l), var(--shadow-card);
 }
 
 .suggestion-container.mod-search-suggestion {
@@ -1276,7 +1277,7 @@ body.mod-macos div [type="range"]:active::-webkit-slider-thumb {
   -webkit-backdrop-filter: var(--backdrop-filter-glass);
           backdrop-filter: var(--backdrop-filter-glass);
   border: 1px solid color-mix(in oklch, var(--mono-100) 12%, transparent);
-  box-shadow: var(--glass-shadow-inset-l), var(--shadow-card), var(--glass-shadow-inset-edge);
+  box-shadow: var(--glass-shadow-inset-l), var(--shadow-card);
 }
 
 .suggestion-container.mod-search-suggestion .suggestion {
@@ -1333,7 +1334,7 @@ body.mod-macos div [type="range"]:active::-webkit-slider-thumb {
 .suggestion-container:has(.search-input-container) .suggestion {
   border-radius: 16px;
   padding: 8px;
-  box-shadow: var(--shadow-l), var(--glass-shadow-inset-l), var(--glass-shadow-inset-edge);
+  box-shadow: var(--shadow-l), var(--glass-shadow-inset-l);
   background-color: transparent;
   background: var(--background-glass);
   -webkit-backdrop-filter: var(--backdrop-filter-glass);
@@ -1444,9 +1445,9 @@ body {
 }
 
 .notice.is-closing {
-  scale: 0.7;
+  scale: 0.2;
   opacity: 0.4;
-  transition: all var(--anim-duration-fast) !important;
+  transition: all var(--anim-duration-slow) !important;
 }
 
 .theme-light {
@@ -2122,7 +2123,7 @@ body {
   -webkit-backdrop-filter: var(--backdrop-filter-glass-subtle);
           backdrop-filter: var(--backdrop-filter-glass-subtle);
   border: 1px solid color-mix(in oklch, var(--mono-100) 12%, transparent);
-  box-shadow: var(--shadow-card), var(--glass-shadow-inset-l), var(--glass-shadow-inset-edge);
+  box-shadow: var(--shadow-card), var(--glass-shadow-inset-s);
   border-radius: 40px;
 }
 
@@ -6108,16 +6109,18 @@ body {
   --background-modifier-border: color-mix(in oklch, var(--mono-100) 7%, transparent);
   --background-glass: linear-gradient(
       180deg,
-      rgb(255 255 255 / 75%) 0%,
-      rgb(255 255 255 / 55%) 100%
+      rgb(250 250 250 / 65%) 0%,
+      rgb(250 250 250 / 45%) 100%
     );
-  --backdrop-filter-glass: blur(6px) contrast(1.06) saturate(180%) brightness(1.06);
+  --backdrop-filter-glass: blur(6px) contrast(1.0) saturate(210%) brightness(1.0);
   --background-glass-subtle: rgb(255 255 255 / 60%);
-  --backdrop-filter-glass-subtle: blur(4px) saturate(190%) brightness(1.03);
-  --backdrop-filter-scrolledge: blur(6px) saturate(125%) brightness(1.03);
-  --background-scrolledge-todo: rgb(255 255 255/ 80%);
-  --backgrop-filter-brightness-tab-header: brightness(1.08);
-  --backdrop-filter-brightness-modal-bg: brightness(1.02);
+  --backdrop-filter-glass-subtle: blur(4px) saturate(230%) brightness(1.03);
+  --backdrop-filter-scroll-edge-hard: blur(5px) saturate(125%) brightness(1.04);
+  --background-scroll-edge-hard: linear-gradient(to bottom,
+    color-mix(in oklch, var(--background-primary) 70%, transparent) 0%,
+    color-mix(in oklch, var(--background-primary) 60%, transparent) 60%,
+    color-mix(in oklch, var(--background-primary) 40%, transparent) 100%
+  );
   --glass-shadow-inset-for-control:
     inset 0 1px 1px rgb(200 200 200 / 25%), /* 顶，没有底部 */
     inset 1px 0 1px rgb(200 200 200 / 15%), /* 左 */
@@ -6173,8 +6176,12 @@ body {
     rgb(40 40 44 / 22%) 100%
   );
   --backdrop-filter-glass: blur(6px) contrast(1.06) saturate(230%) brightness(1.2);
-  --backgrop-filter-brightness-tab-header: brightness(0.9);
-  --backdrop-filter-brightness-modal-bg: brightness(0.96);
+  --backdrop-filter-scroll-edge-hard: blur(6px) saturate(125%) brightness(1.03);
+  --background-scroll-edge-hard: linear-gradient(to bottom,
+    color-mix(in oklch, var(--background-primary) 50%, transparent) 0%,
+    color-mix(in oklch, var(--background-primary) 40%, transparent) 60%,
+    color-mix(in oklch, var(--background-primary) 30%, transparent) 100%
+  );
   --glass-shadow-inset-for-control:
     inset 0 1px 1px rgb(120 120 120 / 25%), /* 顶 */
     inset 0 -1px 1px rgb(120 120 120 / 50%), /* 底 */
@@ -6182,10 +6189,11 @@ body {
     inset -1px 0 1px rgb(120 120 120 / 15%); /* 右 */
 
   --glass-shadow-inset-s:
-    inset 0 1px 1px rgb(120 120 120 / 25%), /* 顶 */
-    inset 0 -1px 1px rgb(120 120 120 / 50%), /* 底 */
-    inset 1px 0 1px rgb(120 120 120 / 15%), /* 左 */
-    inset -1px 0 1px rgb(120 120 120 / 15%); /* 右 */
+    inset 0 .2px .2px rgb(120 120 120 / 85%), /* 顶 */
+    inset 0 5px 5px rgb(120 120 120 / 20%), /* 顶 */
+    inset 0 -.5px .5px rgb(120 120 120 / 50%), /* 底 */
+    inset .3px 0 .3px rgb(120 120 120 / 15%), /* 左 */
+    inset -.3px 0 .3px rgb(120 120 120 / 15%); /* 右 */
 
   --glass-shadow-inset-l:
     inset 0 0.0px 0.0px rgb(120 120 120 / 25%), /* 顶 */
@@ -6344,6 +6352,10 @@ body {
   --color-accent-hsl: 27deg, 36%, 56%;
 }
 
+body {
+  --view-header-height: 35px;
+}
+
 .workspace .mod-root .workspace-tab-header-inner::after,
 .workspace-split.mod-root .workspace-tab-header-tab-list,
 .workspace-tab-header-container .workspace-tab-header::before,
@@ -6496,6 +6508,78 @@ body {
 .workspace-split.mod-sidedock .workspace-tabs + .workspace-tabs:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-leaf-content[data-type="markdown"] .cm-scroller .inline-title:not([data-level]),
 .workspace-split.mod-sidedock .workspace-tabs + .workspace-tabs:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-leaf-content[data-type="markdown"] .markdown-preview-view .inline-title:not([data-level]) {
   display: none;
+}
+
+body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top > .workspace-tab-container {
+  margin-top: calc(-1 * var(--header-height));
+}
+
+body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .view-header {
+  margin-top: var(--header-height);
+  width: 100%;
+  background-color: transparent;
+  z-index: 2;
+}
+
+body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"] .view-content {
+  margin-top: -75px;
+}
+
+body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"] .view-content > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller,
+body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"] .view-content .markdown-preview-view {
+  padding-top: calc(var(--header-height) + var(--view-header-height) + 32px);
+}
+
+body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"] .markdown-reading-view::after,
+body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"] .markdown-source-view > .cm-editor::after {
+  content: "";
+  height: calc(var(--view-header-height) + var(--header-height));
+  position: absolute;
+  z-index: 1;
+  -webkit-backdrop-filter: var(--backdrop-filter-scroll-edge-hard);
+          backdrop-filter: var(--backdrop-filter-scroll-edge-hard);
+  background: var(--background-scroll-edge-hard);
+  width: 100%;
+  transition: height var(--anim-duration-fast) ease;
+}
+
+body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"] .document-search-container {
+  position: absolute;
+  top: 75px;
+  background-color: transparent;
+}
+
+body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"] .markdown-reading-view:has(.document-search-container)::after,
+body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"] .document-search-container ~ .cm-editor::after {
+  height: calc(var(--view-header-height) + var(--header-height) + 45px);
+}
+
+body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"] .document-search-container.mod-replace-mode ~ .cm-editor::after {
+  height: calc(var(--view-header-height) + var(--header-height) + 81px);
+}
+
+body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="canvas"] .view-content {
+  margin-top: -75px;
+}
+
+body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="canvas"] .view-content::after {
+  content: "";
+  height: calc(var(--view-header-height) + var(--header-height));
+  position: absolute;
+  z-index: 1;
+  -webkit-backdrop-filter: var(--backdrop-filter-scroll-edge-hard);
+          backdrop-filter: var(--backdrop-filter-scroll-edge-hard);
+  background: var(--background-scroll-edge-hard);
+  width: 100%;
+  transition: height var(--anim-duration-fast) ease;
+}
+
+body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="canvas"] .canvas-controls {
+  margin-top: 75px;
+}
+
+body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="canvas"] .canvas-card-menu {
+  top: calc(var(--view-header-height) + var(--header-height) + 8px);
 }
 
 .view-header {
