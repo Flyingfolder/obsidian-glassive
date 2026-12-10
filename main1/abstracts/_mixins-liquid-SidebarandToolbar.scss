@@ -52,7 +52,7 @@ body {
 }
 
 @mixin liquid-glass-bg-subtle($with-border: false, $with-shadow: false) {
-    background-color: var(--background-glass-subtle);
+    background: var(--background-glass-subtle);
     backdrop-filter: var(--backdrop-filter-glass-subtle);
 
     @if $with-border {

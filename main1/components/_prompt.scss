@@ -9,11 +9,11 @@
 //     to {backdrop-filter: blur(2px);}
 // }
 
-// 
+
 .modal-bg:has(+.prompt) {
     background-color: color-mix(in oklch, #000 0%, transparent);
-    animation: fade-in $anim-duration-moderate ease-out forwards;
-    backdrop-filter: blur(1px);
+    // animation: fade-in $anim-duration-moderate ease-out forwards;
+    // backdrop-filter: blur(1px);
 }
 
 input.prompt-input:hover,
@@ -49,6 +49,13 @@ input.prompt-input:focus-visible {
         align-items: center;
         justify-content: space-evenly;
     }
+
+    .prompt-header {
+        position: absolute;
+        top: 0;
+        translate: 0 -100%;
+        // background-color: red;
+    }
 }
 
 
@@ -63,6 +70,7 @@ input.prompt-input:focus-visible {
         color: var(--text-normal);
 
 
+        // 方案1 纵向排列-------------
         .suggestion-title:has(.suggestion-prefix) {
             display: flex;
             flex-direction: column;
@@ -82,22 +90,22 @@ input.prompt-input:focus-visible {
                 }
             }
         }
+
+        // 方案2 token化 -------------------
+        // .suggestion-prefix {
+        //     background-color: var(--color-base-40);
+        //     background-color: color-mix(in oklch, var(--color-base-70) 20%, transparent);
+        //     &::after {display: none;}
+
+        //     margin-right: 4px;
+        //     padding: 2px 5px;
+        //     font-size: $font-ui-small;
+        //     border-radius: 99px;
+        //     corner-shape: squircle;
+        // }
+
     }
 
-    // .suggestion-empty {
-    //     min-height: 120px;
-    //     align-content: center;
-    //     font-size: 20px;
-
-    //     // &::before {
-    //     //     content: '';
-    //     //     display: block;
-    //     //     height: 20px;
-    //     //     width: 20px;
-    //     //     background-color: antiquewhite;
-
-    //     // }
-    // }
 
 }
 
@@ -122,18 +130,19 @@ input.prompt-input:focus-visible {
 
         border-radius: 40px;
         corner-shape: unset;
-        box-shadow: var(--glass-shadow-inset-s), var(--shadow-s);
-        box-shadow: var(--glass-shadow-inset-l), var(--shadow-glass-border), $shadow-raised-xl;
+        // box-shadow: var(--glass-shadow-inset-s), var(--shadow-s);
+        // box-shadow: var(--glass-shadow-inset-l), var(--shadow-glass-border), $shadow-raised-xl;
+        box-shadow: var(--shadow-glass-border), $shadow-raised-xl;
         animation: 
             show-prompt-input   $anim-duration-moderate ease none,
-            fade-in             $anim-duration-moderate ease none;
+            fade-in-partial             $anim-duration-moderate ease none;
     }
 
     .prompt-results {
         @include liquid-glass-bg-normal;
         @include pop-in-anim;
 
-        animation-delay: 50ms;
+        animation-delay: 70ms;
         // box-shadow: var(--glass-shadow-inset-l), var(--glass-shadow-inset-edge), $shadow-raised-xl;
         box-shadow: var(--glass-shadow-inset-l), $shadow-raised-xl;
         order: 1;
@@ -167,12 +176,3 @@ input.prompt-input:focus-visible {
 
 
 
-// ---------------------
-
-// .cm-formatting-link {
-//     display: none;
-// }
-
-// .cm-hmd-internal-link.cm-link-has-alias 这是path: 比如"Test Folder/test log"
-// .cm-hmd-internal-link.cm-link-alias-pipe 这是｜符号 隐藏掉。
-// .cm-hmd-internal-link.cm-link-alias 这是要展示的

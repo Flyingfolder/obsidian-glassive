@@ -64,15 +64,15 @@ body {
 
 
 
-.bases-kanban-column+.bases-kanban-column::before {
-        content: '';
-        display: block;
-        position: absolute;
-        inset: 72px 0 0 auto;
-        border-right: 1px solid $background-modifier-seperator;
+// .bases-kanban-column+.bases-kanban-column::before {
+//         content: '';
+//         display: block;
+//         position: absolute;
+//         inset: 72px 0 0 auto;
+//         border-right: 1px solid $background-modifier-seperator;
 
     
-}
+// }
 
 .bases-kanban-column-inner {gap: unset;}
 

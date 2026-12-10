@@ -165,15 +165,21 @@ body {
 .theme-dark {
   --card-background: var(--color-base-35);
   --background-modifier-border: rgb( 220 220 240 / 15%);
-  --background-glass-subtle: rgb(60 60 60 / 40%);
+    --background-glass-subtle: linear-gradient(
+      180deg, 
+      rgb(42 42 48 / 48%) 0%, 
+      rgb(40 40 44 / 72%) 100%
+    ),
+    rgb(38 38 32/ 44%);
   --backdrop-filter-glass-subtle: blur(6px) saturate(190%) brightness(1.28);
   // --background-glass: rgb(40 40 40 / 60%);
   // --backdrop-filter-glass:  blur(8px) contrast(0.8) brightness(0.78) saturate(230%); //经过调优。https://plexui.com/docs/changelog
   --background-glass: linear-gradient(
-    180deg, 
-    rgb(52 52 58 / 38%) 0%, 
-    rgb(40 40 44 / 22%) 100%
-  );
+      180deg, 
+      rgb(62 62 68 / 48%) 0%, 
+      rgb(50 50 54 / 32%) 100%
+    ),
+    rgb(38 38 32/ 44%);
   --backdrop-filter-glass: blur(6px) contrast(1.06) saturate(230%) brightness(1.2);
   --backdrop-filter-scroll-edge-hard: blur(6px) saturate(125%) brightness(1.03);
   --background-scroll-edge-hard: linear-gradient(to bottom,

@@ -161,7 +161,7 @@
     @include _glassive-control-icons-inner();
     @include glassive-controls-states($selected-modifier); 
 
-    padding: 0 5px 0 4px;
+    padding: 0 4px; //不可以改。有些按钮可以收缩
     gap: 0px;
     min-width: fit-content;
     min-height: 32px;

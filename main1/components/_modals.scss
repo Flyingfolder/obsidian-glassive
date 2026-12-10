@@ -10,7 +10,7 @@
     --modal-radius: 44px;
     --liquid-sidebar-accent-opacity: 80%;
 
-    .modal-bg {
+    .modal-bg:has(+.modal) {
         animation: fade-in $anim-duration-slow ease-out forwards;
     }
 

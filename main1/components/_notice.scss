@@ -29,6 +29,10 @@
     );
 
     transform: none !important;
+    // background: var(--modal-sidebar-background);
+    background-image: radial-gradient(ellipse 360% 200% at -00 -00,
+      hsl(var(--color-accent-hsl), 8%),
+      rgb(var(--mono-rgb-0), 6%));
 }
 
 
