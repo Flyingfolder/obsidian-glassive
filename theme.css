@@ -2247,8 +2247,8 @@ body.is-frameless.is-hidden-frameless.is-popout-modal:not(.is-fullscreen) .title
   animation: none !important;
 }
 
-.workspace-leaf-content[data-type=bases] .view-content {
-  position: relative;
+.mod-root {
+  --bases-table-header-background: transparent;
 }
 
 .workspace-leaf-content[data-type=bases] {
@@ -2256,7 +2256,6 @@ body.is-frameless.is-hidden-frameless.is-popout-modal:not(.is-fullscreen) .title
   --bases-table-header-weight: var(--font-weight);
   --bases-table-header-color: var(--text-muted);
   --bases-table-header-icon-display: flex;
-  --bases-table-header-background: transparent;
   --bases-table-header-background-hover: var(--background-modifier-hover);
   --bases-table-header-sort-mask: linear-gradient(to left, transparent var(--size-4-6), #000 var(--size-4-6));
   --bases-table-summary-background: var(--background-primary);
@@ -5818,8 +5817,7 @@ body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .wor
 body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type=bases]:has(> .view-content > .bases-view[data-view-type=kanban]) .bases-kanban-column-content {
   margin-top: calc(-1 * (var(--view-header-height) + var(--header-height)) - 48px - 28px);
 }
-
-.bases-kanban-column + .bases-kanban-column::before {
+body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type=bases]:has(> .view-content > .bases-view[data-view-type=kanban]) .bases-kanban-column + .bases-kanban-column::before {
   content: "";
   display: block;
   position: absolute;

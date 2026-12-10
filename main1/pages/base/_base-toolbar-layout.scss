@@ -57,12 +57,5 @@
 
 
 
-.bases-kanban-column + .bases-kanban-column::before {
-    content: "";
-    display: block;
-    position: absolute;
-    inset: calc($tab-header-height + $toolbar-height + 29px) 0 0 auto;
-    border-right: 1px solid color-mix(in oklch, var(--mono-100) 12%, transparent);
-}
 
 
