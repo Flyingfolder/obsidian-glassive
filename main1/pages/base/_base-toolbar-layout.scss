@@ -18,13 +18,8 @@
 
 
     .bases-toolbar .bases-toolbar-item:not(.bases-toolbar-result-count) .text-icon-button {
-        // @include glassive-control-text($selected-modifier: '.is-active');
         @include glassive-control-text-icon($icon-class: '.text-button-icon');
-        .text-button-label {padding: 0 4px 0 2px;}
-
-        // --icon-color-hover: var(--text-normal);
-
-        
+        .text-button-label {padding: 0 4px 0 2px;}    
 
         .text-button-icon:first-child {
             padding: 4px;
@@ -62,48 +57,12 @@
 
 
 
-.workspace-leaf-content[data-type="bases"] {
-    // --additional-search-row-height: 32px;
-
-    // &:has(.bases-search-row[style="display: none;"]) {
-    //     --additional-search-row-height: 0px;
-    // }
-
-    .view-content {position: relative;}
+.bases-kanban-column + .bases-kanban-column::before {
+    content: "";
+    display: block;
+    position: absolute;
+    inset: calc($tab-header-height + $toolbar-height + 29px) 0 0 auto;
+    border-right: 1px solid color-mix(in oklch, var(--mono-100) 12%, transparent);
 }
-
-
-
-
-
-
-
-
-// ========================================================================================
-// kanban --------------------------------------------------------------------------------
-
-
-// .workspace-leaf-content[data-type="bases"] .bases-header:has(~[data-view-type="kanban"]) {
-//     position: absolute;
-//     width: 100%;
-// } 
-
-// .bases-kanban-column-header {
-//     @include toolbar-glass-bg;
-// }
-
-// .workspace-leaf-content[data-type="bases"] .bases-kanban-column-header {
-//     transition: padding $anim-duration-fast ease;
-//     padding-top: calc(44px + var(--additional-search-row-height)) !important;
-//     position: absolute;
-//     z-index: 5;
-//     top: 0;
-//     width: 100%;
-//     align-items: flex-end;
-// }
-
-// .bases-kanban-container .bases-kanban-column-content {
-//     padding-top: calc(80px + var(--additional-search-row-height));
-// }
 
 
