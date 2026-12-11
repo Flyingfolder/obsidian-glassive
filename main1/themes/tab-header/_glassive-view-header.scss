@@ -20,7 +20,7 @@
         backdrop-filter: blur(2px) brightness(1.03) saturate(150%);
         mask-image: linear-gradient(to bottom,
                 black 0%,
-                black 50%,
+                black calc(100% - 38px),
                 transparent 100%);
     }
 

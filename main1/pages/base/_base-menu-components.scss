@@ -84,6 +84,13 @@ $icon-circle-ellipsis: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org
         }
     }
 
+    .suggestion-group[data-group="views"],
+    .suggestion-group[data-group="properties"] {
+        margin: 0 -6px;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
 }
 
 
@@ -94,14 +101,14 @@ $icon-circle-ellipsis: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org
     --bases-property-menu-item-radius: 99px;
 
     // margin: 0 4px;
-    padding: 4px 4px 4px 8px;
+    padding: 6px 4px 6px 8px;
     height: $control-height-m;
     width: auto;
     corner-shape: squircle;
     border-radius: 99px;
 
     [type="checkbox"] {display: none;}
-    &+ .bases-toolbar-menu-item {margin-top: 1px;}
+
 
     // “更多”按钮右箭头 → 改为 lucide: circle-ellipsis
     .bases-toolbar-menu-item-icon {
@@ -136,7 +143,7 @@ $icon-circle-ellipsis: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org
         background-color: var(--background-modifier-form-field);
         border-radius: 99px;
         box-shadow: 0 0 0 1px var(--background-modifier-border);
-        margin: 4px 4px 2px;
+        margin: 8px 4px 2px;
         input {animation: none;}
     }
 }

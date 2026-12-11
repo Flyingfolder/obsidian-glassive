@@ -42,18 +42,13 @@
 // group menu ----------------------------------------------------------------------------------------------------------------------
 
 .base-toolbar-sort-item, .base-toolbar-groupby-item {
-    --metadata-property-background: transparent;
+    --metadata-property-background: transparent; //必须这里覆盖
 
     background-color: unset;
 }
 
-.bases-toolbar-items {
-    .metadata-property {
-        corner-shape: squircle;
-        border-radius: 99px;
 
-    }
-}
+
 
 
 // ==================================================================================================================================

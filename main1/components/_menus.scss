@@ -7,6 +7,7 @@
 
 body {
     --menu-radius: 20px;
+    --menu-padding: 5px;
 }
 
 .menu {
@@ -15,14 +16,7 @@ body {
     box-shadow: var(--shadow-s), var(--glass-shadow-inset-l);
     line-height: $line-height-ui-small;
     corner-shape: squircle;
-
-    .menu-scroll {
-        padding: 4px;
-    }
-
 }
-
-
 
 
 
