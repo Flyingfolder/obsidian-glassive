@@ -514,6 +514,7 @@ input[type=number]:focus-visible {
 
 body {
   --menu-radius: 20px;
+  --menu-padding: 5px;
 }
 
 .menu {
@@ -525,9 +526,6 @@ body {
   box-shadow: var(--shadow-s), var(--glass-shadow-inset-l);
   line-height: 16px;
   corner-shape: squircle;
-}
-.menu .menu-scroll {
-  padding: 4px;
 }
 
 .menu ~ .menu {
@@ -1774,10 +1772,16 @@ body {
 .menu.bases-toolbar-menu .suggestion-group[data-group=actions] .bases-toolbar-menu-item .bases-toolbar-menu-item-info {
   gap: 4px;
 }
+.menu.bases-toolbar-menu .suggestion-group[data-group=views],
+.menu.bases-toolbar-menu .suggestion-group[data-group=properties] {
+  margin: 0 -6px;
+  padding-left: 8px;
+  padding-right: 8px;
+}
 
 .menu.bases-toolbar-menu .bases-toolbar-menu-item {
   --bases-property-menu-item-radius: 99px;
-  padding: 4px 4px 4px 8px;
+  padding: 6px 4px 6px 8px;
   height: 28px;
   width: auto;
   corner-shape: squircle;
@@ -1785,9 +1789,6 @@ body {
 }
 .menu.bases-toolbar-menu .bases-toolbar-menu-item [type=checkbox] {
   display: none;
-}
-.menu.bases-toolbar-menu .bases-toolbar-menu-item + .bases-toolbar-menu-item {
-  margin-top: 1px;
 }
 .menu.bases-toolbar-menu .bases-toolbar-menu-item .bases-toolbar-menu-item-icon {
   opacity: 0;
@@ -1823,7 +1824,7 @@ body {
   background-color: var(--background-modifier-form-field);
   border-radius: 99px;
   box-shadow: 0 0 0 1px var(--background-modifier-border);
-  margin: 4px 4px 2px;
+  margin: 8px 4px 2px;
 }
 .menu.bases-toolbar-menu .bases-toolbar-menu-container .search-input-container input {
   animation: none;
@@ -1916,11 +1917,6 @@ body {
 .base-toolbar-sort-item, .base-toolbar-groupby-item {
   --metadata-property-background: transparent;
   background-color: unset;
-}
-
-.bases-toolbar-items .metadata-property {
-  corner-shape: squircle;
-  border-radius: 99px;
 }
 
 .menu.bases-toolbar-menu .bases-results-page .bases-toolbar-menu-form {
@@ -5747,8 +5743,8 @@ body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .wor
   background-color: color-mix(in oklch, var(--background-primary) 60%, transparent);
   -webkit-backdrop-filter: blur(2px) brightness(1.03) saturate(150%);
           backdrop-filter: blur(2px) brightness(1.03) saturate(150%);
-  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 50%, transparent 100%);
-          mask-image: linear-gradient(to bottom, black 0%, black 50%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black calc(100% - 38px), transparent 100%);
+          mask-image: linear-gradient(to bottom, black 0%, black calc(100% - 38px), transparent 100%);
 }
 body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type=bases] .view-header::before {
   height: 56px;
