@@ -1,4 +1,4 @@
-/* stylelint-disable plugin/no-unsupported-browser-features */
+
 // ==============================================================================
 // Glassive Controls
 // 控件（按钮 / 输入框 / 开关等）共用的 mixins。
@@ -14,7 +14,6 @@
 
 
 @mixin _glassive-controls-base() {
-    
     box-shadow: $shadow-raised-control-item, var(--shadow-glass-border);
     min-width: 28px;
     margin: unset;
@@ -162,7 +161,7 @@
     @include glassive-controls-states($selected-modifier); 
 
     padding: 0 4px; //不可以改。有些按钮可以收缩
-    gap: 0px;
+    gap: 0;
     min-width: fit-content;
     min-height: 32px;
 
@@ -239,6 +238,7 @@
 
     @include _glassive-controls-base();
     @include glassive-controls-states();
+
     padding: unset;
     min-height: 32px;
 
