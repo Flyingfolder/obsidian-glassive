@@ -13,6 +13,7 @@ body {
 .menu {
     @include liquid-glass-bg-normal($with-shadow: false);
 
+    background-color: color-mix(in oklch, var(--color-base-00) 70%, transparent);
     box-shadow: var(--shadow-s), var(--glass-shadow-inset-l);
     line-height: $line-height-ui-small;
     corner-shape: squircle;
