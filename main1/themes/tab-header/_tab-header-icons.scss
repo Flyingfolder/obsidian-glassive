@@ -18,6 +18,7 @@ $icon-book-open: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/
     padding: 8px 0 4px;
     margin: 0 10px;
     height: 40px;
+    min-height: fit-content;
     border-bottom: 1px solid $background-modifier-seperator-subtle;
     flex-shrink: 0;
 
