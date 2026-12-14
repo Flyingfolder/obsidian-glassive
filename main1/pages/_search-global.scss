@@ -62,21 +62,24 @@
 
 // 通用的样式
 
-.tree-item.search-result {
-    .search-result-file-matches {
-        margin-bottom: 20px;
-    }
+// .tree-item.search-result {
+//     .search-result-file-matches {
+//         margin-bottom: 20px;
+//     }
 
-    & + .tree-item.search-result {
-        transition: margin $anim-duration-fast ease;
-        margin-top: 20px;
-    }
+//     & + .tree-item.search-result {
+//         transition: margin $anim-duration-fast ease;
+//         margin-top: 20px;
+//     }
 
-    & + .tree-item.search-result.is-collapsed {
-        margin: 0;
-    } 
+//     & + .tree-item.search-result.is-collapsed {
+//         margin: 0;
+//     } 
+// }
+
+.search-result-file-matches {
+    margin-bottom: 20px;
 }
-
 
 .search-result-file-matches {
     border-radius: 24px;
