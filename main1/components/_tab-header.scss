@@ -22,6 +22,16 @@
 }
 
 
+.nav-header {
+    .search-input-container input {
+        background-color: $background-modifier-hover-exsubtle;
+        animation: none;
+        box-shadow: none;
+    }
+}
+
+
+
 
 
 .mod-macos.is-hidden-frameless:not(.is-popout-window, .is-mobile) .sidebar-toggle-button.mod-secondary {

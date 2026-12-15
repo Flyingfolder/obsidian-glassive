@@ -34,12 +34,19 @@ body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vaul
 }
 
 
+// .workspace-sidedock-vault-profile::before {
+//     content: '';
+//     position: absolute;
+//     inset: 0;
+//     z-index: -1;
+//     mask-image: linear-gradient(to bottom, rgb(0 0 0/ 0%) 0, black 80px);
+//     backdrop-filter: blur(2px) saturate(0.35);
+// }
 
 
-
-body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-tabs:last-child {
-    mask-image: linear-gradient(to top, rgb(0 0 0/ 30%) 0, black 80px);
-}
+// body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-tabs:last-child .view-content {
+//     mask-image: linear-gradient(to top, rgb(0 0 0/ 30%) 0, black 80px);
+// }
 
 
 .nav-files-container {

@@ -5,63 +5,56 @@
 
 @use '../abstracts' as *;
 
-.workspace-leaf-content[data-type="file-explorer"] {
-    .nav-header {
-        display: flex;
-        justify-content: center;
-        flex-wrap: nowrap;
-    }
-
-    // .nav-buttons-container {
-
-    //     max-width: 180px;
-
-    //     .nav-action-button:nth-child(2) {margin-right: auto;}
-    // }
+// .workspace-leaf-content[data-type="file-explorer"] {
+//     .nav-header {
+//         display: flex;
+//         justify-content: center;
+//         flex-wrap: nowrap;
+//     }
 
 
-    .nav-buttons-container:has(+.search-input-container[style="display: none;"]) {
-        max-width: 180px;
+//     .nav-buttons-container:has(+.search-input-container[style="display: none;"]) {
+//         max-width: 180px;
 
 
-        .nav-action-button:nth-child(2) ~ .nav-action-button {
-            opacity: 1;
-            scale: 1;
-            transition: 
-                scale $anim-duration-moderate $anim-duration-moderate,
-                opacity $anim-duration-moderate $anim-duration-moderate;
-        }
-    }
+//         .nav-action-button:nth-child(2) ~ .nav-action-button {
+//             opacity: 1;
+//             scale: 1;
+//             transition: 
+//                 scale $anim-duration-moderate $anim-duration-moderate,
+//                 opacity $anim-duration-moderate $anim-duration-moderate;
+//         }
+//     }
 
-    .nav-buttons-container:has(+.search-input-container) {
-        flex-grow: 1;
-        transition: max-width $anim-duration-slow;
-        max-width: 999px;
-
-
-        .nav-action-button:nth-child(2) {
-            margin-right: auto;
-        }
-
-        .nav-action-button:nth-child(2) ~ .nav-action-button {
-            opacity: 0;
-            scale: 0.4;
-        }
-    }
-
-    .search-input-container {
-        margin: unset;
-        flex-grow: 1;
-        position: absolute;
-        inset: 6px 12px auto 80px;
-
-        @include pop-in-anim($transform-origin: 100% 50%);
-
-        input {box-shadow: none !important;}
+//     .nav-buttons-container:has(+.search-input-container) {
+//         flex-grow: 1;
+//         transition: max-width $anim-duration-slow;
+//         max-width: 999px;
 
 
-    }
-}
+//         .nav-action-button:nth-child(2) {
+//             margin-right: auto;
+//         }
+
+//         .nav-action-button:nth-child(2) ~ .nav-action-button {
+//             opacity: 0;
+//             scale: 0.4;
+//         }
+//     }
+
+//     .search-input-container {
+//         margin: unset;
+//         flex-grow: 1;
+//         position: absolute;
+//         inset: 6px 12px auto 80px;
+
+//         @include pop-in-anim($transform-origin: 100% 50%);
+
+//         input {box-shadow: none !important;}
+
+
+//     }
+// }
 
 
 
