@@ -260,7 +260,9 @@ body.glassive-top-bar {
     //     }
     // }
 
-
+    .workspace-tabs .workspace-leaf .view-content {
+        height: auto;
+    }
 
     // ------------------------------------------------------------------------
     // 主编辑区（mod-root）

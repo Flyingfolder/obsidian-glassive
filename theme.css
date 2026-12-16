@@ -6590,6 +6590,10 @@ body.glassive-top-bar .workspace-ribbon.mod-primary.is-collapsed::before {
   transition: all 250ms 95ms ease-in-out;
 }
 
+body.glassive-top-bar .workspace-tabs .workspace-leaf .view-content {
+  height: auto;
+}
+
 body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top > .workspace-tab-container {
   margin-top: calc(-1 * var(--glass-tab-bar-height));
 }
