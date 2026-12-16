@@ -140,6 +140,7 @@ body.glassive-view-header {
     --glass-view-header-height: 0px;
     --glass-nav-header-height: 0px;
     --glass-extra-height: 0px;
+    
 
     .mod-root .workspace-leaf-content:has(> .view-header) {
         --glass-view-header-height: 35px;
