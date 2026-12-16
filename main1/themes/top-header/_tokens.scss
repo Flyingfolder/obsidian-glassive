@@ -1,0 +1,24 @@
+@use '../../abstracts' as *;
+
+// ================================================================
+// Top Header Tokens — single source of truth for top-header colors
+// and heights shared across top-header/* and external layout files
+// (e.g. themes/_divider-in-sidedock.scss).
+// ================================================================
+
+.theme-light {
+    --top-header-bg: rgb(252 252 252);
+}
+
+.theme-dark {
+    --top-header-bg: var(--background-primary);
+}
+
+body {
+    --view-header-height: 35px;
+    // --tab-container-background: var(--background-primary); //整个app的背景的颜色
+}
+
+.workspace-tab-header-container {
+    --tab-container-background: var(--top-header-bg);
+}

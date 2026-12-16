@@ -15,16 +15,15 @@ $icon-book-open: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/
 
 
 .nav-header {
-    padding: 8px 0 4px;
-    margin: 0 10px;
-    height: 40px;
+    padding: 6px 0 4px;
+    margin: 0 16px;
+    height: var(--view-header-height);
     min-height: fit-content;
     border-bottom: 1px solid $background-modifier-seperator-subtle;
     flex-shrink: 0;
 
     .nav-action-button[aria-label*="search" i] {
         order: 1;
-        // margin-left: auto;
     }
 }
 
@@ -34,7 +33,7 @@ $icon-book-open: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/
 
 .nav-header .nav-buttons-container,
 .view-header .view-actions  {
-        gap: 2px;
+        gap: 3px;
 
     .clickable-icon {
         border-radius: 99px;
@@ -49,12 +48,6 @@ $icon-book-open: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/
 
 
 
-
-// sidebar-toggle icon:  bug 1 --------------------------------
-.mod-macos.is-hidden-frameless:not(.is-popout-window, .is-mobile) .sidebar-toggle-button.mod-secondary {
-    background-color: transparent;
-    --tab-container-background: #{$background-primary};
-}
 
 
 .sidebar-toggle-button .clickable-icon {

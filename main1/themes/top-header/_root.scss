@@ -1,0 +1,135 @@
+@use '../../abstracts' as *;
+
+// ================================================================
+// Root Top Header — main editor split (.mod-root) tab strip,
+// tab pills, active close button, non-top split layering, and
+// root view header rules.
+// ================================================================
+
+// 1. Reset native separators & tab-list button -------------------
+
+.workspace .mod-root .workspace-tab-header-inner::after, // tab header 纵向分割线
+.workspace-split.mod-root .workspace-tab-header-tab-list,
+.workspace-tab-header-container .workspace-tab-header::before,
+.workspace-tab-header-container .workspace-tab-header::after {
+    display: none;
+}
+
+
+.workspace-tab-header-spacer {
+    display: none;
+}
+
+
+
+
+// 2. Tab container variables & tab pills -------------------------
+
+// tab-header-container
+.workspace-split.mod-root .workspace-tab-header-container {
+    --tab-background-active: transparent; // 掌管 tab-header（不是 inner）的 bg
+    --tab-inner-background-active: var(--card-background);
+    --tab-container-background: #{$background-primary};
+    --tab-outline-width: 0px;
+
+
+    // justify-content: center;
+
+
+}
+
+.workspace-tab-header-container {
+    border: unset;
+    height: var(--header-height);
+
+    .workspace-split.mod-root & {
+        background-color: var(--top-header-bg);
+    }
+}
+
+
+// tab-header
+.workspace-split.mod-root {
+    .workspace-tab-header {
+        corner-shape: unset;
+        box-shadow: unset;
+        padding: 0 4px 4px; // 重新对齐 icon
+
+        &:hover {box-shadow: unset;}
+    }
+
+    .workspace-tab-header-inner {
+        border-radius: 99px;
+        corner-shape: squircle;
+        background-color: $background-modifier-hover-exsubtle;
+        box-shadow: unset;
+        transition: box-shadow $anim-duration-moderate;
+
+    }
+    
+    .workspace-tab-header.is-active .workspace-tab-header-inner {
+        background-color: var(--card-background);
+        box-shadow: var(--glass-shadow-inset-for-control), $shadow-raised-control-item;
+    }
+}
+
+// 3. Active tab close button -------------------------------------
+
+.workspace .mod-root .workspace-tab-header.mod-active .workspace-tab-header-inner-close-button {
+    position: absolute;
+    z-index: 2;
+    inset: auto 6px auto auto;
+    background: linear-gradient(to right,
+        color-mix(in oklch, var(--card-background) 60%, transparent) 0,
+        color-mix(in oklch, var(--card-background) 95%, transparent) 5px,
+        color-mix(in oklch, var(--card-background) 95%, transparent));
+
+    &:hover {background-color: var(--color-base-50);}
+}
+
+// 4. Tab strip basics -------------------
+
+.workspace-split.mod-root .workspace-tabs {
+    // 修改溢出的文字裁切方式
+    .workspace-tab-header-inner-title {text-overflow: clip;}
+
+    // 修改 add tab button
+    .workspace-tab-header-new-tab {margin-left: 0;}
+
+    // 保证阴影能溢出
+    .workspace-tab-header-container-inner {overflow: visible;}
+}
+
+
+// 5. Root view header & empty tab --------------------------------
+
+.mod-root .workspace-tabs.mod-top .view-header {
+    min-height: var(--view-header-height);
+    display: flex;
+    flex-direction: row;
+    background-color: var(--top-header-bg);
+}
+
+.mod-root .workspace-leaf-content[data-type="empty"] .view-header > div {
+    visibility: hidden;
+}
+
+
+
+
+
+
+
+
+
+// 6. 让水平 divider 下沉到 tab-header 下方 --------------------------------
+.mod-root .workspace-split.mod-horizontal{
+    .workspace-tabs {
+        overflow: visible;
+    }
+
+    .workspace-tabs:not(.mod-top) {
+        border-top: 1px solid $background-modifier-seperator-subtle;
+    }
+
+}

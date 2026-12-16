@@ -18,14 +18,22 @@
 
 }
 
+
+.workspace-split.mod-root .workspace-tabs.mod-top {
+    z-index: 1; //拉升divider 的z位置
+}
+
 .workspace-split.mod-root .workspace-tabs:not(.mod-top):has(>.workspace-tab-header-container>.workspace-tab-header-container-inner>.workspace-tab-header:only-child) {
     .workspace-tab-header-container {
         padding-left: 80px;
         padding-right: 100px;
+        background-color: transparent;
+        pointer-events: none;
+        &>div {pointer-events: auto;}
     }
 
     .workspace-tab-container {
-        margin-top: -38px; //为了保持对齐
+        margin-top: -40px; //为了保持对齐
     }
 
     // 逐渐变化
@@ -60,6 +68,6 @@
 // 方案2
 .mod-root .workspace-split.mod-horizontal>*:has(+.workspace-tabs>.workspace-tab-header-container>.workspace-tab-header-container-inner>.workspace-tab-header:only-child) .workspace-leaf-resize-handle {
     width: unset;
-    left: 90px;
+    left: 310px;
     right: 100px;
 }

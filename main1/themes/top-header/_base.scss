@@ -1,0 +1,26 @@
+@use '../../abstracts' as *;
+
+// ================================================================
+// Top Header Base — workspace-wide defaults for tab headers,
+// view headers, and frameless popout modal titlebars.
+// ================================================================
+
+.is-focused .workspace-leaf.mod-active .view-header {
+    background-color: var(--top-header-bg);
+}
+
+.view-header {
+    flex-shrink: 0;
+    border-bottom: 1px solid $background-modifier-seperator-subtle;
+    min-height: var(--header-height);
+    height: unset;
+
+    --file-header-font-size: #{$font-ui-smaller};
+}
+
+// Popout modal titlebar
+body.is-frameless.is-hidden-frameless.is-popout-modal:not(.is-fullscreen) {
+    .titlebar {
+        display: none;
+    }
+}

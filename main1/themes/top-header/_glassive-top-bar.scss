@@ -20,19 +20,19 @@ $top-bar-overlay-height: calc(
 );
 
 // 激活态视图选择器
-$active-markdown-leaf: '.workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"]';
-$active-canvas-leaf: '.workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="canvas"]';
-$active-bases-leaf: '.workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]';
+    $active-markdown-leaf: '.workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"]';
+    $active-canvas-leaf: '.workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="canvas"]';
+    $active-bases-leaf: '.workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]';
 
-$active-search-leaf: '.workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="search"]';
-$active-file-explorer-leaf: '.workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="file-explorer"]';
-$active-bookmarks-leaf: '.workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bookmarks"]';
-$active-tag-leaf: '.workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="tag"]';
-$active-all-properties-leaf: '.workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="all-properties"]';
-$active-outline-leaf: '.workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="outline"]';
-$active-backlink-leaf: '.workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="backlink"]';
+    $active-search-leaf: '.workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="search"]';
+    $active-file-explorer-leaf: '.workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="file-explorer"]';
+    $active-bookmarks-leaf: '.workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bookmarks"]';
+    $active-tag-leaf: '.workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="tag"]';
+    $active-all-properties-leaf: '.workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="all-properties"]';
+    $active-outline-leaf: '.workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="outline"]';
+    $active-backlink-leaf: '.workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="backlink"]';
 
-$active-outgoing-link-leaf: '.workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="outgoing-link"]';
+    $active-outgoing-link-leaf: '.workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="outgoing-link"]';
 
 
 
@@ -53,7 +53,7 @@ $active-outgoing-link-leaf: '.workspace-leaf:not([style*="display: none"]) > .wo
     background-color: color-mix(in oklch, $background-primary 70%, transparent);
 
     @if $mode == 'hard' {
-        backdrop-filter: blur(2.5px) brightness(1.02) saturate(160%);
+        backdrop-filter: blur(3px) brightness(1.02) saturate(160%);
         mask-image: unset;
     }
 
@@ -115,10 +115,10 @@ $active-outgoing-link-leaf: '.workspace-leaf:not([style*="display: none"]) > .wo
         backdrop-filter: blur(8px);
         background: linear-gradient(
             to bottom,
-            color-mix(in oklch, $background-primary 100%, transparent) 3%,
-            color-mix(in oklch, $background-primary 100%, transparent) 50%,
-            color-mix(in oklch, $background-primary 100%, transparent) 70%,
-            color-mix(in oklch, $background-primary 100%, transparent) 100%
+            color-mix(in oklch, $background-primary 70%, transparent) 3%,
+            color-mix(in oklch, $background-primary 70%, transparent) 50%,
+            color-mix(in oklch, $background-primary 50%, transparent) 70%,
+            color-mix(in oklch, $background-primary 0%, transparent) 100%
         );
         mask-image: linear-gradient(
             to bottom,
@@ -152,9 +152,12 @@ $active-outgoing-link-leaf: '.workspace-leaf:not([style*="display: none"]) > .wo
 
 
 
+
 // ============================================================================
 // 主体样式
 // ============================================================================
+
+
 
 body.glassive-top-bar {
     // 分项高度默认值（CSS 变量，各区域/视图按需覆盖）
@@ -169,21 +172,95 @@ body.glassive-top-bar {
 
     .mod-sidedock {
         --glass-tab-bar-height: 0px;
-        
+
     }
+
+    // .mod-sidedock .workspace-tabs {
+    //     --glass-tab-bar-height: 0px;
+    // }
+
+    // .mod-sidedock .workspace-tabs.mod-top {
+    //     --glass-tab-bar-height: 40px;
+    // }
+
 
     .workspace-leaf-content:has(> .nav-header) {
         --glass-nav-header-height: 40px;
     }
 
-    .workspace-tabs.mod-top {
+
+
+    .workspace-tab-header-container {
+        --top-header-bg: transparent;
+    }
+
+    .workspace-tabs {
         isolation: isolate;
 
-        .nav-header {z-index: 3;}
-        .view-header { z-index: 3; }
-        .view-content { z-index: 1; }
-
+        .workspace-tab-header-container {z-index: 2;}
+        .workspace-tab-container {z-index: 1;}
     }
+
+
+    .workspace-tabs .workspace-leaf-content {
+        isolation: isolate;
+
+        .nav-header     {z-index: 3;}
+        .view-header    {z-index: 3;}
+        
+        &::before       {z-index: 2;} // absolute 遮罩
+        &::after        {z-index: 2;} // absolute 遮罩
+
+        .view-content   {z-index: 1;}
+    }
+
+    &.mod-macos.is-hidden-frameless:not(.is-popout-window,.is-mobile) .workspace-split.mod-root .sidebar-toggle-button.mod-secondary {
+        background-color: transparent;
+    }
+
+    .workspace-ribbon.mod-primary::before {
+        border-color: transparent;
+        
+    }
+
+    .workspace-ribbon.mod-primary.is-collapsed::before {
+        border-color: $background-modifier-seperator;
+        transition: all  250ms 95ms ease-in-out;
+    }
+
+    // .workspace-ribbon.mod-primary {
+    //     z-index: 3;
+    //     overflow: visible;
+    //     background-color: transparent;
+    //     padding-right: 0;
+
+    //         &.is-collapsed {
+    //             background-color: $background-primary;
+    //         }
+    // }
+
+    // .workspace-ribbon.mod-primary:not(.is-collapsed) .side-dock-actions {
+    //     @include glassive-control-group-with-icons($auto-detect-only-child: true);
+
+    //     height: auto;
+    //     gap:4px;
+    //     width: fit-content;
+    //     padding-top: 8px;
+    //     padding-bottom: 8px;
+    //     max-height: unset;
+    //     background-color: transparent;
+    //     transition: all $anim-duration-moderate;
+
+    //     .clickable-icon {
+    //         width: 32px;
+    //         height: 32px;
+    //         corner-shape: unset;
+    //         border-radius: 99px;
+    //         &:hover {background-color: $background-modifier-hover;}
+    //     }
+    // }
+
+
 
     // ------------------------------------------------------------------------
     // 主编辑区（mod-root）
@@ -355,6 +432,12 @@ body.glassive-top-bar {
         border-bottom: unset !important;
     }
 
+    // .workspace-split.mod-sidedock .workspace-tab-container {
+    //     margin-top: calc(-1 * var(--glass-tab-bar-height));
+    //     padding-top: var(--glass-tab-bar-height);
+    // }
+
+
 
     #{$active-backlink-leaf},
     #{$active-all-properties-leaf},
@@ -366,11 +449,14 @@ body.glassive-top-bar {
             --glass-extra-height: 32px;
         }
 
+        // &:has(.search-input-container[style*="display: none"]) {
+        //     --glass-extra-height: 14px;
+        // }
+
 
         // 底部mask
         .node-insert-event {
             padding-top: $top-bar-overlay-height;
-            // scroll-padding-top: $top-bar-overlay-height;
 
             // @include scroll-edge-fade();
 
@@ -388,21 +474,22 @@ body.glassive-top-bar {
         .view-content {
             margin-top: calc(-1 * #{$top-bar-overlay-height});
 
-            &::after {
-                content: '';
-                position: absolute;
-                z-index: 1;
-                height: $top-bar-overlay-height;
-                inset: 0 0 auto;
-                backdrop-filter: blur(2.5px);
-                background: unset;
-                mask-image: linear-gradient(
-                    to bottom,
-                    rgb(0 0 0/ 100%) 10px,
-                    rgb(0 0 0/ 60%) calc(100% - 8px - 12px),
-                    transparent 100%
-                );
-            }
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            z-index: 1;
+            height: $top-bar-overlay-height;
+            inset: 0 0 auto;
+            backdrop-filter: blur(2.5px);
+            background: unset;
+            mask-image: linear-gradient(
+                to bottom,
+                rgb(0 0 0/ 100%) 10px,
+                rgb(0 0 0/ 60%) calc(100% - 8px - 12px),
+                transparent 100%
+            );
         }
 
 
