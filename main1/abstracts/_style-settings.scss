@@ -98,11 +98,11 @@ settings:
         type: class-toggle
         default: true
     -
-        id: glassive-view-header
-        title: Glassive view header(experimental)
-        title.zh: Glassive 顶部标题栏（测试版）
-        description: Frosted-glass view header that blurs content scrolling behind it.
-        description.zh: 顶部标题栏使用毛玻璃效果；向上滚动内容时，内容会从标题栏后方模糊穿过。
+        id: glassive-top-bar
+        title: Glassive top bar (experimental)
+        title.zh: Glassive 顶部栏（测试版）
+        description: Frosted-glass top bar that blurs content scrolling behind it.
+        description.zh: 顶部栏使用毛玻璃效果；向上滚动内容时，内容会从顶部栏后方模糊穿过。
         type: class-toggle
         default: true
     -

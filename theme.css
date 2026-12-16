@@ -284,11 +284,11 @@ settings:
         type: class-toggle
         default: true
     -
-        id: glassive-view-header
-        title: Glassive view header(experimental)
-        title.zh: Glassive 顶部标题栏（测试版）
-        description: Frosted-glass view header that blurs content scrolling behind it.
-        description.zh: 顶部标题栏使用毛玻璃效果；向上滚动内容时，内容会从标题栏后方模糊穿过。
+        id: glassive-top-bar
+        title: Glassive top bar (experimental)
+        title.zh: Glassive 顶部栏（测试版）
+        description: Frosted-glass top bar that blurs content scrolling behind it.
+        description.zh: 顶部栏使用毛玻璃效果；向上滚动内容时，内容会从顶部栏后方模糊穿过。
         type: class-toggle
         default: true
     -
@@ -1441,53 +1441,6 @@ body {
   transition: all var(--anim-duration-slow) !important;
 }
 
-.theme-light {
-  --top-header-bg: rgb(252 252 252);
-}
-
-.theme-dark {
-  --top-header-bg: var(--background-primary);
-}
-
-.is-focused .workspace-leaf.mod-active .view-header,
-.workspace-tab-header-container {
-  background-color: var(--top-header-bg);
-}
-
-.view-header {
-  flex-shrink: 0;
-}
-
-.nav-header .search-input-container input {
-  background-color: color-mix(in oklch, var(--mono-100) 3.5%, transparent);
-  animation: none;
-  box-shadow: none;
-}
-
-.mod-macos.is-hidden-frameless:not(.is-popout-window, .is-mobile) .sidebar-toggle-button.mod-secondary {
-  background-color: transparent;
-}
-
-.mod-secondary-split .workspace-tab-header-container .workspace-tab-header:has(.mod-pinned) {
-  order: 1;
-  margin-left: auto;
-}
-
-.mod-secondary-split .workspace-tab-header-container .workspace-tab-header-status-icon.mod-pinned {
-  pointer-events: none;
-}
-
-.workspace .mod-root .workspace-tab-header.mod-active .workspace-tab-header-inner-close-button {
-  position: absolute;
-  z-index: 2;
-  inset: auto 6px auto auto;
-  background: linear-gradient(to right, color-mix(in oklch, var(--card-background) 60%, transparent) 0, color-mix(in oklch, var(--card-background) 90%, transparent) 8px, color-mix(in oklch, var(--card-background) 90%, transparent));
-}
-
-.workspace .mod-root .workspace-tab-header.mod-active .workspace-tab-header-inner-close-button:hover {
-  background-color: var(--color-base-30);
-}
-
 .status-bar {
   border-radius: 99px;
   corner-shape: squircle;
@@ -2371,10 +2324,6 @@ body.is-frameless.is-hidden-frameless.is-popout-modal:not(.is-fullscreen) {
   --traffic-lights-offset-y: 50px;
 }
 
-body.is-frameless.is-hidden-frameless.is-popout-modal:not(.is-fullscreen) .titlebar {
-  display: none;
-}
-
 .workspace-leaf-content[data-type="markdown"] .block-language-base .embed-action,
 .workspace-leaf-content[data-type="markdown"] .block-language-base .bases-toolbar .bases-toolbar-item,
 .workspace-leaf-content[data-type="markdown"] .bases-embed .embed-action,
@@ -2586,7 +2535,7 @@ body.is-frameless.is-hidden-frameless.is-popout-modal:not(.is-fullscreen) .title
 .bases-view[data-view-type="table"] .bases-thead .bases-td:not(:last-child)::after {
   content: "";
   position: absolute;
-  inset: 3px 0 3px auto;
+  inset: 6px 0 6px auto;
   width: 1px;
   background-color: color-mix(in oklch, var(--mono-100) 12%, transparent);
 }
@@ -4220,10 +4169,6 @@ body:not(.is-grabbing) .tree-item-self.search-result-file-title:hover {
 
 .node-insert-event.search-result-container.mod-global-search:is(.markdown-source-view, .markdown-preview-view) {
   padding-bottom: 0;
-}
-
-.mod-root .workspace-leaf-content[data-type="empty"] .view-header > * {
-  visibility: hidden;
 }
 
 .empty-state-container .empty-state-title::before {
@@ -5861,7 +5806,6 @@ body.glassive-left-sidebar-background .workspace {
 }
 
 body.glassive-left-sidebar-background .workspace .workspace-split.mod-left-split,
-body.glassive-left-sidebar-background .workspace .workspace-tab-header-container,
 body.glassive-left-sidebar-background .workspace .workspace-leaf {
   background-color: unset;
 }
@@ -6179,6 +6123,61 @@ body {
   --color-accent-hsl: 27deg, 36%, 56%;
 }
 
+.theme-light {
+  --top-header-bg: rgb(252 252 252);
+}
+
+.theme-dark {
+  --top-header-bg: var(--background-primary);
+}
+
+.is-focused .workspace-leaf.mod-active .view-header,
+.workspace-tab-header-container {
+  background-color: var(--top-header-bg);
+}
+
+body.glassive-left-sidebar-background .workspace .workspace-tab-header-container {
+  background-color: unset;
+}
+
+.view-header {
+  flex-shrink: 0;
+}
+
+.mod-root .workspace-leaf-content[data-type="empty"] .view-header > * {
+  visibility: hidden;
+}
+
+body.is-frameless.is-hidden-frameless.is-popout-modal:not(.is-fullscreen) .titlebar {
+  display: none;
+}
+
+.nav-header .search-input-container input {
+  background-color: color-mix(in oklch, var(--mono-100) 3.5%, transparent);
+  animation: none;
+  box-shadow: none;
+}
+
+.mod-secondary-split .workspace-tab-header-container .workspace-tab-header:has(.mod-pinned) {
+  order: 1;
+  margin-left: auto;
+}
+
+.mod-secondary-split .workspace-tab-header-container .workspace-tab-header-status-icon.mod-pinned {
+  pointer-events: none;
+}
+
+.workspace .mod-root .workspace-tab-header.mod-active .workspace-tab-header-inner-close-button {
+  position: absolute;
+  z-index: 2;
+  inset: auto 6px auto auto;
+  background: linear-gradient(to right, color-mix(in oklch, var(--card-background) 60%, transparent) 0, color-mix(in oklch, var(--card-background) 90%, transparent) 8px, color-mix(in oklch, var(--card-background) 90%, transparent));
+}
+
+.workspace .mod-root .workspace-tab-header.mod-active .workspace-tab-header-inner-close-button:hover {
+  background-color: var(--color-base-30);
+}
+
 body {
   --view-header-height: 35px;
 }
@@ -6338,46 +6337,46 @@ body {
   display: none;
 }
 
-body.glassive-view-header {
+body.glassive-top-bar {
   --glass-tab-bar-height: var(--header-height, 40px);
   --glass-view-header-height: 0px;
   --glass-nav-header-height: 0px;
   --glass-extra-height: 0px;
 }
 
-body.glassive-view-header .mod-root .workspace-leaf-content:has(> .view-header) {
+body.glassive-top-bar .mod-root .workspace-leaf-content:has(> .view-header) {
   --glass-view-header-height: 35px;
 }
 
-body.glassive-view-header .mod-sidedock {
+body.glassive-top-bar .mod-sidedock {
   --glass-tab-bar-height: 0px;
 }
 
-body.glassive-view-header .workspace-leaf-content:has(> .nav-header) {
+body.glassive-top-bar .workspace-leaf-content:has(> .nav-header) {
   --glass-nav-header-height: 40px;
 }
 
-body.glassive-view-header .workspace-tabs.mod-top {
+body.glassive-top-bar .workspace-tabs.mod-top {
   isolation: isolate;
 }
 
-body.glassive-view-header .workspace-tabs.mod-top .nav-header {
+body.glassive-top-bar .workspace-tabs.mod-top .nav-header {
   z-index: 3;
 }
 
-body.glassive-view-header .workspace-tabs.mod-top .view-header {
+body.glassive-top-bar .workspace-tabs.mod-top .view-header {
   z-index: 3;
 }
 
-body.glassive-view-header .workspace-tabs.mod-top .view-content {
+body.glassive-top-bar .workspace-tabs.mod-top .view-content {
   z-index: 1;
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top > .workspace-tab-container {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top > .workspace-tab-container {
   margin-top: calc(-1 * var(--glass-tab-bar-height));
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .view-header {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .view-header {
   order: -1;
   padding-top: var(--glass-tab-bar-height);
   margin: unset;
@@ -6385,288 +6384,288 @@ body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .vie
   border-color: var(--view-header-border-color, color-mix(in oklch, var(--mono-100) 12%, transparent));
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .view-header > div {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .view-header > div {
   height: 34px;
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"] .view-content {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"] .view-content {
   margin-top: calc(-1 * calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height)));
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"] .view-content > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller,
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"] .view-content .markdown-preview-view {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"] .view-content > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller,
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"] .view-content .markdown-preview-view {
   padding-top: calc(calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height)) + 32px);
   scroll-padding-top: calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height));
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"] .view-content > .markdown-source-view.mod-cm6 > .cm-editor::before, body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"] .markdown-reading-view::before,
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"] .view-content::after {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"] .view-content > .markdown-source-view.mod-cm6 > .cm-editor::before, body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"] .markdown-reading-view::before,
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"] .view-content::after {
   content: "";
   display: block;
   inset: 0 0 auto;
   pointer-events: none;
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"] .view-content > .markdown-source-view.mod-cm6 > .cm-editor::before, body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"] .markdown-reading-view::before {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"] .view-content > .markdown-source-view.mod-cm6 > .cm-editor::before, body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"] .markdown-reading-view::before {
   position: absolute;
   height: calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height));
   z-index: 1;
-  background-color: color-mix(in oklch, var(--background-primary) 60%, transparent);
+  background-color: color-mix(in oklch, var(--background-primary) 70%, transparent);
   -webkit-backdrop-filter: blur(2.5px) brightness(1.02) saturate(160%);
           backdrop-filter: blur(2.5px) brightness(1.02) saturate(160%);
   -webkit-mask-image: unset;
           mask-image: unset;
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"] .view-content::after {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"] .view-content::after {
   position: absolute;
   height: calc(calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height)) * 0.75);
   z-index: 2;
   -webkit-backdrop-filter: blur(8px);
           backdrop-filter: blur(8px);
-  background: linear-gradient(to bottom, color-mix(in oklch, var(--background-primary) 70%, transparent) 3%, color-mix(in oklch, var(--background-primary) 70%, transparent) 10%, color-mix(in oklch, var(--background-primary) 50%, transparent) 70%, color-mix(in oklch, var(--background-primary) 0%, transparent) 100%);
+  background: linear-gradient(to bottom, color-mix(in oklch, var(--background-primary) 100%, transparent) 3%, color-mix(in oklch, var(--background-primary) 100%, transparent) 50%, color-mix(in oklch, var(--background-primary) 100%, transparent) 70%, color-mix(in oklch, var(--background-primary) 100%, transparent) 100%);
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 20%, transparent 100%);
           mask-image: linear-gradient(to bottom, #000 0%, #000 20%, transparent 100%);
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"] .document-search-container {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"] .document-search-container {
   position: absolute;
   top: calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height));
   background-color: transparent;
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"]:has(.document-search-container:not([style*="display: none"])) {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"]:has(.document-search-container:not([style*="display: none"])) {
   --glass-extra-height: 45px;
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"]:has(.document-search-container.mod-replace-mode:not([style*="display: none"])) {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"]:has(.document-search-container.mod-replace-mode:not([style*="display: none"])) {
   --glass-extra-height: 81px;
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="canvas"] .view-content {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="canvas"] .view-content {
   margin-top: calc(-1 * calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height)));
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="canvas"] .view-content::before,
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="canvas"] .view-content::after {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="canvas"] .view-content::before,
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="canvas"] .view-content::after {
   content: "";
   display: block;
   inset: 0 0 auto;
   pointer-events: none;
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="canvas"] .view-content::before {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="canvas"] .view-content::before {
   position: absolute;
   height: calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height));
   z-index: 1;
-  background-color: color-mix(in oklch, var(--background-primary) 60%, transparent);
+  background-color: color-mix(in oklch, var(--background-primary) 70%, transparent);
   -webkit-backdrop-filter: blur(2.5px) brightness(1.02) saturate(160%);
           backdrop-filter: blur(2.5px) brightness(1.02) saturate(160%);
   -webkit-mask-image: unset;
           mask-image: unset;
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="canvas"] .view-content::after {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="canvas"] .view-content::after {
   position: absolute;
   height: calc(calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height)) * 0.75);
   z-index: 2;
   -webkit-backdrop-filter: blur(8px);
           backdrop-filter: blur(8px);
-  background: linear-gradient(to bottom, color-mix(in oklch, var(--background-primary) 70%, transparent) 3%, color-mix(in oklch, var(--background-primary) 70%, transparent) 10%, color-mix(in oklch, var(--background-primary) 50%, transparent) 70%, color-mix(in oklch, var(--background-primary) 0%, transparent) 100%);
+  background: linear-gradient(to bottom, color-mix(in oklch, var(--background-primary) 100%, transparent) 3%, color-mix(in oklch, var(--background-primary) 100%, transparent) 50%, color-mix(in oklch, var(--background-primary) 100%, transparent) 70%, color-mix(in oklch, var(--background-primary) 100%, transparent) 100%);
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 20%, transparent 100%);
           mask-image: linear-gradient(to bottom, #000 0%, #000 20%, transparent 100%);
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="canvas"] .canvas-controls {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="canvas"] .canvas-controls {
   margin-top: calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height));
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="canvas"] .canvas-card-menu {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="canvas"] .canvas-card-menu {
   top: calc(calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height)) + 8px);
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"] {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"] {
   --view-header-border-color: transparent;
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"] .view-content {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"] .view-content {
   isolation: isolate;
   margin-top: calc(-1 * calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height)));
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"] .view-content > .bases-header {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"] .view-content > .bases-header {
   z-index: 3;
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"] .view-content > .bases-search-row {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"] .view-content > .bases-search-row {
   z-index: 3;
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"] .view-content > .bases-error {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"] .view-content > .bases-error {
   z-index: 3;
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"] .view-content::after {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"] .view-content::after {
   z-index: 2;
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"] .view-content > .bases-view {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"] .view-content > .bases-view {
   z-index: 1;
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"] .bases-header {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"] .bases-header {
   margin-top: calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height));
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"] .bases-error {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"] .bases-error {
   margin-top: 60%;
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="list"]), body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="cards"]) {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="list"]), body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="cards"]) {
   --glass-extra-height: 48px;
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="list"]) .bases-view::before,
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="list"]) .view-content::after, body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="cards"]) .bases-view::before,
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="cards"]) .view-content::after {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="list"]) .bases-view::before,
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="list"]) .view-content::after, body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="cards"]) .bases-view::before,
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="cards"]) .view-content::after {
   content: "";
   display: block;
   inset: 0 0 auto;
   pointer-events: none;
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="list"]) .bases-view::before, body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="cards"]) .bases-view::before {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="list"]) .bases-view::before, body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="cards"]) .bases-view::before {
   position: sticky;
   flex-shrink: 0;
   height: calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height));
   z-index: 1;
-  background-color: color-mix(in oklch, var(--background-primary) 60%, transparent);
+  background-color: color-mix(in oklch, var(--background-primary) 70%, transparent);
   -webkit-backdrop-filter: blur(2px) brightness(1.03) saturate(150%);
           backdrop-filter: blur(2px) brightness(1.03) saturate(150%);
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 38px), transparent 100%);
           mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 38px), transparent 100%);
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="list"]) .view-content::after, body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="cards"]) .view-content::after {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="list"]) .view-content::after, body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="cards"]) .view-content::after {
   position: absolute;
   height: calc(calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height)) * 0.75);
   z-index: 2;
   -webkit-backdrop-filter: blur(8px);
           backdrop-filter: blur(8px);
-  background: linear-gradient(to bottom, color-mix(in oklch, var(--background-primary) 70%, transparent) 3%, color-mix(in oklch, var(--background-primary) 70%, transparent) 10%, color-mix(in oklch, var(--background-primary) 50%, transparent) 70%, color-mix(in oklch, var(--background-primary) 0%, transparent) 100%);
+  background: linear-gradient(to bottom, color-mix(in oklch, var(--background-primary) 100%, transparent) 3%, color-mix(in oklch, var(--background-primary) 100%, transparent) 50%, color-mix(in oklch, var(--background-primary) 100%, transparent) 70%, color-mix(in oklch, var(--background-primary) 100%, transparent) 100%);
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 20%, transparent 100%);
           mask-image: linear-gradient(to bottom, #000 0%, #000 20%, transparent 100%);
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="list"]):has(.bases-search-row:not([style*="display: none"])) .bases-view::before, body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="cards"]):has(.bases-search-row:not([style*="display: none"])) .bases-view::before {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="list"]):has(.bases-search-row:not([style*="display: none"])) .bases-view::before, body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="cards"]):has(.bases-search-row:not([style*="display: none"])) .bases-view::before {
   -webkit-mask-image: none;
           mask-image: none;
   border-bottom: 1px solid color-mix(in oklch, var(--mono-100) 12%, transparent);
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="list"]) .bases-view[data-view-type="list"],
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="list"]) .bases-view[data-view-type="cards"], body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="cards"]) .bases-view[data-view-type="list"],
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="cards"]) .bases-view[data-view-type="cards"] {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="list"]) .bases-view[data-view-type="list"],
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="list"]) .bases-view[data-view-type="cards"], body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="cards"]) .bases-view[data-view-type="list"],
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="cards"]) .bases-view[data-view-type="cards"] {
   margin-top: calc(-1 * calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height)));
   scroll-padding-top: calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height));
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="table"]) {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="table"]) {
   --glass-extra-height: calc(48px + 28px);
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="table"]) .bases-view[data-view-type="table"]::before,
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="table"]) .view-content::after {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="table"]) .bases-view[data-view-type="table"]::before,
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="table"]) .view-content::after {
   content: "";
   display: block;
   inset: 0 0 auto;
   pointer-events: none;
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="table"]) .bases-view[data-view-type="table"]::before {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="table"]) .bases-view[data-view-type="table"]::before {
   position: sticky;
   flex-shrink: 0;
   height: calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height));
   z-index: 1;
-  background-color: color-mix(in oklch, var(--background-primary) 60%, transparent);
+  background-color: color-mix(in oklch, var(--background-primary) 70%, transparent);
   -webkit-backdrop-filter: blur(2.5px) brightness(1.02) saturate(160%);
           backdrop-filter: blur(2.5px) brightness(1.02) saturate(160%);
   -webkit-mask-image: unset;
           mask-image: unset;
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="table"]) .view-content::after {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="table"]) .view-content::after {
   position: absolute;
   height: calc(calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height)) * 0.75);
   z-index: 2;
   -webkit-backdrop-filter: blur(8px);
           backdrop-filter: blur(8px);
-  background: linear-gradient(to bottom, color-mix(in oklch, var(--background-primary) 70%, transparent) 3%, color-mix(in oklch, var(--background-primary) 70%, transparent) 10%, color-mix(in oklch, var(--background-primary) 50%, transparent) 70%, color-mix(in oklch, var(--background-primary) 0%, transparent) 100%);
+  background: linear-gradient(to bottom, color-mix(in oklch, var(--background-primary) 100%, transparent) 3%, color-mix(in oklch, var(--background-primary) 100%, transparent) 50%, color-mix(in oklch, var(--background-primary) 100%, transparent) 70%, color-mix(in oklch, var(--background-primary) 100%, transparent) 100%);
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 20%, transparent 100%);
           mask-image: linear-gradient(to bottom, #000 0%, #000 20%, transparent 100%);
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="table"]) .bases-view[data-view-type="table"] {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="table"]) .bases-view[data-view-type="table"] {
   margin-top: calc(-1 * (calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height)) + 48px));
   scroll-padding-top: calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height));
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="table"]) .bases-thead {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="table"]) .bases-thead {
   top: calc(calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height)) - 28px);
   margin-top: -28px;
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="kanban"]) {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="kanban"]) {
   --glass-extra-height: calc(48px + 29px);
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="kanban"]) .bases-kanban-column-content::before,
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="kanban"]) .view-content::after {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="kanban"]) .bases-kanban-column-content::before,
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="kanban"]) .view-content::after {
   content: "";
   display: block;
   inset: 0 0 auto;
   pointer-events: none;
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="kanban"]) .bases-kanban-column-content::before {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="kanban"]) .bases-kanban-column-content::before {
   position: sticky;
   flex-shrink: 0;
   height: calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height));
   z-index: 1;
-  background-color: color-mix(in oklch, var(--background-primary) 60%, transparent);
+  background-color: color-mix(in oklch, var(--background-primary) 70%, transparent);
   -webkit-backdrop-filter: blur(2.5px) brightness(1.02) saturate(160%);
           backdrop-filter: blur(2.5px) brightness(1.02) saturate(160%);
   -webkit-mask-image: unset;
           mask-image: unset;
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="kanban"]) .view-content::after {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="kanban"]) .view-content::after {
   position: absolute;
   height: calc(calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height)) * 0.75);
   z-index: 2;
   -webkit-backdrop-filter: blur(8px);
           backdrop-filter: blur(8px);
-  background: linear-gradient(to bottom, color-mix(in oklch, var(--background-primary) 70%, transparent) 3%, color-mix(in oklch, var(--background-primary) 70%, transparent) 10%, color-mix(in oklch, var(--background-primary) 50%, transparent) 70%, color-mix(in oklch, var(--background-primary) 0%, transparent) 100%);
+  background: linear-gradient(to bottom, color-mix(in oklch, var(--background-primary) 100%, transparent) 3%, color-mix(in oklch, var(--background-primary) 100%, transparent) 50%, color-mix(in oklch, var(--background-primary) 100%, transparent) 70%, color-mix(in oklch, var(--background-primary) 100%, transparent) 100%);
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 20%, transparent 100%);
           mask-image: linear-gradient(to bottom, #000 0%, #000 20%, transparent 100%);
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="kanban"]) .bases-view[data-view-type="kanban"] {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="kanban"]) .bases-view[data-view-type="kanban"] {
   margin-top: calc(-1 * (calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height)) + 48px));
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="kanban"]) .bases-kanban-column-header {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="kanban"]) .bases-kanban-column-header {
   margin-top: calc(calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height)) + 48px);
   z-index: 3;
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="kanban"]) .bases-kanban-column-content {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="kanban"]) .bases-kanban-column-content {
   margin-top: calc(-1 * (calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height)) + 48px + 28px));
   -webkit-mask-image: unset;
           mask-image: unset;
 }
 
-body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="kanban"]) .bases-kanban-column + .bases-kanban-column::before {
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"]:has(> .view-content > .bases-view[data-view-type="kanban"]) .bases-kanban-column + .bases-kanban-column::before {
   content: "";
   display: block;
   position: absolute;
@@ -6674,45 +6673,45 @@ body.glassive-view-header .workspace-split.mod-root .workspace-tabs.mod-top .wor
   border-right: 1px solid color-mix(in oklch, var(--mono-100) 12%, transparent);
 }
 
-body.glassive-view-header .nav-header {
+body.glassive-top-bar .nav-header {
   border-bottom: unset !important;
 }
 
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="backlink"]:has(.search-input-container:not([style*="display: none"])),
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="all-properties"]:has(.search-input-container:not([style*="display: none"])),
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="tag"]:has(.search-input-container:not([style*="display: none"])),
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="outline"]:has(.search-input-container:not([style*="display: none"])),
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bookmarks"]:has(.search-input-container:not([style*="display: none"])),
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="file-explorer"]:has(.search-input-container:not([style*="display: none"])) {
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="backlink"]:has(.search-input-container:not([style*="display: none"])),
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="all-properties"]:has(.search-input-container:not([style*="display: none"])),
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="tag"]:has(.search-input-container:not([style*="display: none"])),
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="outline"]:has(.search-input-container:not([style*="display: none"])),
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bookmarks"]:has(.search-input-container:not([style*="display: none"])),
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="file-explorer"]:has(.search-input-container:not([style*="display: none"])) {
   --glass-extra-height: 32px;
 }
 
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="backlink"] .node-insert-event,
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="all-properties"] .node-insert-event,
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="tag"] .node-insert-event,
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="outline"] .node-insert-event,
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bookmarks"] .node-insert-event,
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="file-explorer"] .node-insert-event {
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="backlink"] .node-insert-event,
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="all-properties"] .node-insert-event,
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="tag"] .node-insert-event,
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="outline"] .node-insert-event,
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bookmarks"] .node-insert-event,
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="file-explorer"] .node-insert-event {
   padding-top: calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height));
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgb(0 0 0 / 20%) calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height) - 8px), #000 calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height)), #000 100%);
           mask-image: linear-gradient(to bottom, transparent 0, rgb(0 0 0 / 20%) calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height) - 8px), #000 calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height)), #000 100%);
 }
 
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="backlink"] .view-content,
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="all-properties"] .view-content,
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="tag"] .view-content,
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="outline"] .view-content,
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bookmarks"] .view-content,
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="file-explorer"] .view-content {
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="backlink"] .view-content,
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="all-properties"] .view-content,
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="tag"] .view-content,
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="outline"] .view-content,
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bookmarks"] .view-content,
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="file-explorer"] .view-content {
   margin-top: calc(-1 * calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height)));
 }
 
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="backlink"] .view-content::after,
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="all-properties"] .view-content::after,
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="tag"] .view-content::after,
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="outline"] .view-content::after,
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bookmarks"] .view-content::after,
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="file-explorer"] .view-content::after {
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="backlink"] .view-content::after,
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="all-properties"] .view-content::after,
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="tag"] .view-content::after,
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="outline"] .view-content::after,
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bookmarks"] .view-content::after,
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="file-explorer"] .view-content::after {
   content: "";
   position: absolute;
   z-index: 1;
@@ -6725,35 +6724,35 @@ body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .works
           mask-image: linear-gradient(to bottom, rgb(0 0 0) 10px, rgb(0 0 0 / 60%) calc(100% - 8px - 12px), transparent 100%);
 }
 
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="backlink"] .nav-header:has(> .search-input-container[style="display: none;"]) ~ .view-content::after,
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="all-properties"] .nav-header:has(> .search-input-container[style="display: none;"]) ~ .view-content::after,
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="tag"] .nav-header:has(> .search-input-container[style="display: none;"]) ~ .view-content::after,
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="outline"] .nav-header:has(> .search-input-container[style="display: none;"]) ~ .view-content::after,
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bookmarks"] .nav-header:has(> .search-input-container[style="display: none;"]) ~ .view-content::after,
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="file-explorer"] .nav-header:has(> .search-input-container[style="display: none;"]) ~ .view-content::after {
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="backlink"] .nav-header:has(> .search-input-container[style="display: none;"]) ~ .view-content::after,
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="all-properties"] .nav-header:has(> .search-input-container[style="display: none;"]) ~ .view-content::after,
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="tag"] .nav-header:has(> .search-input-container[style="display: none;"]) ~ .view-content::after,
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="outline"] .nav-header:has(> .search-input-container[style="display: none;"]) ~ .view-content::after,
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bookmarks"] .nav-header:has(> .search-input-container[style="display: none;"]) ~ .view-content::after,
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="file-explorer"] .nav-header:has(> .search-input-container[style="display: none;"]) ~ .view-content::after {
   -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0) 20px, transparent 100%);
           mask-image: linear-gradient(to bottom, rgb(0 0 0) 20px, transparent 100%);
 }
 
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="backlink"] .nav-header:has(> .search-input-container[style="display: none;"]) ~ .view-content .node-insert-event,
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="all-properties"] .nav-header:has(> .search-input-container[style="display: none;"]) ~ .view-content .node-insert-event,
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="tag"] .nav-header:has(> .search-input-container[style="display: none;"]) ~ .view-content .node-insert-event,
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="outline"] .nav-header:has(> .search-input-container[style="display: none;"]) ~ .view-content .node-insert-event,
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bookmarks"] .nav-header:has(> .search-input-container[style="display: none;"]) ~ .view-content .node-insert-event,
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="file-explorer"] .nav-header:has(> .search-input-container[style="display: none;"]) ~ .view-content .node-insert-event {
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="backlink"] .nav-header:has(> .search-input-container[style="display: none;"]) ~ .view-content .node-insert-event,
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="all-properties"] .nav-header:has(> .search-input-container[style="display: none;"]) ~ .view-content .node-insert-event,
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="tag"] .nav-header:has(> .search-input-container[style="display: none;"]) ~ .view-content .node-insert-event,
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="outline"] .nav-header:has(> .search-input-container[style="display: none;"]) ~ .view-content .node-insert-event,
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bookmarks"] .nav-header:has(> .search-input-container[style="display: none;"]) ~ .view-content .node-insert-event,
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="file-explorer"] .nav-header:has(> .search-input-container[style="display: none;"]) ~ .view-content .node-insert-event {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height) + 20px), #000 100%);
           mask-image: linear-gradient(to bottom, transparent 0, #000 calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height) + 20px), #000 100%);
 }
 
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="search"] {
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="search"] {
   --glass-extra-height: 72px;
 }
 
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="search"] .view-content > div {
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="search"] .view-content > div {
   z-index: 3;
 }
 
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="search"] .search-result-container.mod-global-search {
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="search"] .search-result-container.mod-global-search {
   margin-top: calc(-1 * calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height)));
   padding-top: calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height));
   z-index: 0;
@@ -6761,7 +6760,7 @@ body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .works
           mask-image: linear-gradient(to bottom, transparent 0, rgb(0 0 0 / 30%) calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height) - 10px), black calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height)), black 100%);
 }
 
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="search"] .view-content::before {
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="search"] .view-content::before {
   content: "";
   display: block;
   position: absolute;
@@ -6775,7 +6774,7 @@ body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .works
           mask-image: linear-gradient(to bottom, black 0%, black calc(100% - 8px), transparent 100%);
 }
 
-body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="outgoing-link"] .view-content {
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="outgoing-link"] .view-content {
   --glass-extra-height: 20px;
 
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgb(0 0 0 / 30%) calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height) - 18px), black calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height)), black 100%);
@@ -6817,6 +6816,8 @@ body.glassive-view-header .workspace-leaf:not([style*="display: none"]) > .works
 }
 
 .mod-macos.is-hidden-frameless:not(.is-popout-window, .is-mobile) .sidebar-toggle-button.mod-secondary {
+  background-color: transparent;
+
   --tab-container-background: var(--background-primary);
 }
 
@@ -6907,6 +6908,45 @@ body:is(.mod-macos, .mod-windows, .mod-linux) .view-header-title-parent.mod-exte
   pointer-events: none;
 }
 
+.view-header {
+  border-bottom: 1px solid color-mix(in oklch, var(--mono-100) 7%, transparent);
+  min-height: var(--header-height);
+  height: unset;
+
+  --file-header-font-size: 12px;
+}
+
+.workspace-split.mod-root .workspace-tabs:not(.mod-top) .view-header-title-container {
+  transition: opacity var(--anim-duration-fast);
+}
+
+.workspace-split.mod-root .workspace-tabs:not(.mod-top) .workspace-tab-header-container {
+  transition: padding var(--anim-duration-moderate) ease;
+}
+
+.workspace-split.mod-root .workspace-tabs:not(.mod-top) .workspace-tab-container {
+  transition: margin var(--anim-duration-moderate) ease;
+}
+
+.workspace-split.mod-root .workspace-tabs:not(.mod-top):has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-tab-header-container {
+  padding-left: 80px;
+  padding-right: 100px;
+}
+
+.workspace-split.mod-root .workspace-tabs:not(.mod-top):has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-tab-container {
+  margin-top: -38px;
+}
+
+.workspace-split.mod-root .workspace-tabs:not(.mod-top):has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .view-header-title-container {
+  opacity: 0;
+}
+
+.mod-root .workspace-split.mod-horizontal > *:has(+ .workspace-tabs > .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-leaf-resize-handle {
+  width: unset;
+  left: 90px;
+  right: 100px;
+}
+
 .mod-root .workspace-split.mod-horizontal > * > .workspace-leaf-resize-handle,
 .mod-root.workspace-split.mod-horizontal > * > .workspace-leaf-resize-handle {
   --divider-width: 40px;
@@ -6932,14 +6972,6 @@ body {
   width: auto;
   left: 0;
   right: 0;
-}
-
-.view-header {
-  border-bottom: 1px solid color-mix(in oklch, var(--mono-100) 7%, transparent);
-  min-height: var(--header-height);
-  height: unset;
-
-  --file-header-font-size: 12px;
 }
 
 .workspace-ribbon.mod-primary {
@@ -6973,37 +7005,6 @@ body {
 .workspace-split.mod-sidedock > hr {
   --divider-color-hover: transparent;
   --divider-width-hover: 5px;
-}
-
-.workspace-split.mod-root .workspace-tabs:not(.mod-top) .view-header-title-container {
-  transition: opacity var(--anim-duration-fast);
-}
-
-.workspace-split.mod-root .workspace-tabs:not(.mod-top) .workspace-tab-header-container {
-  transition: padding var(--anim-duration-moderate) ease;
-}
-
-.workspace-split.mod-root .workspace-tabs:not(.mod-top) .workspace-tab-container {
-  transition: margin var(--anim-duration-moderate) ease;
-}
-
-.workspace-split.mod-root .workspace-tabs:not(.mod-top):has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-tab-header-container {
-  padding-left: 80px;
-  padding-right: 100px;
-}
-
-.workspace-split.mod-root .workspace-tabs:not(.mod-top):has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-tab-container {
-  margin-top: -38px;
-}
-
-.workspace-split.mod-root .workspace-tabs:not(.mod-top):has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .view-header-title-container {
-  opacity: 0;
-}
-
-.mod-root .workspace-split.mod-horizontal > *:has(+ .workspace-tabs > .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-leaf-resize-handle {
-  width: unset;
-  left: 90px;
-  right: 100px;
 }
 
 .workspace-tabs[style="opacity: 0;"] {

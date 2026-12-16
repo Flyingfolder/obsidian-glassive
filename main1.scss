@@ -32,7 +32,7 @@
 @use 'main1/components/suggestions';
 @use 'main1/components/nav-items';
 @use 'main1/components/notice';
-@use 'main1/components/tab-header';
+@use 'main1/components/status-bar';
 @use 'main1/components/tooltips';
 @use 'main1/components/vault-profile';
 
@@ -96,14 +96,16 @@
 @use 'main1/themes/sidebar-bg';
 @use 'main1/themes/liquid-variables';
 @use 'main1/themes/accent-color';
-@use 'main1/themes/tab-header/tab-header-container-in-root';
-@use 'main1/themes/tab-header/tab-header-container-in-sidebar';
-@use 'main1/themes/tab-header/glassive-view-header';
-@use 'main1/themes/tab-header/tab-header-icons'; 
-@use 'main1/themes/tab-header/folder-icon-in-file-path';
+@use 'main1/themes/top-header/tab-header-base';
+@use 'main1/themes/top-header/tab-header-container-in-root';
+@use 'main1/themes/top-header/tab-header-container-in-sidebar';
+@use 'main1/themes/top-header/glassive-top-bar';
+@use 'main1/themes/top-header/tab-header-icons';
+@use 'main1/themes/top-header/folder-icon-in-file-path';
+@use 'main1/themes/top-header/tab-header-overrides';
+@use 'main1/themes/top-header/root-autocollapse-tab-header';
 @use 'main1/themes/divider-horizontal-in-root';
 @use 'main1/themes/divider-in-sidedock';
-@use 'main1/themes/root-autocollapse-tab-header';
 @use 'main1/themes/tab-animations-dropzone';
 @use 'main1/themes/tab-animations-root';
 @use 'main1/themes/anim-popover-over-expand';

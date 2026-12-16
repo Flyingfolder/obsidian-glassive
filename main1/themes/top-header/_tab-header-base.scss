@@ -1,7 +1,10 @@
+@use '../../abstracts' as *;
 
-
-
-@use '../abstracts' as *; 
+// ================================================================
+// Base tab-header / view-header / nav-header / titlebar rules
+// (consolidated from components/_tab-header, themes/_sidebar-bg,
+//  pages/_empty-tab, and pages/_modal-mod-popout)
+// ================================================================
 
 .theme-light {
     --top-header-bg: rgb(252 252 252);
@@ -16,11 +19,28 @@
     background-color: var(--top-header-bg);
 }
 
+body.glassive-left-sidebar-background .workspace .workspace-tab-header-container {
+    background-color: unset;
+}
 
 .view-header {
     flex-shrink: 0;
 }
 
+// empty page
+.mod-root .workspace-leaf-content[data-type="empty"] .view-header {
+    // display: none;
+    &>* {
+        visibility: hidden;
+    }
+}
+
+// popout modal titlebar
+body.is-frameless.is-hidden-frameless.is-popout-modal:not(.is-fullscreen) {
+    .titlebar {
+        display: none;
+    }
+}
 
 .nav-header {
     .search-input-container input {
@@ -29,15 +49,6 @@
         box-shadow: none;
     }
 }
-
-
-
-
-
-.mod-macos.is-hidden-frameless:not(.is-popout-window, .is-mobile) .sidebar-toggle-button.mod-secondary {
-    background-color: transparent;
-}
-
 
 .mod-secondary-split .workspace-tab-header-container {
     .workspace-tab-header:has(.mod-pinned) {
@@ -50,29 +61,14 @@
     }
 }
 
-
-
-
-// .workspace .mod-root .workspace-tab-header .workspace-tab-header-status-container, 
+// .workspace .mod-root .workspace-tab-header .workspace-tab-header-status-container,
 .workspace .mod-root .workspace-tab-header.mod-active .workspace-tab-header-inner-close-button {
     position: absolute;
     z-index: 2;
     inset: auto 6px auto auto;
-    background: linear-gradient(to right, 
+    background: linear-gradient(to right,
         color-mix(in oklch, var(--card-background) 60%, transparent) 0,
         color-mix(in oklch, var(--card-background) 90%, transparent) 8px,
         color-mix(in oklch, var(--card-background) 90%, transparent));
     &:hover {background-color: var(--color-base-30);}
-}
-
-.status-bar {
-    border-radius: 99px;
-    corner-shape: squircle;
-    inset: auto 4px 4px auto;
-    padding: 0 2px;
-    box-shadow: $shadow-raised-control-item;
-
-    .status-bar-item .svg-icon {--icon-size: var(--icon-xs);}
-
-
 }

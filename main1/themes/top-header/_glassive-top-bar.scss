@@ -4,15 +4,15 @@
 // 高度变量汇总（只读计算公式，原地展开 calc 避免父级提前求值）
 // ============================================================================
 
-/// 基础顶栏总高（不含 extra）：tab-bar + view-header + nav-header
-$glass-base-height: calc(
+/// 顶栏自身高度（不含 extra）：tab-bar + view-header + nav-header
+$top-bar-height: calc(
     var(--glass-tab-bar-height) +
     var(--glass-view-header-height) +
     var(--glass-nav-header-height)
 );
 
-/// 全部总高（含 extra）：用于遮罩层高度与 scroll-padding-top
-$glass-total-height: calc(
+/// 顶部遮罩层总高（含 extra）：用于毛玻璃遮罩高度与 scroll-padding-top
+$top-bar-overlay-height: calc(
     var(--glass-tab-bar-height) +
     var(--glass-view-header-height) +
     var(--glass-nav-header-height) +
@@ -34,13 +34,23 @@ $active-backlink-leaf: '.workspace-leaf:not([style*="display: none"]) > .workspa
 
 $active-outgoing-link-leaf: '.workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="outgoing-link"]';
 
+
+
+
+
+
+
+
+
+
+
 // ============================================================================
 // Mixins
 // ============================================================================
 
 /// 底层毛玻璃表面样式（背景混合 + 模糊滤镜 + 遮罩）
 @mixin _blur-surface($mode: 'hard') {
-    background-color: color-mix(in oklch, $background-primary 60%, transparent);
+    background-color: color-mix(in oklch, $background-primary 70%, transparent);
 
     @if $mode == 'hard' {
         backdrop-filter: blur(2.5px) brightness(1.02) saturate(160%);
@@ -91,7 +101,7 @@ $active-outgoing-link-leaf: '.workspace-leaf:not([style*="display: none"]) > .wo
             flex-shrink: 0;
         }
 
-        height: $glass-total-height;
+        height: $top-bar-overlay-height;
         z-index: 1;
 
         @include _blur-surface($mode);
@@ -100,15 +110,15 @@ $active-outgoing-link-leaf: '.workspace-leaf:not([style*="display: none"]) > .wo
     // 上层：顶部强模糊，向下渐隐
     #{$upper-layer} {
         position: absolute;
-        height: calc(#{$glass-total-height} * 0.75);
+        height: calc(#{$top-bar-overlay-height} * 0.75);
         z-index: 2;
         backdrop-filter: blur(8px);
         background: linear-gradient(
             to bottom,
-            color-mix(in oklch, $background-primary 70%, transparent) 3%,
-            color-mix(in oklch, $background-primary 70%, transparent) 10%,
-            color-mix(in oklch, $background-primary 50%, transparent) 70%,
-            color-mix(in oklch, $background-primary 0%, transparent) 100%
+            color-mix(in oklch, $background-primary 100%, transparent) 3%,
+            color-mix(in oklch, $background-primary 100%, transparent) 50%,
+            color-mix(in oklch, $background-primary 100%, transparent) 70%,
+            color-mix(in oklch, $background-primary 100%, transparent) 100%
         );
         mask-image: linear-gradient(
             to bottom,
@@ -124,23 +134,34 @@ $active-outgoing-link-leaf: '.workspace-leaf:not([style*="display: none"]) > .wo
     mask-image: linear-gradient(
         to bottom,
         transparent 0,
-        rgb(0 0 0 / 30%) calc($glass-total-height - $fade-distance),
-        black $glass-total-height,
+        rgb(0 0 0 / 30%) calc($top-bar-overlay-height - $fade-distance),
+        black $top-bar-overlay-height,
         black 100%
     );
 }
+
+
+
+
+
+
+
+
+
+
+
+
 
 // ============================================================================
 // 主体样式
 // ============================================================================
 
-body.glassive-view-header {
+body.glassive-top-bar {
     // 分项高度默认值（CSS 变量，各区域/视图按需覆盖）
     --glass-tab-bar-height: var(--header-height, 40px);
     --glass-view-header-height: 0px;
     --glass-nav-header-height: 0px;
     --glass-extra-height: 0px;
-    
 
     .mod-root .workspace-leaf-content:has(> .view-header) {
         --glass-view-header-height: 35px;
@@ -185,14 +206,14 @@ body.glassive-view-header {
         // Markdown -----------------------------------------------------------
         #{$active-markdown-leaf} {
             .view-content {
-                margin-top: calc(-1 * #{$glass-base-height});
+                margin-top: calc(-1 * #{$top-bar-height});
             }
 
             // 滚动区域顶部避让 + 锚点/搜索跳转避让
             .view-content > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller,
             .view-content .markdown-preview-view {
-                padding-top: calc(#{$glass-base-height} + 32px);
-                scroll-padding-top: $glass-total-height;
+                padding-top: calc(#{$top-bar-height} + 32px);
+                scroll-padding-top: $top-bar-overlay-height;
             }
 
             @include progressive-blur(
@@ -203,7 +224,7 @@ body.glassive-view-header {
             // 文档内搜索/替换栏
             .document-search-container {
                 position: absolute;
-                top: $glass-base-height;
+                top: $top-bar-height;
                 background-color: transparent;
             }
 
@@ -219,13 +240,13 @@ body.glassive-view-header {
         // Canvas -------------------------------------------------------------
         #{$active-canvas-leaf} {
             .view-content {
-                margin-top: calc(-1 * #{$glass-base-height});
+                margin-top: calc(-1 * #{$top-bar-height});
             }
 
             @include progressive-blur($position: absolute);
 
-            .canvas-controls { margin-top: $glass-base-height; }
-            .canvas-card-menu { top: calc(#{$glass-base-height} + 8px); }
+            .canvas-controls { margin-top: $top-bar-height; }
+            .canvas-card-menu { top: calc(#{$top-bar-height} + 8px); }
         }
 
         // Bases --------------------------------------------------------------
@@ -234,7 +255,7 @@ body.glassive-view-header {
 
             .view-content {
                 isolation: isolate;
-                margin-top: calc(-1 * #{$glass-base-height});
+                margin-top: calc(-1 * #{$top-bar-height});
 
                 > .bases-header { z-index: 3; }
                 > .bases-search-row { z-index: 3; }
@@ -243,7 +264,7 @@ body.glassive-view-header {
                 > .bases-view { z-index: 1; }
             }
 
-            .bases-header { margin-top: $glass-base-height; }
+            .bases-header { margin-top: $top-bar-height; }
             .bases-error { margin-top: 60%; }
 
             // List & Cards
@@ -266,8 +287,8 @@ body.glassive-view-header {
 
                 .bases-view[data-view-type="list"],
                 .bases-view[data-view-type="cards"] {
-                    margin-top: calc(-1 * #{$glass-total-height});
-                    scroll-padding-top: $glass-total-height;
+                    margin-top: calc(-1 * #{$top-bar-overlay-height});
+                    scroll-padding-top: $top-bar-overlay-height;
                 }
             }
 
@@ -281,13 +302,13 @@ body.glassive-view-header {
                 );
 
                 .bases-view[data-view-type="table"] {
-                    margin-top: calc(-1 * (#{$glass-base-height} + #{$toolbar-height}));
-                    scroll-padding-top: $glass-total-height;
+                    margin-top: calc(-1 * (#{$top-bar-height} + #{$toolbar-height}));
+                    scroll-padding-top: $top-bar-overlay-height;
                 }
 
                 // 对齐 sticky thead 的位置
                 .bases-thead {
-                    top: calc(#{$glass-total-height} - 28px);
+                    top: calc(#{$top-bar-overlay-height} - 28px);
                     margin-top: -28px;
                 }
             }
@@ -302,16 +323,16 @@ body.glassive-view-header {
                 );
 
                 .bases-view[data-view-type="kanban"] {
-                    margin-top: calc(-1 * (#{$glass-base-height} + #{$toolbar-height}));
+                    margin-top: calc(-1 * (#{$top-bar-height} + #{$toolbar-height}));
                 }
 
                 .bases-kanban-column-header {
-                    margin-top: calc(#{$glass-base-height} + #{$toolbar-height});
+                    margin-top: calc(#{$top-bar-height} + #{$toolbar-height});
                     z-index: 3;
                 }
 
                 .bases-kanban-column-content {
-                    margin-top: calc(-1 * (#{$glass-base-height} + #{$toolbar-height} + 28px));
+                    margin-top: calc(-1 * (#{$top-bar-height} + #{$toolbar-height} + 28px));
                     mask-image: unset;
                 }
 
@@ -320,7 +341,7 @@ body.glassive-view-header {
                     content: '';
                     display: block;
                     position: absolute;
-                    inset: calc(#{$glass-base-height} + #{$toolbar-height} + 29px) 0 0 auto;
+                    inset: calc(#{$top-bar-height} + #{$toolbar-height} + 29px) 0 0 auto;
                     border-right: 1px solid color-mix(in oklch, var(--mono-100) 12%, transparent);
                 }
             }
@@ -348,16 +369,16 @@ body.glassive-view-header {
 
         // 底部mask
         .node-insert-event {
-            padding-top: $glass-total-height;
-            // scroll-padding-top: $glass-total-height;
+            padding-top: $top-bar-overlay-height;
+            // scroll-padding-top: $top-bar-overlay-height;
 
             // @include scroll-edge-fade();
 
             mask-image: linear-gradient(
                 to bottom,
                 transparent 0,
-                rgb(0 0 0 / 20%) calc($glass-total-height - 8px),
-                #000 $glass-total-height,
+                rgb(0 0 0 / 20%) calc($top-bar-overlay-height - 8px),
+                #000 $top-bar-overlay-height,
                 #000 100%
             );
         
@@ -365,13 +386,13 @@ body.glassive-view-header {
 
         // 顶部遮罩
         .view-content {
-            margin-top: calc(-1 * #{$glass-total-height});
+            margin-top: calc(-1 * #{$top-bar-overlay-height});
 
             &::after {
                 content: '';
                 position: absolute;
                 z-index: 1;
-                height: $glass-total-height;
+                height: $top-bar-overlay-height;
                 inset: 0 0 auto;
                 backdrop-filter: blur(2.5px);
                 background: unset;
@@ -399,7 +420,7 @@ body.glassive-view-header {
                 mask-image: linear-gradient(
                     to bottom,
                     transparent 0,
-                    #000 calc($glass-total-height + 20px),
+                    #000 calc($top-bar-overlay-height + 20px),
                     #000 100%
                 );
             }
@@ -426,8 +447,8 @@ body.glassive-view-header {
         }
 
         .search-result-container.mod-global-search {
-            margin-top: calc(-1 * #{$glass-total-height});
-            padding-top: $glass-total-height;
+            margin-top: calc(-1 * #{$top-bar-overlay-height});
+            padding-top: $top-bar-overlay-height;
             z-index: 0;
 
 

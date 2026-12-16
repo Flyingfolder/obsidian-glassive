@@ -1,0 +1,11 @@
+@use '../abstracts' as *;
+
+.status-bar {
+    border-radius: 99px;
+    corner-shape: squircle;
+    inset: auto 4px 4px auto;
+    padding: 0 2px;
+    box-shadow: $shadow-raised-control-item;
+
+    .status-bar-item .svg-icon {--icon-size: var(--icon-xs);}
+}

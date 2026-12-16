@@ -52,6 +52,7 @@ $icon-book-open: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/
 
 // sidebar-toggle icon:  bug 1 --------------------------------
 .mod-macos.is-hidden-frameless:not(.is-popout-window, .is-mobile) .sidebar-toggle-button.mod-secondary {
+    background-color: transparent;
     --tab-container-background: #{$background-primary};
 }
 

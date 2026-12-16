@@ -1,0 +1,41 @@
+@use '../../abstracts' as *;
+
+// ================================================================
+// Post-cascade tab-header & view-header overrides
+// (consolidated from themes/_divider-horizontal-in-root and
+//  themes/_divider-in-sidedock)
+// ================================================================
+
+.mod-root {
+    .workspace-tabs:not(.mod-top) {
+        overflow: visible;
+    }
+}
+
+.mod-root .workspace-tabs:not(.mod-top) {
+    border-top: var(--tab-outline-width) solid var(--tab-outline-color);
+
+    .workspace-tab-header-container {
+        background-color: $background-primary;
+    }
+}
+
+// 让divider 下沉 =========================================================================
+.mod-root {
+    .workspace-tabs {
+        overflow: visible;
+    }
+
+    .workspace-tab-header-container>* {
+        z-index: 6;
+        &.workspace-tab-header-spacer {pointer-events: none;}
+    }
+}
+
+.view-header {
+    border-bottom: 1px solid $background-modifier-seperator-subtle;
+    min-height: var(--header-height);
+    height: unset;
+
+    --file-header-font-size: #{$font-ui-smaller};
+}
