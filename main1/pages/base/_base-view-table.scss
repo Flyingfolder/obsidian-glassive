@@ -73,7 +73,7 @@
             &:not(:last-child)::after {
                 content: '';
                 position: absolute;
-                inset: 3px 0 3px auto;
+                inset: 6px 0 6px auto;
                 width: 1px;
                 background-color: $background-modifier-seperator;
             }
