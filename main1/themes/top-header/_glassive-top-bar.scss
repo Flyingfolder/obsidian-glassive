@@ -262,6 +262,7 @@ body.glassive-top-bar {
 
     .workspace-tabs .workspace-leaf .view-content {
         height: auto;
+        flex-grow: 1;
     }
 
     // ------------------------------------------------------------------------
@@ -276,7 +277,6 @@ body.glassive-top-bar {
             order: -1;
             padding-top: var(--glass-tab-bar-height);
             margin: unset;
-            background-color: transparent;
             border-color: var(--view-header-border-color, $background-modifier-seperator);
 
             > div { height: 34px; }
@@ -284,6 +284,10 @@ body.glassive-top-bar {
 
         // Markdown -----------------------------------------------------------
         #{$active-markdown-leaf} {
+            .view-header {
+                background-color: transparent;
+            }
+
             .view-content {
                 margin-top: calc(-1 * #{$top-bar-height});
             }
@@ -316,8 +320,15 @@ body.glassive-top-bar {
             }
         }
 
+
+
+
         // Canvas -------------------------------------------------------------
         #{$active-canvas-leaf} {
+            .view-header {
+                background-color: transparent;
+            }
+
             .view-content {
                 margin-top: calc(-1 * #{$top-bar-height});
             }
@@ -328,10 +339,17 @@ body.glassive-top-bar {
             .canvas-card-menu { top: calc(#{$top-bar-height} + 8px); }
         }
 
+
+
+
         // Bases --------------------------------------------------------------
         #{$active-bases-leaf} {
             --view-header-border-color: transparent;
 
+            .view-header {
+                background-color: transparent;
+            }
+            
             .view-content {
                 isolation: isolate;
                 margin-top: calc(-1 * #{$top-bar-height});
@@ -434,10 +452,7 @@ body.glassive-top-bar {
         border-bottom: unset !important;
     }
 
-    // .workspace-split.mod-sidedock .workspace-tab-container {
-    //     margin-top: calc(-1 * var(--glass-tab-bar-height));
-    //     padding-top: var(--glass-tab-bar-height);
-    // }
+
 
 
 
@@ -447,6 +462,10 @@ body.glassive-top-bar {
     #{$active-outline-leaf},
     #{$active-bookmarks-leaf},
     #{$active-file-explorer-leaf} {
+        .view-header {
+            background-color: transparent;
+        }
+
         &:has(.search-input-container:not([style*="display: none"])) {
             --glass-extra-height: 32px;
         }

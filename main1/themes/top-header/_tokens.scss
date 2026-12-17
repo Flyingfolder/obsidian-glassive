@@ -6,17 +6,18 @@
 // (e.g. themes/_divider-in-sidedock.scss).
 // ================================================================
 
-.theme-light {
-    --top-header-bg: rgb(252 252 252);
-}
+// .theme-light {
+//     --top-header-bg: rgb(252 252 252);
+// }
 
-.theme-dark {
-    --top-header-bg: var(--background-primary);
-}
+// .theme-dark {
+//     --top-header-bg: var(--background-primary);
+// }
 
 body {
     --view-header-height: 35px;
     // --tab-container-background: var(--background-primary); //整个app的背景的颜色
+    --top-header-bg: var(--background-primary);
 }
 
 .workspace-tab-header-container {

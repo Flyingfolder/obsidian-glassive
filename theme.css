@@ -1432,7 +1432,7 @@ body {
   transform-origin: 50% -140%;
   animation: fade-in var(--anim-duration-fast) ease-out backwards, pop-in var(--anim-duration-moderate) cubic-bezier(0.32, 0.1, 0.2, 0.99) backwards;
   transform: none !important;
-  background-image: radial-gradient(ellipse 360% 200% at -0 -0, hsl(var(--color-accent-hsl), 8%), rgb(var(--mono-rgb-0), 6%));
+  background-image: radial-gradient(ellipse 360% 200% at -0 -0, hsl(var(--color-accent-hsl), 5%), rgb(var(--mono-rgb-0), 6%));
 }
 
 .notice.is-closing {
@@ -6122,16 +6122,9 @@ body {
   --color-accent-hsl: 27deg, 36%, 56%;
 }
 
-.theme-light {
-  --top-header-bg: rgb(252 252 252);
-}
-
-.theme-dark {
-  --top-header-bg: var(--background-primary);
-}
-
 body {
   --view-header-height: 35px;
+  --top-header-bg: var(--background-primary);
 }
 
 .workspace-tab-header-container {
@@ -6592,6 +6585,7 @@ body.glassive-top-bar .workspace-ribbon.mod-primary.is-collapsed::before {
 
 body.glassive-top-bar .workspace-tabs .workspace-leaf .view-content {
   height: auto;
+  flex-grow: 1;
 }
 
 body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top > .workspace-tab-container {
@@ -6602,12 +6596,15 @@ body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .view-he
   order: -1;
   padding-top: var(--glass-tab-bar-height);
   margin: unset;
-  background-color: transparent;
   border-color: var(--view-header-border-color, color-mix(in oklch, var(--mono-100) 12%, transparent));
 }
 
 body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .view-header > div {
   height: 34px;
+}
+
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"] .view-header {
+  background-color: transparent;
 }
 
 body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="markdown"] .view-content {
@@ -6664,6 +6661,10 @@ body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspa
   --glass-extra-height: 81px;
 }
 
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="canvas"] .view-header {
+  background-color: transparent;
+}
+
 body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="canvas"] .view-content {
   margin-top: calc(-1 * calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height)));
 }
@@ -6708,6 +6709,10 @@ body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspa
 
 body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"] {
   --view-header-border-color: transparent;
+}
+
+body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"] .view-header {
+  background-color: transparent;
 }
 
 body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bases"] .view-content {
@@ -6897,6 +6902,15 @@ body.glassive-top-bar .workspace-split.mod-root .workspace-tabs.mod-top .workspa
 
 body.glassive-top-bar .nav-header {
   border-bottom: unset !important;
+}
+
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="backlink"] .view-header,
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="all-properties"] .view-header,
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="tag"] .view-header,
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="outline"] .view-header,
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bookmarks"] .view-header,
+body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="file-explorer"] .view-header {
+  background-color: transparent;
 }
 
 body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="backlink"]:has(.search-input-container:not([style*="display: none"])),
