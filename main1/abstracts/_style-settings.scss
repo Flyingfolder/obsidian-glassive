@@ -122,6 +122,14 @@ settings:
         type: class-toggle
         default: true
     -
+        id: glassive-bases-header-auto-collapse
+        title: Auto-collapse Bases header
+        title.zh: 自动折叠 Bases 顶部栏
+        description: Automatically collapse the Bases view header to save vertical space.
+        description.zh: 自动折叠 Bases 视图的顶部栏，以节省垂直空间。
+        type: class-toggle
+        default: false
+    -
         id: animation
         title: Animation
         title.zh: 动画

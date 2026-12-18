@@ -48,8 +48,28 @@ $top-bar-overlay-height: calc(
 // Mixins
 // ============================================================================
 
-/// 底层毛玻璃表面样式（背景混合 + 模糊滤镜 + 遮罩）
-@mixin _blur-surface($mode: 'hard') {
+/// 渐进模糊伪元素公共基础属性
+@mixin _blur-layer-pseudo {
+    content: '';
+    display: block;
+    inset: 0 0 auto;
+    pointer-events: none;
+}
+
+/// 渐进毛玻璃基础层（覆盖全部顶栏 + 额外区域，提供基础弱模糊与半透明底色）
+/// @param {'hard' | 'soft'} $mode - 裁切模式（hard 硬边缘 / soft 底部柔化）
+/// @param {sticky | absolute} $position - 定位模式（sticky 自动占位跟手 / absolute 纯浮层）
+@mixin progressive-blur-base($mode: 'hard', $position: sticky) {
+    @include _blur-layer-pseudo;
+
+    position: $position;
+
+    @if $position == sticky {
+        flex-shrink: 0;
+    }
+
+    height: $top-bar-overlay-height;
+    z-index: 1;
     background-color: color-mix(in oklch, $background-primary 70%, transparent);
 
     @if $mode == 'hard' {
@@ -68,65 +88,30 @@ $top-bar-overlay-height: calc(
     }
 
     @else {
-        @error "无效的 progressive-blur 模式: `#{$mode}`，仅支持 `hard` 或 `soft`。";
+        @error "无效的 progressive-blur-base 模式: `#{$mode}`，仅支持 `hard` 或 `soft`。";
     }
 }
 
-/// 渐进式毛玻璃遮罩（主视图区双层伪元素叠加）
-/// @param {'hard' | 'soft'} $mode - 底层裁切模式
-/// @param {sticky | absolute} $position - 底层定位模式（sticky 自动占位跟手 / absolute 纯浮层）
+/// 渐进毛玻璃叠加层（顶部强模糊并向下渐隐，叠加于基础层之上）
+@mixin progressive-blur-overlay {
+    @include _blur-layer-pseudo;
 
-
-@mixin progressive-blur(
-    $mode: 'hard',
-    $position: sticky,
-    $bottom-layer: '.view-content::before',
-    $upper-layer: '.view-content::after'
-) {
-
-    // 双层伪元素的公共定位属性
-    #{$bottom-layer},
-    #{$upper-layer} {
-        content: '';
-        display: block;
-        inset: 0 0 auto;
-        pointer-events: none;
-    }
-
-    // 底层：覆盖全部顶栏 + 额外区域
-    #{$bottom-layer} {
-        position: $position;
-
-        @if $position == sticky {
-            flex-shrink: 0;
-        }
-
-        height: $top-bar-overlay-height;
-        z-index: 1;
-
-        @include _blur-surface($mode);
-    }
-
-    // 上层：顶部强模糊，向下渐隐
-    #{$upper-layer} {
-        position: absolute;
-        height: calc(#{$top-bar-overlay-height} * 0.75);
-        z-index: 2;
-        backdrop-filter: blur(8px);
-        background: linear-gradient(
-            to bottom,
-            color-mix(in oklch, $background-primary 70%, transparent) 3%,
-            color-mix(in oklch, $background-primary 70%, transparent) 50%,
-            color-mix(in oklch, $background-primary 50%, transparent) 70%,
-            color-mix(in oklch, $background-primary 0%, transparent) 100%
-        );
-        mask-image: linear-gradient(
-            to bottom,
-            #000 0%,
-            #000 20%,
-            transparent 100%
-        );
-    }
+    position: absolute;
+    height: calc(#{$top-bar-overlay-height} * 0.75);
+    backdrop-filter: blur(8px);
+    background: linear-gradient(
+        to bottom,
+        color-mix(in oklch, $background-primary 70%, transparent) 3%,
+        color-mix(in oklch, $background-primary 70%, transparent) 50%,
+        color-mix(in oklch, $background-primary 50%, transparent) 70%,
+        color-mix(in oklch, $background-primary 0%, transparent) 100%
+    );
+    mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 20%,
+        transparent 100%
+    );
 }
 
 /// 纯边缘渐隐遮罩（侧边栏紧凑列表用，零 backdrop-filter 开销）
@@ -172,7 +157,6 @@ body.glassive-top-bar {
 
     .mod-sidedock {
         --glass-tab-bar-height: 0px;
-
     }
 
     // .mod-sidedock .workspace-tabs {
@@ -205,13 +189,13 @@ body.glassive-top-bar {
     .workspace-tabs .workspace-leaf-content {
         isolation: isolate;
 
-        .nav-header     {z-index: 3;}
-        .view-header    {z-index: 3;}
+        .nav-header     {z-index: 10;}
+        .view-header    {z-index: 10;}
         
-        &::before       {z-index: 2;} // absolute 遮罩
-        &::after        {z-index: 2;} // absolute 遮罩
+        &::before       {z-index: 5;} // absolute 遮罩
+        &::after        {z-index: 5;} // absolute 遮罩
 
-        .view-content   {z-index: 1;}
+        .view-content   {z-index: auto;}
     }
 
     &.mod-macos.is-hidden-frameless:not(.is-popout-window,.is-mobile) .workspace-split.mod-root .sidebar-toggle-button.mod-secondary {
@@ -290,6 +274,10 @@ body.glassive-top-bar {
 
             .view-content {
                 margin-top: calc(-1 * #{$top-bar-height});
+
+                &::after {
+                    @include progressive-blur-overlay;
+                }
             }
 
             // 滚动区域顶部避让 + 锚点/搜索跳转避让
@@ -299,10 +287,10 @@ body.glassive-top-bar {
                 scroll-padding-top: $top-bar-overlay-height;
             }
 
-            @include progressive-blur(
-                $position: absolute,
-                $bottom-layer: '.view-content > .markdown-source-view.mod-cm6 > .cm-editor::before, .markdown-reading-view::before'
-            );
+            .view-content > .markdown-source-view.mod-cm6 > .cm-editor::before,
+            .markdown-reading-view::before {
+                @include progressive-blur-base($position: absolute);
+            }
 
             // 文档内搜索/替换栏
             .document-search-container {
@@ -331,9 +319,15 @@ body.glassive-top-bar {
 
             .view-content {
                 margin-top: calc(-1 * #{$top-bar-height});
-            }
 
-            @include progressive-blur($position: absolute);
+                &::before {
+                    @include progressive-blur-base($position: absolute);
+                }
+
+                &::after {
+                    @include progressive-blur-overlay;
+                }
+            }
 
             .canvas-controls { margin-top: $top-bar-height; }
             .canvas-card-menu { top: calc(#{$top-bar-height} + 8px); }
@@ -351,15 +345,19 @@ body.glassive-top-bar {
             }
             
             .view-content {
-                isolation: isolate;
                 margin-top: calc(-1 * #{$top-bar-height});
-
-                > .bases-header { z-index: 3; }
-                > .bases-search-row { z-index: 3; }
-                > .bases-error { z-index: 3; }
-                &::after { z-index: 2; } // 遮罩
-                > .bases-view { z-index: 1; }
             }
+
+            .view-content {
+                isolation: unset;
+
+                > .bases-header     { z-index: 11; }
+                > .bases-search-row { z-index: 6; }
+                > .bases-error      { z-index: 6; }   
+                > .bases-view       { z-index: 1; }
+            }
+
+            &::after { @include progressive-blur-overlay; } // z-index: 2
 
             .bases-header { margin-top: $top-bar-height; }
             .bases-error { margin-top: 60%; }
@@ -369,10 +367,9 @@ body.glassive-top-bar {
             &:has(> .view-content > .bases-view[data-view-type="cards"]) {
                 --glass-extra-height: #{$toolbar-height};
 
-                @include progressive-blur(
-                    $mode: 'soft',
-                    $bottom-layer: '.bases-view::before'
-                );
+                .bases-view::before {
+                    @include progressive-blur-base($mode: 'soft');
+                }
 
                 // 展开搜索栏时切为硬裁切并显示底部分割线（soft 模式下底边被 mask 渐隐，无需分割线）
                 &:has(.bases-search-row:not([style*="display: none"])) {
@@ -393,31 +390,28 @@ body.glassive-top-bar {
             &:has(> .view-content > .bases-view[data-view-type="table"]) {
                 --glass-extra-height: calc(#{$toolbar-height} + 28px); // 28px = table header height
 
-                @include progressive-blur(
-                    $mode: 'hard',
-                    $bottom-layer: '.bases-view[data-view-type="table"]::before'
-                );
-
                 .bases-view[data-view-type="table"] {
                     margin-top: calc(-1 * (#{$top-bar-height} + #{$toolbar-height}));
                     scroll-padding-top: $top-bar-overlay-height;
+
+                    &::before {
+                        @include progressive-blur-base($mode: 'hard');
+
+                        border-bottom: 2px solid $background-modifier-seperator;
+                    }
                 }
 
                 // 对齐 sticky thead 的位置
                 .bases-thead {
                     top: calc(#{$top-bar-overlay-height} - 28px);
                     margin-top: -28px;
+                    box-shadow: unset;
                 }
             }
 
             // Kanban（TODO: 留待后续亲自调整）
             &:has(> .view-content > .bases-view[data-view-type="kanban"]) {
                 --glass-extra-height: calc(#{$toolbar-height} + 29px);
-
-                @include progressive-blur(
-                    $mode: 'hard',
-                    $bottom-layer: '.bases-kanban-column-content::before'
-                );
 
                 .bases-view[data-view-type="kanban"] {
                     margin-top: calc(-1 * (#{$top-bar-height} + #{$toolbar-height}));
@@ -431,6 +425,10 @@ body.glassive-top-bar {
                 .bases-kanban-column-content {
                     margin-top: calc(-1 * (#{$top-bar-height} + #{$toolbar-height} + 28px));
                     mask-image: unset;
+
+                    &::before {
+                        @include progressive-blur-base($mode: 'hard');
+                    }
                 }
 
                 // 列间分割线
@@ -592,3 +590,4 @@ body.glassive-top-bar {
         @include scroll-edge-fade($fade-distance: 18px);
     }
 }
+

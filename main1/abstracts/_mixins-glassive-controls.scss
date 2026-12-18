@@ -102,8 +102,11 @@
         //只有一个icon：让按钮直接填充整个大小
         &:has(>*:only-child) {
             padding: unset;
-            width: 32px; 
+            // width: 32px; 
             //这样写似乎可以避免引发community page 的卡顿
+            &>:is(#{$button-type}) {
+                width: 32px;
+            }
         } 
     }
 

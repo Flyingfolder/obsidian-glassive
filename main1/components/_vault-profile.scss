@@ -69,16 +69,14 @@ body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vaul
 
 
 
-// 查询容器 left-split 的声明在 layout/_containers.scss，这里只消费它。
-// @container #{$query-container-left-split} (width > 280px) {
+
   body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher {
     @include glassive-control-text;
 
-    svg.svg-icon {--icon-size: 16px;}
+
 
     gap: 2px;
     flex-grow: 0;
     transition: 
         all $anim-duration-fast;
   }
-// }
