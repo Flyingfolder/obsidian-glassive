@@ -34,10 +34,18 @@
     max-width: unset;
     background-color: unset;
     padding: unset;
-    margin-bottom: 20px;
+    // margin-bottom: 20px;
+    padding-bottom: 20px;
     position: sticky;
     z-index: 1;
     top: 0;
+    // background: linear-gradient(
+    //     to bottom,
+    //     color-mix(in oklch, var(--background-primary) 50%, transparent),
+    //     color-mix(in oklch, var(--background-primary) 0%, transparent)
+    // );
+
+
 
     .setting-item-name {
         overflow: visible
@@ -57,6 +65,13 @@
 
 
 *:has(>div>div>.style-settings-import) {
+    // 不可以用maskimage
+    // mask-image: linear-gradient(to bottom,
+    //     rgb(0 0 0/ 40%) 0,
+    //     rgb(0 0 0/ 70%) 40px,
+    //     black 60px
+    // );
+
     .setting-item-heading.style-settings-heading {
         margin-top: 8px;
         border: unset;

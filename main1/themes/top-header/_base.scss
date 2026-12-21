@@ -20,7 +20,40 @@
 
 // Popout modal titlebar
 body.is-frameless.is-hidden-frameless.is-popout-modal:not(.is-fullscreen) {
+    padding-top: unset;
+
+    --traffic-lights-offset-x: 50px;
+    --traffic-lights-offset-y: 50px;
+
     .titlebar {
         display: none;
     }
 }
+
+
+
+// body.is-frameless.is-hidden-frameless.is-popout-modal:not(.is-fullscreen) {
+//     padding-top: var(--titlebar-height) !important;
+
+//     .titlebar {
+//         display: flex !important;
+//     }
+// }
+
+
+
+
+
+// body.mod-linux .modal.mod-settings .modal-header-button {
+// display: flex !important;
+// visibility: visible !important;
+// opacity: 1 !important;
+// position: absolute !important;
+// top: 8px !important;
+// right: 16px !important;
+// left: auto !important;
+// z-index: 100 !important;
+// min-width: 32px;
+// min-height: 32px;
+// color: var(--mono-100) !important;
+// }

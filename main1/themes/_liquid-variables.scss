@@ -20,14 +20,10 @@
 
 
 
-
-
-
-
-body {
-  --glassive-control-background: #{$background-secondary};
+body:not(.is-focused) {
+  --shadow-glass-border: inset 0 0 0 .5px var(--color-base-40);
+  --glassive-control-background: var(--color-base-25);
   --liquid-sidebar-background-image: #{$background-secondary};
-
 }
 
 

@@ -44,10 +44,7 @@
 
     .modal-setting-titlebar {
         position: absolute;
-        // background: linear-gradient(to bottom,
-        //     color-mix(in oklch, $background-primary 90%, transparent) 0,
-        //     color-mix(in oklch, $background-primary 60%, transparent) 80%,
-        //     color-mix(in oklch, $background-primary 20%, transparent) 100%);
+
 
         .modal-setting-titlebar-actions>.modal-setting-titlebar-toggle {
             @include glassive-control-text-changingfromtoggles($label: null);

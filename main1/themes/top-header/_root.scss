@@ -84,7 +84,7 @@
         color-mix(in oklch, var(--card-background) 95%, transparent) 5px,
         color-mix(in oklch, var(--card-background) 95%, transparent));
 
-    &:hover {background-color: var(--color-base-50);}
+    &:hover {background: var(--color-base-30);}
 }
 
 // 4. Tab strip basics -------------------

@@ -56,6 +56,9 @@ $top-bar-overlay-height: calc(
     pointer-events: none;
 }
 
+
+
+
 /// 渐进毛玻璃基础层（覆盖全部顶栏 + 额外区域，提供基础弱模糊与半透明底色）
 /// @param {'hard' | 'soft'} $mode - 裁切模式（hard 硬边缘 / soft 底部柔化）
 /// @param {sticky | absolute} $position - 定位模式（sticky 自动占位跟手 / absolute 纯浮层）
@@ -70,7 +73,7 @@ $top-bar-overlay-height: calc(
 
     height: $top-bar-overlay-height;
     z-index: 1;
-    background-color: color-mix(in oklch, $background-primary 70%, transparent);
+    background-color: color-mix(in oklch, $background-primary 60%, transparent);
 
     @if $mode == 'hard' {
         backdrop-filter: blur(3px) brightness(1.02) saturate(160%);
@@ -92,6 +95,10 @@ $top-bar-overlay-height: calc(
     }
 }
 
+
+
+
+
 /// 渐进毛玻璃叠加层（顶部强模糊并向下渐隐，叠加于基础层之上）
 @mixin progressive-blur-overlay {
     @include _blur-layer-pseudo;
@@ -102,17 +109,20 @@ $top-bar-overlay-height: calc(
     background: linear-gradient(
         to bottom,
         color-mix(in oklch, $background-primary 70%, transparent) 3%,
-        color-mix(in oklch, $background-primary 70%, transparent) 50%,
+        color-mix(in oklch, $background-primary 60%, transparent) 50%,
         color-mix(in oklch, $background-primary 50%, transparent) 70%,
         color-mix(in oklch, $background-primary 0%, transparent) 100%
     );
     mask-image: linear-gradient(
         to bottom,
-        #000 0%,
-        #000 20%,
+        #000 4%,
+
         transparent 100%
     );
 }
+
+
+
 
 /// 纯边缘渐隐遮罩（侧边栏紧凑列表用，零 backdrop-filter 开销）
 @mixin scroll-edge-fade($fade-distance: 4px) {

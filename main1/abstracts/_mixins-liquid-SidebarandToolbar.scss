@@ -5,17 +5,16 @@
 
 
 // $titlebar-height: 48px;
-$titlebar-padding-bottom: calc(8px + var(--titlebar-safe-area));
-$titlebar-padding-start-with-traffic-light: 96px;
-$titlebar-padding-end-with-modal-close-button: 48px;
 
-body {
-    --titlebar-safe-area: 12px;
-}
+$titlebar-with-traffic-light-padding-start: 96px;
+$titlebar-with-modal-close-button-padding-end: 48px;
+
+$titlebar-safe-area: 12px;
+
 
 @mixin titlebar-with-traffic-light {
     width: 100%;
-    padding: 8px 8px $titlebar-padding-bottom $titlebar-padding-start-with-traffic-light;
+    padding: 8px 8px calc(8px + $titlebar-safe-area) $titlebar-with-traffic-light-padding-start;
     margin: unset;
     border: unset;
     app-region: drag;
@@ -23,7 +22,7 @@ body {
 
 @mixin titlebar-with-modal-close-button {
     width: 100%;
-    padding: 8px 48px $titlebar-padding-bottom 8px;
+    padding: 8px 48px calc(8px + $titlebar-safe-area) 8px;
     margin: unset;
     border: unset;
     app-region: no-drag;
