@@ -329,6 +329,184 @@ settings:
         type: class-toggle
         default: false
  */
+.is-focused {
+  --liquid-sidebar-background-image:
+    radial-gradient(ellipse 400% 160% at -800px -240px,
+    hsl(from var(--color-accent) h s l / 5%),
+    rgb(var(--mono-rgb-0), 40%));
+  --liquid-sidebar-shadow:
+    0px 0px 8px rgb(0 0 0 / 4%), /* 第一层：靠近元素的、稍微清晰的轮廓 */
+    0px 0px 40px rgb(0 0 0 / 12%); /* 第二层：范围更大、更模糊、更透明的光晕 */
+}
+
+body:not(.is-focused) {
+  --shadow-glass-border: inset 0 0 0 .5px var(--color-base-40);
+  --glassive-control-background: var(--color-base-25);
+  --liquid-sidebar-background-image: var(--background-secondary);
+}
+
+.is-focused.theme-light {
+  --glassive-control-background-color: rgb(250 250 250 / 20%);
+  --glassive-control-background:
+      linear-gradient(rgb(250 250 250 / 40%), rgb(250 250 250 / 20%)),
+      var(--glassive-control-background-color);
+  --glassive-control-backdrop-filter: blur(2px) brightness(1.08);
+  --liquid-sidebar-accent-opacity: 5%;
+  --liquid-sidebar-background-image:
+    radial-gradient(ellipse 400% 160% at -1200px 140px,
+    hsl(from var(--color-accent) h s l / var(--liquid-sidebar-accent-opacity)),
+    rgb(var(--mono-rgb-0), 40%));
+}
+
+.is-focused.theme-dark {
+  --glassive-control-background-color: color-mix(in oklch, rgb(255 255 255) 7%, transparent);
+  --glassive-control-background:
+      linear-gradient(
+          hsl(var(--interactive-accent-hsl), 4%),
+          hsl(var(--interactive-accent-hsl), 4%)),
+      var(--glassive-control-background-color);
+  --glassive-control-backdrop-filter: blur(2px) brightness(1.03);
+  --liquid-sidebar-accent-opacity: 8%;
+  --liquid-sidebar-background-image:
+      radial-gradient(ellipse 360% 200% at -800px -200px,
+      hsl(var(--color-accent-hsl), var(--liquid-sidebar-accent-opacity)),
+      rgb(var(--mono-rgb-0), 6%));
+}
+
+.theme-light {
+  --card-background: var(--background-primary);
+  --background-modifier-border: color-mix(in oklch, var(--mono-100) 7%, transparent);
+  --background-glass: linear-gradient(
+      180deg,
+      rgb(250 250 250 / 65%) 0%,
+      rgb(250 250 250 / 45%) 100%
+    );
+  --backdrop-filter-glass: blur(6px) contrast(1.0) saturate(210%) brightness(1.0);
+  --background-glass-subtle: rgb(255 255 255 / 60%);
+  --backdrop-filter-glass-subtle: blur(4px) saturate(230%) brightness(1.03);
+  --backdrop-filter-scroll-edge-hard: blur(5px) saturate(125%) brightness(1.04);
+  --background-scroll-edge-hard: linear-gradient(to bottom,
+    color-mix(in oklch, var(--background-primary) 70%, transparent) 0%,
+    color-mix(in oklch, var(--background-primary) 60%, transparent) 60%,
+    color-mix(in oklch, var(--background-primary) 40%, transparent) 100%
+  );
+  --glass-shadow-inset-for-control:
+    inset 0 1px 1px rgb(200 200 200 / 25%), /* 顶，没有底部 */
+    inset 1px 0 1px rgb(200 200 200 / 15%), /* 左 */
+    inset -1px 0 1px rgb(200 200 200 / 15%); /* 右 */
+
+  --glass-shadow-inset-s:
+    inset 0 0.0px 0.0px rgb(235 235 235 / 25%), /* 顶 */
+    inset 0 -3px 3px rgb(235 235 235 / 50%), /* 底 */
+    inset 3px 0 3px rgb(235 235 235 / 15%), /* 左 */
+    inset -3px 0 3px rgb(235 235 235 / 15%); /* 右 */
+
+  --glass-shadow-inset-l:
+    inset 0 6px 6px rgb(0 0 0 / 3%), /* 顶 5px */
+    inset 0 -3px 3px rgb(0 0 0 / .5%), /* 底 5px */
+    inset 8px 0 5px rgb(0 0 0 / .5%), /* 左 10px */
+    inset -8px 0 5px rgb(0 0 0 / .5%); /* 右 10px */
+
+  --glass-shadow-inset-edge:
+    inset 0 2px 2px rgb(255 255 255 / 100%), /* 顶 */
+    inset 0 -4px 4px rgb(255 255 255 / 40%), /* 底 */
+    inset 10px 0 10px rgb(0 0 0 / 4%), /* 左 */
+    inset -10px 0 10px rgb(0 0 0 / 6%); /* 右 */
+
+  --shadow-glass-border:
+      inset 0 1px 1px rgb(255 255 255 / 80%), /* 顶 */
+      inset 0 4px 4px rgb(255 255 255 / 40%), /* 顶 */
+      inset 0 -2px 2px rgb(255 255 255 / 50%), /* 底 */
+
+      inset .5px 0 .5px rgb(0 0 0 / 25%), /* 左 */
+      inset -.5px 0 .5px rgb(0 0 0 / 25%), /* 右 */
+      inset 1px 0 1px rgb(0 0 0 / 20%), /* 左 */
+      inset -1px 0 1px rgb(0 0 0 / 20%); /* 右 */
+
+  --shadow-glass-border-tilted:
+    inset .5px 0 .5px rgb(255 255 255 / 70%), /* 左 - 白 (提亮透明度，增强高光) */
+    inset -.5px 0 .5px rgb(255 255 255 / 70%), /* 右 - 白 */
+    inset 1px 0 1px rgb(0 0 0 / 10%), /* 左 - 黑 (降低透明度，防止太突兀) */
+    inset -1px 0 1px rgb(255 255 255 / 50%), /* 右 - 白 */
+    inset 0 .5px .5px rgb(0 0 0 / 8%), /* 顶 - 黑 (降低透明度) */
+    inset 0 -.5px .5px rgb(0 0 0 / 8%), /* 底 - 黑 */
+    inset 0 1px 1px rgb(0 0 0 / 3%), /* 顶 - 黑 */
+    inset 0 -1px 1px rgb(0 0 0 / 3%); /* 底 - 黑 */
+}
+
+.theme-dark {
+  --card-background: var(--color-base-35);
+  --background-modifier-border: rgb( 220 220 240 / 15%);
+  --background-glass-subtle: linear-gradient(
+    180deg,
+    rgb(42 42 48 / 48%) 0%,
+    rgb(40 40 44 / 72%) 100%
+  ),
+  rgb(38 38 32/ 44%);
+  --backdrop-filter-glass-subtle: blur(6px) saturate(190%) brightness(1.28);
+  --background-glass: linear-gradient(
+      180deg,
+      rgb(62 62 68 / 48%) 0%,
+      rgb(50 50 54 / 32%) 100%
+    ),
+    rgb(38 38 32/ 44%);
+  --backdrop-filter-glass: blur(6px) contrast(1.06) saturate(230%) brightness(1.2);
+  --backdrop-filter-scroll-edge-hard: blur(6px) saturate(125%) brightness(1.03);
+  --background-scroll-edge-hard: linear-gradient(to bottom,
+    color-mix(in oklch, var(--background-primary) 50%, transparent) 0%,
+    color-mix(in oklch, var(--background-primary) 40%, transparent) 60%,
+    color-mix(in oklch, var(--background-primary) 30%, transparent) 100%
+  );
+  --glass-shadow-inset-for-control:
+    inset 0 1px 1px rgb(120 120 120 / 25%), /* 顶 */
+    inset 0 -1px 1px rgb(120 120 120 / 50%), /* 底 */
+    inset 1px 0 1px rgb(120 120 120 / 15%), /* 左 */
+    inset -1px 0 1px rgb(120 120 120 / 15%); /* 右 */
+
+  --glass-shadow-inset-s:
+    inset 0 .2px .2px rgb(120 120 120 / 85%), /* 顶 */
+    inset 0 5px 5px rgb(120 120 120 / 20%), /* 顶 */
+    inset 0 -.5px .5px rgb(120 120 120 / 50%), /* 底 */
+    inset .3px 0 .3px rgb(120 120 120 / 15%), /* 左 */
+    inset -.3px 0 .3px rgb(120 120 120 / 15%); /* 右 */
+
+  --glass-shadow-inset-l:
+    inset 0 0.0px 0.0px rgb(120 120 120 / 25%), /* 顶 */
+    inset 0 -1px 1px rgb(120 120 120 / 50%), /* 底 */
+    inset 1px 0 1px rgb(120 120 120 / 15%), /* 左 */
+    inset -1px 0 1px rgb(120 120 120 / 15%); /* 右 */
+
+  --glass-shadow-inset-edge:
+    inset 0 1px 1px rgb(255 255 255 / 25%), /* 顶 */
+    inset 0 -1px 1px rgb(255 255 255 / 10%), /* 底 */
+    inset 1px 0 1px rgb(255 255 255 / 0%), /* 左 */
+    inset -1px 0 1px rgb(255 255 255 / 0%); /* 右 */
+
+  --shadow-glass-border:
+    inset 0 .5px .5px rgb(255 255 255 / 25%), /* 顶 */
+    inset 0 4px 4px rgb(255 255 255 / 8%), /* 顶 */
+    inset 0 -.5px .5px rgb(255 255 255 / 20%), /* 底 */
+    inset 0 -1.5px 1.5px rgb(255 255 255 / 10%), /* 底 */
+    inset .5px 0 .5px rgb(0 0 0 / 35%), /* 左 */
+    inset -.5px 0 .5px rgb(0 0 0 / 35%), /* 右 */
+    inset 1px 0 1px rgb(0 0 0 / 20%), /* 左 */
+    inset -1px 0 1px rgb(0 0 0 / 20%); /* 右 */
+
+  --shadow-glass-border-tilted:
+    inset .5px 0 .5px rgb(0 0 0 / 35%), /* 左 */
+    inset -.5px 0 .5px rgb(0 0 0 / 35%), /* 右 */
+    inset 1px 0 1px rgb(255 255 255 / 15%), /* 左 */
+    inset -1px 0 1px rgb(0 0 0 / 20%), /* 右 */
+    inset 0 .5px .5px rgb(255 255 255 / 35%), /* 顶 */
+    inset 0 -.5px .5px rgb(255 255 255 / 5%), /* 底 */
+    inset 0 1px 1px rgb(255 255 255 / 15%), /* 顶 */
+    inset 0 -1px 1px rgb(255 255 255 / 2%); /* 底 */
+}
+
+body {
+  --background-modifier-border-focus: hsl(var(--interactive-accent-hsl), 60%);
+}
+
 body {
   --background-modifier-hover: color-mix(in oklch, var(--mono-100) 7.5%, transparent);
   --radius-s: 6px;
@@ -1286,6 +1464,8 @@ body.mod-macos div [type="range"]:active::-webkit-slider-thumb {
   corner-shape: squircle;
   border-radius: 32px;
   min-width: 160px;
+
+  --background-modifier-hover: color-mix(in oklch, var(--mono-100) 12%, transparent);
 }
 
 .suggestion-container .prompt-instructions {
@@ -1313,7 +1493,7 @@ body.mod-macos div [type="range"]:active::-webkit-slider-thumb {
   -webkit-backdrop-filter: var(--backdrop-filter-glass);
           backdrop-filter: var(--backdrop-filter-glass);
   border: 1px solid color-mix(in oklch, var(--mono-100) 12%, transparent);
-  box-shadow: var(--shadow-s), var(--shadow-glass-border), var(--glass-shadow-inset-s);
+  box-shadow: var(--shadow-s), var(--shadow-glass-border);
 }
 
 .suggestion-container:has(.search-input-container) .search-input-container input {
@@ -4598,6 +4778,10 @@ body:not(.is-grabbing) .tree-item-self.search-result-file-title:hover {
   background-color: color-mix(in oklch, var(--mono-100) 7.5%, transparent);
 }
 
+.modal.mod-settings.mod-sidebar-layout .setting-search-results .vertical-tab-nav-item:hover:active {
+  background-color: color-mix(in oklch, var(--mono-100) 12%, transparent);
+}
+
 .modal.mod-settings.mod-sidebar-layout .vertical-tab-nav-item {
   height: 32px;
   display: flex;
@@ -5822,184 +6006,6 @@ body.glassive-left-sidebar-background .workspace-ribbon.is-collapsed::before {
   background-color: var(--background-primary);
 }
 
-.is-focused {
-  --liquid-sidebar-background-image:
-    radial-gradient(ellipse 400% 160% at -800px -240px,
-    hsl(from var(--color-accent) h s l / 5%),
-    rgb(var(--mono-rgb-0), 40%));
-  --liquid-sidebar-shadow:
-    0px 0px 8px rgb(0 0 0 / 4%), /* 第一层：靠近元素的、稍微清晰的轮廓 */
-    0px 0px 40px rgb(0 0 0 / 12%); /* 第二层：范围更大、更模糊、更透明的光晕 */
-}
-
-body:not(.is-focused) {
-  --shadow-glass-border: inset 0 0 0 .5px var(--color-base-40);
-  --glassive-control-background: var(--color-base-25);
-  --liquid-sidebar-background-image: var(--background-secondary);
-}
-
-.is-focused.theme-light {
-  --glassive-control-background-color: rgb(250 250 250 / 20%);
-  --glassive-control-background:
-      linear-gradient(rgb(250 250 250 / 40%), rgb(250 250 250 / 20%)),
-      var(--glassive-control-background-color);
-  --glassive-control-backdrop-filter: blur(2px) brightness(1.08);
-  --liquid-sidebar-accent-opacity: 5%;
-  --liquid-sidebar-background-image:
-    radial-gradient(ellipse 400% 160% at -1200px 140px,
-    hsl(from var(--color-accent) h s l / var(--liquid-sidebar-accent-opacity)),
-    rgb(var(--mono-rgb-0), 40%));
-}
-
-.is-focused.theme-dark {
-  --glassive-control-background-color: color-mix(in oklch, rgb(255 255 255) 7%, transparent);
-  --glassive-control-background:
-      linear-gradient(
-          hsl(var(--interactive-accent-hsl), 4%),
-          hsl(var(--interactive-accent-hsl), 4%)),
-      var(--glassive-control-background-color);
-  --glassive-control-backdrop-filter: blur(2px) brightness(1.03);
-  --liquid-sidebar-accent-opacity: 8%;
-  --liquid-sidebar-background-image:
-      radial-gradient(ellipse 360% 200% at -800px -200px,
-      hsl(var(--color-accent-hsl), var(--liquid-sidebar-accent-opacity)),
-      rgb(var(--mono-rgb-0), 6%));
-}
-
-.theme-light {
-  --card-background: var(--background-primary);
-  --background-modifier-border: color-mix(in oklch, var(--mono-100) 7%, transparent);
-  --background-glass: linear-gradient(
-      180deg,
-      rgb(250 250 250 / 65%) 0%,
-      rgb(250 250 250 / 45%) 100%
-    );
-  --backdrop-filter-glass: blur(6px) contrast(1.0) saturate(210%) brightness(1.0);
-  --background-glass-subtle: rgb(255 255 255 / 60%);
-  --backdrop-filter-glass-subtle: blur(4px) saturate(230%) brightness(1.03);
-  --backdrop-filter-scroll-edge-hard: blur(5px) saturate(125%) brightness(1.04);
-  --background-scroll-edge-hard: linear-gradient(to bottom,
-    color-mix(in oklch, var(--background-primary) 70%, transparent) 0%,
-    color-mix(in oklch, var(--background-primary) 60%, transparent) 60%,
-    color-mix(in oklch, var(--background-primary) 40%, transparent) 100%
-  );
-  --glass-shadow-inset-for-control:
-    inset 0 1px 1px rgb(200 200 200 / 25%), /* 顶，没有底部 */
-    inset 1px 0 1px rgb(200 200 200 / 15%), /* 左 */
-    inset -1px 0 1px rgb(200 200 200 / 15%); /* 右 */
-
-  --glass-shadow-inset-s:
-    inset 0 0.0px 0.0px rgb(235 235 235 / 25%), /* 顶 */
-    inset 0 -3px 3px rgb(235 235 235 / 50%), /* 底 */
-    inset 3px 0 3px rgb(235 235 235 / 15%), /* 左 */
-    inset -3px 0 3px rgb(235 235 235 / 15%); /* 右 */
-
-  --glass-shadow-inset-l:
-    inset 0 6px 6px rgb(0 0 0 / 3%), /* 顶 5px */
-    inset 0 -3px 3px rgb(0 0 0 / .5%), /* 底 5px */
-    inset 8px 0 5px rgb(0 0 0 / .5%), /* 左 10px */
-    inset -8px 0 5px rgb(0 0 0 / .5%); /* 右 10px */
-
-  --glass-shadow-inset-edge:
-    inset 0 2px 2px rgb(255 255 255 / 100%), /* 顶 */
-    inset 0 -4px 4px rgb(255 255 255 / 40%), /* 底 */
-    inset 10px 0 10px rgb(0 0 0 / 4%), /* 左 */
-    inset -10px 0 10px rgb(0 0 0 / 6%); /* 右 */
-
-  --shadow-glass-border:
-      inset 0 1px 1px rgb(255 255 255 / 80%), /* 顶 */
-      inset 0 4px 4px rgb(255 255 255 / 40%), /* 顶 */
-      inset 0 -2px 2px rgb(255 255 255 / 50%), /* 底 */
-
-      inset .5px 0 .5px rgb(0 0 0 / 25%), /* 左 */
-      inset -.5px 0 .5px rgb(0 0 0 / 25%), /* 右 */
-      inset 1px 0 1px rgb(0 0 0 / 20%), /* 左 */
-      inset -1px 0 1px rgb(0 0 0 / 20%); /* 右 */
-
-  --shadow-glass-border-tilted:
-    inset .5px 0 .5px rgb(255 255 255 / 70%), /* 左 - 白 (提亮透明度，增强高光) */
-    inset -.5px 0 .5px rgb(255 255 255 / 70%), /* 右 - 白 */
-    inset 1px 0 1px rgb(0 0 0 / 10%), /* 左 - 黑 (降低透明度，防止太突兀) */
-    inset -1px 0 1px rgb(255 255 255 / 50%), /* 右 - 白 */
-    inset 0 .5px .5px rgb(0 0 0 / 8%), /* 顶 - 黑 (降低透明度) */
-    inset 0 -.5px .5px rgb(0 0 0 / 8%), /* 底 - 黑 */
-    inset 0 1px 1px rgb(0 0 0 / 3%), /* 顶 - 黑 */
-    inset 0 -1px 1px rgb(0 0 0 / 3%); /* 底 - 黑 */
-}
-
-.theme-dark {
-  --card-background: var(--color-base-35);
-  --background-modifier-border: rgb( 220 220 240 / 15%);
-  --background-glass-subtle: linear-gradient(
-    180deg,
-    rgb(42 42 48 / 48%) 0%,
-    rgb(40 40 44 / 72%) 100%
-  ),
-  rgb(38 38 32/ 44%);
-  --backdrop-filter-glass-subtle: blur(6px) saturate(190%) brightness(1.28);
-  --background-glass: linear-gradient(
-      180deg,
-      rgb(62 62 68 / 48%) 0%,
-      rgb(50 50 54 / 32%) 100%
-    ),
-    rgb(38 38 32/ 44%);
-  --backdrop-filter-glass: blur(6px) contrast(1.06) saturate(230%) brightness(1.2);
-  --backdrop-filter-scroll-edge-hard: blur(6px) saturate(125%) brightness(1.03);
-  --background-scroll-edge-hard: linear-gradient(to bottom,
-    color-mix(in oklch, var(--background-primary) 50%, transparent) 0%,
-    color-mix(in oklch, var(--background-primary) 40%, transparent) 60%,
-    color-mix(in oklch, var(--background-primary) 30%, transparent) 100%
-  );
-  --glass-shadow-inset-for-control:
-    inset 0 1px 1px rgb(120 120 120 / 25%), /* 顶 */
-    inset 0 -1px 1px rgb(120 120 120 / 50%), /* 底 */
-    inset 1px 0 1px rgb(120 120 120 / 15%), /* 左 */
-    inset -1px 0 1px rgb(120 120 120 / 15%); /* 右 */
-
-  --glass-shadow-inset-s:
-    inset 0 .2px .2px rgb(120 120 120 / 85%), /* 顶 */
-    inset 0 5px 5px rgb(120 120 120 / 20%), /* 顶 */
-    inset 0 -.5px .5px rgb(120 120 120 / 50%), /* 底 */
-    inset .3px 0 .3px rgb(120 120 120 / 15%), /* 左 */
-    inset -.3px 0 .3px rgb(120 120 120 / 15%); /* 右 */
-
-  --glass-shadow-inset-l:
-    inset 0 0.0px 0.0px rgb(120 120 120 / 25%), /* 顶 */
-    inset 0 -1px 1px rgb(120 120 120 / 50%), /* 底 */
-    inset 1px 0 1px rgb(120 120 120 / 15%), /* 左 */
-    inset -1px 0 1px rgb(120 120 120 / 15%); /* 右 */
-
-  --glass-shadow-inset-edge:
-    inset 0 1px 1px rgb(255 255 255 / 25%), /* 顶 */
-    inset 0 -1px 1px rgb(255 255 255 / 10%), /* 底 */
-    inset 1px 0 1px rgb(255 255 255 / 0%), /* 左 */
-    inset -1px 0 1px rgb(255 255 255 / 0%); /* 右 */
-
-  --shadow-glass-border:
-    inset 0 .5px .5px rgb(255 255 255 / 25%), /* 顶 */
-    inset 0 4px 4px rgb(255 255 255 / 8%), /* 顶 */
-    inset 0 -.5px .5px rgb(255 255 255 / 20%), /* 底 */
-    inset 0 -1.5px 1.5px rgb(255 255 255 / 10%), /* 底 */
-    inset .5px 0 .5px rgb(0 0 0 / 35%), /* 左 */
-    inset -.5px 0 .5px rgb(0 0 0 / 35%), /* 右 */
-    inset 1px 0 1px rgb(0 0 0 / 20%), /* 左 */
-    inset -1px 0 1px rgb(0 0 0 / 20%); /* 右 */
-
-  --shadow-glass-border-tilted:
-    inset .5px 0 .5px rgb(0 0 0 / 35%), /* 左 */
-    inset -.5px 0 .5px rgb(0 0 0 / 35%), /* 右 */
-    inset 1px 0 1px rgb(255 255 255 / 15%), /* 左 */
-    inset -1px 0 1px rgb(0 0 0 / 20%), /* 右 */
-    inset 0 .5px .5px rgb(255 255 255 / 35%), /* 顶 */
-    inset 0 -.5px .5px rgb(255 255 255 / 5%), /* 底 */
-    inset 0 1px 1px rgb(255 255 255 / 15%), /* 顶 */
-    inset 0 -1px 1px rgb(255 255 255 / 2%); /* 底 */
-}
-
-body {
-  --background-modifier-border-focus: hsl(var(--interactive-accent-hsl), 60%);
-}
-
 .theme-glassive-accent-red.theme-light {
   --glassive-theme-color: hsl(359deg 100% 61%);
   --color-accent-hsl: 359deg, 100%, 61%;
@@ -6216,6 +6222,8 @@ body.is-frameless.is-hidden-frameless.is-popout-modal:not(.is-fullscreen) .title
 
 .workspace-split.mod-root .workspace-tabs .workspace-tab-header-inner-title {
   text-overflow: clip;
+  -webkit-mask-image: linear-gradient(to left, rgb(0 0 0 / 50%) 0, black 20px);
+          mask-image: linear-gradient(to left, rgb(0 0 0 / 50%) 0, black 20px);
 }
 
 .workspace-split.mod-root .workspace-tabs .workspace-tab-header-new-tab {
@@ -6902,8 +6910,8 @@ body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace
 body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="bookmarks"] .node-insert-event,
 body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="file-explorer"] .node-insert-event {
   padding-top: calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height));
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgb(0 0 0 / 20%) calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height) - 8px), #000 calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height)), #000 100%);
-          mask-image: linear-gradient(to bottom, transparent 0, rgb(0 0 0 / 20%) calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height) - 8px), #000 calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height)), #000 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgb(0 0 0 / 20%) calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height) - 12px), #000 calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height)), #000 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, rgb(0 0 0 / 20%) calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height) - 12px), #000 calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height)), #000 100%);
 }
 
 body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content[data-type="backlink"] .view-content,

@@ -56,6 +56,7 @@
         padding: 0 4px 4px; // 重新对齐 icon
 
         &:hover {box-shadow: unset;}
+        
     }
 
     .workspace-tab-header-inner {
@@ -91,7 +92,14 @@
 
 .workspace-split.mod-root .workspace-tabs {
     // 修改溢出的文字裁切方式
-    .workspace-tab-header-inner-title {text-overflow: clip;}
+    .workspace-tab-header-inner-title {
+        text-overflow: clip;
+        mask-image: linear-gradient(
+            to left,
+            rgb(0 0 0/50%) 0,
+            black 20px
+        );
+    }
 
     // 修改 add tab button
     .workspace-tab-header-new-tab {margin-left: 0;}

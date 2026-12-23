@@ -492,7 +492,7 @@ body.glassive-top-bar {
             mask-image: linear-gradient(
                 to bottom,
                 transparent 0,
-                rgb(0 0 0 / 20%) calc($top-bar-overlay-height - 8px),
+                rgb(0 0 0 / 20%) calc($top-bar-overlay-height - 12px),
                 #000 $top-bar-overlay-height,
                 #000 100%
             );

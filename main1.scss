@@ -6,6 +6,7 @@
 // 1. Abstracts — 变量 / mixin / 动画
 @use 'main1/abstracts';
 @use 'main1/abstracts/style-settings';
+@use 'main1/abstracts/liquid-variables';
 
 // 2. Base — reset 与全局基础样式
 @use 'main1/base/reset';
@@ -50,17 +51,17 @@
 
 // 6. Pages — 页面级样式
 
-// base
-@use 'main1/pages/base/base-basic';
-@use 'main1/pages/base/base-menu-components';
-@use 'main1/pages/base/base-menus-toolbar';
-@use 'main1/pages/base/base-menu-filter-form-item';
+// bases
+@use 'main1/pages/bases/bases-base';
+@use 'main1/pages/bases/bases-menu-components';
+@use 'main1/pages/bases/bases-menus-toolbar';
+@use 'main1/pages/bases/bases-menu-filter-form-item';
 // 
-@use 'main1/pages/base/base-embed';
-@use 'main1/pages/base/base-toolbar-layout'; 
-@use 'main1/pages/base/base-view-table';
-@use 'main1/pages/base/base-view-kanban';
-@use 'main1/pages/base/base-view-card';
+@use 'main1/pages/bases/bases-embed';
+@use 'main1/pages/bases/bases-toolbar-layout'; 
+@use 'main1/pages/bases/bases-view-table';
+@use 'main1/pages/bases/bases-view-kanban';
+@use 'main1/pages/bases/bases-view-card';
 
 // // core plugin
 @use 'main1/pages/corePlugin-canvas-UI'; 
@@ -94,7 +95,6 @@
 
 // 8. Themes — 主题级覆盖
 @use 'main1/themes/sidebar-bg';
-@use 'main1/themes/liquid-variables';
 @use 'main1/themes/accent-color';
 @use 'main1/themes/top-header/tokens';
 @use 'main1/themes/top-header/base';

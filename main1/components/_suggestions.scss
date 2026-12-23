@@ -34,6 +34,8 @@
         corner-shape: squircle;
         border-radius: 32px;
         min-width: 160px;
+
+        --background-modifier-hover: #{$background-modifier-hover-strong};
     }
 
     .prompt-instructions {
@@ -65,7 +67,8 @@
         // background-color: var(--suggestion-background);
         @include liquid-glass-bg-normal($with-shadow: false);
 
-        box-shadow: var(--shadow-s), var(--shadow-glass-border), var(--glass-shadow-inset-s);
+        // box-shadow: var(--shadow-s), var(--shadow-glass-border), var(--glass-shadow-inset-l);
+        box-shadow: var(--shadow-s), var(--shadow-glass-border);
         
         input {
             box-shadow: none !important;
