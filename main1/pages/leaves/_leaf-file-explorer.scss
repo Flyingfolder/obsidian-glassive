@@ -3,7 +3,7 @@
 
 
 
-@use '../abstracts' as *;
+@use '../../abstracts' as *;
 
 // .workspace-leaf-content[data-type="file-explorer"] {
 //     .nav-header {
@@ -92,3 +92,25 @@
 //     --nav-item-color-active: #fff;
 
 // }
+
+
+
+
+
+
+
+
+
+
+// tree-item-self has-focus has-active-menu
+
+
+// .tree-item-self.has-focus {
+//     background-color: red;
+// }
+
+
+// body:not(.is-grabbing) .tree-item-self.is-clickable:hover
+body:not(.is-grabbing) .tree-item-self.has-focus.is-being-renamed {
+    background-color: $background-primary;
+}

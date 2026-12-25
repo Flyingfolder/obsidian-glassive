@@ -64,32 +64,28 @@
 @use 'main1/pages/bases/bases-view-card';
 
 // // core plugin
-@use 'main1/pages/corePlugin-canvas-UI'; 
-@use 'main1/pages/corePlugin-canvas';
-@use 'main1/pages/corePlugin-fileRecovery';
-@use 'main1/pages/plugin-callout-editor';
+@use 'main1/plugins/corePlugin-canvas-UI';
+@use 'main1/plugins/corePlugin-canvas';
+@use 'main1/plugins/corePlugin-fileRecovery';
+@use 'main1/plugins/plugin-callout-editor';
 @use 'main1/pages/detailed-pages/commander-macros';
-@use 'main1/pages/plugin-style-settings'; 
-@use 'main1/pages/reading-view';
-@use 'main1/pages/search-global';
-@use 'main1/pages/empty-tab';
-@use 'main1/pages/workspace-leaf-content';
-@use 'main1/pages/file-explorer';
+@use 'main1/plugins/plugin-style-settings';
+@use 'main1/pages/leaves/leaf-reading-view';
+@use 'main1/pages/leaves/leaf-search';
+@use 'main1/pages/leaves/leaf-empty-tab';
+@use 'main1/pages/leaves/leaf-file-explorer';
 @use 'main1/pages/empty-search-result';
-@use 'main1/pages/plugin-quickAdd-setting-page';
+@use 'main1/plugins/plugin-quickAdd-setting-page';
 @use 'main1/pages/settings';
-@use 'main1/pages/modal-community'; 
-@use 'main1/pages/modal-file-browser-delete-attachments';
-@use 'main1/pages/modal-rename-file';
+@use 'main1/pages/modals/modal-community';
+@use 'main1/pages/modals/modal-file-browser-delete-attachments';
+@use 'main1/pages/modals/modal-rename-file';
 
 
 // // 7. Plugins — 插件专属样式
-@use 'main1/plugins/another-callout-suggestions';
-@use 'main1/plugins/better-export-pdf';
-@use 'main1/plugins/day-planner';
-@use 'main1/plugins/excalidraw';
-@use 'main1/plugins/oh-my-claudian';
-@use 'main1/plugins/menu-hider';
+@use 'main1/plugins/plugin-another-callout-suggestions';
+@use 'main1/plugins/plugin-better-export-pdf';
+@use 'main1/plugins/plugin-excalidraw';
 @use 'main1/plugins/plugin-iconic';
 @use 'main1/plugins/plugin-vertical-tabs';
 

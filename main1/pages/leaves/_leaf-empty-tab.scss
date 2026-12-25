@@ -1,5 +1,5 @@
 
-@use '../abstracts' as *;
+@use '../../abstracts' as *;
 
 
 
@@ -77,12 +77,12 @@
     transition: 
         translate $anim-duration-moderate ease,
         scale $anim-duration-moderate ease,
-        opacity $anim-duration-moderate;
+        opacity $anim-duration-slow;
 
 
     .app-container:has(~.modal-container .prompt)  & {
         opacity: 0;
         scale: 0.9;
-        translate: 0 20px;
+        translate: 0 32px;
     }
 }

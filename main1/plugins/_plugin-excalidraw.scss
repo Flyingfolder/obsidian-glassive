@@ -54,7 +54,7 @@
 
 
 .context-menu {
-    @include liquid-glass-bg-normal($with-shadow: false);
+    @include liquid-glass-bg-normal;
 
 }
 

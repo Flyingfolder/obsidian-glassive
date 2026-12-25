@@ -10,15 +10,23 @@
 
 // animation
 .suggestion-container {
+              --shadow-card:
+    0px 8px 16px rgb(0 0 0 / 10%),
+    0px 14px 28px rgb(0 0 0 / 6%),
+    0px 20px 40px rgb(0 0 0 / 3%);
+
+    
     transform-origin: 50% -20%;
     animation: 
         fade-in $anim-duration-moderate ease-out none, 
         pop-in $anim-duration-moderate cubic-bezier(0.32, 0.1, 0.2, 0.99) forwards;
 
-    @include liquid-glass-bg-normal($with-shadow: true);
+    @include liquid-glass-bg-normal;
+    box-shadow: var(--glass-shadow-inset-l), var(--shadow-card);
 
     &.mod-search-suggestion {
-        @include liquid-glass-bg-normal($with-shadow: true);
+        @include liquid-glass-bg-normal;
+        box-shadow: var(--glass-shadow-inset-l), var(--shadow-card);
 
         .suggestion {background-color: unset;}
     }
@@ -65,7 +73,7 @@
 
     .search-input-container {
         // background-color: var(--suggestion-background);
-        @include liquid-glass-bg-normal($with-shadow: false);
+        @include liquid-glass-bg-normal;
 
         // box-shadow: var(--shadow-s), var(--shadow-glass-border), var(--glass-shadow-inset-l);
         box-shadow: var(--shadow-s), var(--shadow-glass-border);
@@ -84,7 +92,7 @@
         box-shadow: var(--shadow-l), var(--glass-shadow-inset-l);
 
 
-        @include liquid-glass-bg-normal($with-shadow: false);
+        @include liquid-glass-bg-normal;
 
     }
 

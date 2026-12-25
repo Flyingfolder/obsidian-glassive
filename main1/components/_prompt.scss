@@ -126,7 +126,7 @@ input.prompt-input:focus-visible {
     top: 20vh;
 
     .prompt-input-container {
-        @include liquid-glass-bg-normal($with-border: true, $with-shadow: false);
+        @include liquid-glass-bg-normal($with-border: true);
 
         border-radius: 40px;
         corner-shape: unset;

@@ -1284,7 +1284,6 @@ input.prompt-input:focus-visible {
   -webkit-backdrop-filter: var(--backdrop-filter-glass);
           backdrop-filter: var(--backdrop-filter-glass);
   border: 1px solid color-mix(in oklch, var(--mono-100) 12%, transparent);
-  box-shadow: var(--glass-shadow-inset-l), var(--shadow-card);
   transform-origin: 50% -20%;
   animation: fade-in var(--anim-duration-moderate) ease-out backwards, pop-in var(--anim-duration-moderate) cubic-bezier(0.32, 0.1, 0.2, 0.99) backwards;
   animation-delay: 70ms;
@@ -1428,6 +1427,11 @@ body.mod-macos div [type="range"]:active::-webkit-slider-thumb {
 }
 
 .suggestion-container {
+  --shadow-card:
+  0px 8px 16px rgb(0 0 0 / 10%),
+  0px 14px 28px rgb(0 0 0 / 6%),
+  0px 20px 40px rgb(0 0 0 / 3%);
+
   transform-origin: 50% -20%;
   animation: fade-in var(--anim-duration-moderate) ease-out none, pop-in var(--anim-duration-moderate) cubic-bezier(0.32, 0.1, 0.2, 0.99) forwards;
   background-color: transparent;
@@ -4465,17 +4469,13 @@ body:not(.is-grabbing) .tree-item-self.search-result-file-title:hover {
 }
 
 .workspace-split.mod-root .workspace-leaf.mod-active [data-type="empty"] .empty-state-container {
-  transition: translate var(--anim-duration-moderate) ease, scale var(--anim-duration-moderate) ease, opacity var(--anim-duration-moderate);
+  transition: translate var(--anim-duration-moderate) ease, scale var(--anim-duration-moderate) ease, opacity var(--anim-duration-slow);
 }
 
 .app-container:has(~ .modal-container .prompt) .workspace-split.mod-root .workspace-leaf.mod-active [data-type="empty"] .empty-state-container {
   opacity: 0;
   scale: 0.9;
-  translate: 0 20px;
-}
-
-.workspace-leaf-content[data-type="html-file-view"] .view-content {
-  padding: unset;
+  translate: 0 32px;
 }
 
 .nav-folder.is-being-dragged-over {
@@ -4494,6 +4494,10 @@ body:not(.is-grabbing) .tree-item-self.search-result-file-title:hover {
 
 .tree-item-self.is-being-dragged {
   background-color: color-mix(in oklch, var(--mono-100) 12%, transparent);
+}
+
+body:not(.is-grabbing) .tree-item-self.has-focus.is-being-renamed {
+  background-color: var(--background-primary);
 }
 
 .setting-search-results > .setting-search-empty,
@@ -5409,10 +5413,6 @@ body.glassive-community-page .community-modal-details .setting-page-back-button 
   width: 100%;
 }
 
-:is([data-type="planner-timeline"], [data-type="planner-time-tracker"], [data-type="planner-weekly"]) .view-content {
-  --border-base: 1px solid color-mix(in oklch, var(--mono-100) 7%, transparent);
-}
-
 .excalidraw {
   --ui-font: system-ui, assistant, blinkmacsystemfont,-apple-system,segoe ui,roboto,helvetica,arial,sans-serif;
   --viewport-status-frame-border-width: 0px;
@@ -5473,249 +5473,6 @@ body.glassive-community-page .community-modal-details .setting-page-back-button 
 
 .excalidraw .dropdown-menu [data-testid="canvas-background-label"] {
   font-size: 13px !important;
-}
-
-.workspace-leaf-content > .view-content.claudian-container {
-  padding: unset;
-  -webkit-font-smoothing: antialiased;
-}
-
-.workspace-leaf-content > .view-content.claudian-container .claudian-messages-wrapper .claudian-messages {
-  padding: 60px 12px 24px;
-}
-
-.workspace-leaf-content > .view-content.claudian-container .claudian-input-footer {
-  padding: 0 8px 28px;
-}
-
-.workspace-leaf-content > .view-content.claudian-container .claudian-input-footer .claudian-input-wrapper {
-  border: unset;
-  box-shadow: var(--shadow-glass-border), 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%);
-  border-radius: 40px;
-  corner-shape: squircle;
-}
-
-.claudian-conversation-header-host {
-  position: absolute;
-  width: 100%;
-  z-index: 1;
-}
-
-.claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-menu-anchor {
-  padding: unset !important;
-}
-
-.claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header {
-  padding: unset;
-  min-height: unset;
-  padding: 8px 56px 20px 8px;
-}
-
-.claudian-conversation-header-host header.claudian-conversation-header button {
-  border-radius: 99px;
-  corner-shape: unset;
-  height: unset;
-  cursor: default;
-}
-
-.claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-title {
-  font-weight: 500;
-  font-size: 13px;
-}
-
-.claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-leading button {
-  box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
-  min-width: 28px;
-  margin: unset;
-  padding: 4px;
-  border: unset;
-  border-radius: 99px;
-  corner-shape: unset;
-  background: var(--glassive-control-background);
-  -webkit-backdrop-filter: var(--glassive-control-backdrop-filter);
-          backdrop-filter: var(--glassive-control-backdrop-filter);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  font-size: 13px;
-  line-height: 18px;
-}
-
-.claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-leading button {
-  color: var(--mono-100);
-}
-
-.claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-leading button {
-  height: 100%;
-  max-height: 32px;
-}
-
-.claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-leading button svg.svg-icon {
-  --icon-size: 16px;
-  --icon-stroke: 1.7px;
-}
-
-.theme-light .claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-leading button:hover {
-  background-color: var(--color-base-25);
-}
-
-.theme-dark .claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-leading button:hover {
-  background-color: color-mix(in oklch, rgb(80 80 80) 95%, var(--color-accent-1));
-}
-
-.theme-light .claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-leading button:active {
-  background-color: var(--color-base-30);
-}
-
-.theme-dark .claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-leading button:active {
-  background-color: color-mix(in oklch, rgb(80 80 80) 95%, var(--color-accent-1));
-}
-
-.claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-leading button {
-  padding: 4px;
-  min-width: 32px;
-  min-height: 32px;
-}
-
-.claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-actions {
-  box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
-  min-width: 28px;
-  margin: unset;
-  padding: 4px;
-  border: unset;
-  border-radius: 99px;
-  corner-shape: unset;
-  background: var(--glassive-control-background);
-  -webkit-backdrop-filter: var(--glassive-control-backdrop-filter);
-          backdrop-filter: var(--glassive-control-backdrop-filter);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  font-size: 13px;
-  line-height: 18px;
-}
-
-.claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-actions {
-  color: var(--mono-100);
-}
-
-.claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-actions {
-  height: 100%;
-  max-height: 32px;
-}
-
-.claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-actions svg.svg-icon {
-  --icon-size: 16px;
-  --icon-stroke: 1.7px;
-}
-
-.claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-actions {
-  gap: 3px;
-  min-width: fit-content;
-  height: 32px;
-}
-
-.claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-actions > :is(button) {
-  box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
-  min-width: 28px;
-  margin: unset;
-  padding: 4px;
-  border: unset;
-  border-radius: 99px;
-  corner-shape: unset;
-  background: var(--glassive-control-background);
-  -webkit-backdrop-filter: var(--glassive-control-backdrop-filter);
-          backdrop-filter: var(--glassive-control-backdrop-filter);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  font-size: 13px;
-  line-height: 18px;
-}
-
-.claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-actions > :is(button) {
-  color: var(--mono-100);
-}
-
-.claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-actions > :is(button) {
-  height: 100%;
-  max-height: 32px;
-}
-
-.theme-light .claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-actions > :is(button):hover {
-  background-color: var(--color-base-25);
-}
-
-.theme-dark .claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-actions > :is(button):hover {
-  background-color: color-mix(in oklch, rgb(80 80 80) 95%, var(--color-accent-1));
-}
-
-.theme-light .claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-actions > :is(button):active {
-  background-color: var(--color-base-30);
-}
-
-.theme-dark .claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-actions > :is(button):active {
-  background-color: color-mix(in oklch, rgb(80 80 80) 95%, var(--color-accent-1));
-}
-
-.claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-actions > :is(button) {
-  background: unset;
-  -webkit-backdrop-filter: unset;
-          backdrop-filter: unset;
-  box-shadow: unset;
-}
-
-.claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-actions:has(> *:only-child) {
-  padding: unset;
-}
-
-.claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-actions:has(> *:only-child) > :is(button) {
-  width: 32px;
-}
-
-.claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-actions {
-  position: static;
-}
-
-.claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-actions .claudian-conversation-menu-anchor button:hover {
-  background-color: transparent;
-}
-
-.claudian-conversation-header-host header.claudian-conversation-header .claudian-conversation-header-actions .claudian-conversation-menu-anchor {
-  order: 1;
-}
-
-.claudian-input-footer .claudian-context-chip {
-  background-color: var(--color-base-25);
-  border: unset;
-  padding: 0 8px;
-}
-
-.claudian-input-footer .claudian-context-chip .claudian-context-chip-main {
-  font-size: 13px;
-  line-height: 16px;
-  height: auto;
-}
-
-.menu-hider-menu-list {
-  max-width: 360px;
-  border-radius: var(--menu-radius);
-  corner-shape: squircle;
-  margin: 0 auto 60px;
-  box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%);
-}
-
-.menu-hider-menu-list .menu-hider-row {
-  max-height: 28px;
-  border-radius: 99px;
-  corner-shape: squircle;
-}
-
-.menu-hider-menu-list .menu-hider-row.menu-hider-separator-row {
-  max-height: 24px;
 }
 
 .iconic-scroller {
