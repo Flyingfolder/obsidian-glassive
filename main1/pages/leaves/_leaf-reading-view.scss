@@ -49,7 +49,7 @@ body.glassive-reading-view-card {
 
 
 // 所有阅读视图通用：轻微淡入，不受开关影响。
-.markdown-preview-view.markdown-rendered {
+.workspace-leaf-content[data-type="markdown"] .markdown-preview-view.markdown-rendered {
     animation:
         fade-in-partial $anim-duration-fast ease-in;
 }
