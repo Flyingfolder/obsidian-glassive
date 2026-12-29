@@ -8,15 +8,20 @@
 body {
     --menu-radius: 20px;
     --menu-padding: 5px;
+    --menu-background: color-mix(in oklch, var(--color-base-00) 70%, transparent);
+    --menu-shadow: var(--shadow-s), var(--glass-shadow-inset-l);
+    --menu-corner-shape: squircle;
+    --menu-border-width: 1px;
+    --menu-border-color: #{$background-modifier-seperator};
 }
 
 .menu {
     @include liquid-glass-bg-normal;
 
-    background-color: color-mix(in oklch, var(--color-base-00) 70%, transparent);
-    box-shadow: var(--shadow-s), var(--glass-shadow-inset-l);
+    background-color: var(--menu-background);
+    // box-shadow: var(--shadow-s), var(--glass-shadow-inset-l);
+    // corner-shape: squircle;
     line-height: $line-height-ui-small;
-    corner-shape: squircle;
 }
 
 

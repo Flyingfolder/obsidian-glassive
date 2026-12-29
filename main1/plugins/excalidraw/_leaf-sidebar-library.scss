@@ -1,0 +1,175 @@
+@use '../../abstracts' as *;
+
+
+
+
+
+
+
+.excalidraw .sidebar {
+    @include liquid-glass-bg-normal(false);
+    // border-radius: 0;
+
+    border-left: 1px solid var(--sidebar-border-color);
+
+    button {
+        cursor: default;
+    }
+}
+
+
+.excalidraw .sidebar-tabs-root {
+    padding: 0 0 16px;
+}
+
+
+
+// 删掉分割线
+.excalidraw .sidebar__header::after {
+    display: none;
+}
+
+.excalidraw .sidebar-tabs-root>.sidebar__header {
+    padding: 8px;
+}
+
+.excalidraw .library-menu-items-container>.library-menu-items-header {
+    padding: 8px;
+}
+
+
+
+// 空lib的时候的提示文本
+.excalidraw .library-menu-items__no-items__label {
+    font-size: $font-ui-large;
+    font-weight: 600;
+    color: $text-muted;
+}
+
+.excalidraw .library-menu-items__no-items__hint {
+    color: $text-faint;
+    font-size: $font-ui-small;
+    text-align: start;
+    padding: 4px 10px;
+}
+
+
+
+
+// toolbar-CONTROLS
+
+.excalidraw .sidebar__header__buttons button {
+    @include glassive-control-icon;
+
+    margin-left: 8px;
+}
+
+
+
+.excalidraw .default-sidebar .sidebar-triggers {
+    background: var(--default-bg-color);
+    border: 1px solid var(--sidebar-border-color);
+    border-radius: .625rem;
+    display: flex;
+    gap: 0;
+    margin-bottom: -3px;
+    margin-top: -3px;
+    padding: 2px;
+
+    @include glassive-control-group-with-icons(true, button);
+
+    .sidebar-tab-trigger {
+        height: 28px;
+        width: 32px;
+    }
+}
+
+
+
+// CONTROLS --------------
+
+// 空白页的按钮
+.excalidraw .library-menu-control-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: auto;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.excalidraw .library-menu-control-buttons a {
+    font-size: $font-ui-small;
+    font-weight: 400;
+    line-height: 24px;
+}
+
+.excalidraw .library-menu-browse-button {
+    border-radius: 99px;
+    order: -1;
+    flex-basis: 32px;
+}
+
+
+
+// 搜索框 ------------------
+
+.excalidraw .library-menu-items-container__search .ExcTextField__input {
+    height: $control-height-m;
+    background: $background-modifier-hover;
+    border-radius: 99px;
+    padding: unset;
+}
+
+.excalidraw .layer-ui__search-header .ExcTextField__input {
+    border-radius: 99px;
+    height: $control-height-m;
+    background-color: $background-modifier-hover;
+}
+
+// 有搜索icon
+.excalidraw .ExcTextField--hasIcon .ExcTextField__input {
+    padding-left: 28px;
+}
+
+
+.excalidraw .ExcTextField {
+    .ExcTextField__input // 输入框 
+
+    input {
+        padding-left: 12px;
+        border-radius: 99px;
+        font-size: $font-ui-small;
+        height: $control-height-m;
+
+        &::placeholder {
+            color: $text-muted;
+        }
+    }
+
+    // 搜索icon
+    svg {
+        left: 8px;
+    }
+}
+
+
+//  ellipsis"..." icon
+
+.excalidraw .sidebar .dropdown-menu-button {
+    rotate: 90deg;
+    background-color: transparent;
+    border: unset;
+    height: 28px;
+    width: 28px;
+}
+
+
+// todo：暂时先放在这里
+.excalidraw .dropdown-menu-button:active {
+    box-shadow: none;
+}
+
+
+

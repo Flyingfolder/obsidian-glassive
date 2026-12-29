@@ -86,3 +86,14 @@
         translate: 0 32px;
     }
 }
+
+
+
+
+
+
+// 补丁： excalidraw 的按钮放到最后
+
+.empty-state-action:has(+.empty-state-action.excalidraw-new-drawing) {
+    order: 1;
+}

@@ -741,6 +741,11 @@ input[type="number"]:focus-visible {
 body {
   --menu-radius: 20px;
   --menu-padding: 5px;
+  --menu-background: color-mix(in oklch, var(--color-base-00) 70%, transparent);
+  --menu-shadow: var(--shadow-s), var(--glass-shadow-inset-l);
+  --menu-corner-shape: squircle;
+  --menu-border-width: 1px;
+  --menu-border-color: color-mix(in oklch, var(--mono-100) 12%, transparent);
 }
 
 .menu {
@@ -749,10 +754,8 @@ body {
   -webkit-backdrop-filter: var(--backdrop-filter-glass);
           backdrop-filter: var(--backdrop-filter-glass);
   border: 1px solid color-mix(in oklch, var(--mono-100) 12%, transparent);
-  background-color: color-mix(in oklch, var(--color-base-00) 70%, transparent);
-  box-shadow: var(--shadow-s), var(--glass-shadow-inset-l);
+  background-color: var(--menu-background);
   line-height: 16px;
-  corner-shape: squircle;
 }
 
 .menu ~ .menu {
@@ -4478,6 +4481,10 @@ body:not(.is-grabbing) .tree-item-self.search-result-file-title:hover {
   translate: 0 32px;
 }
 
+.empty-state-action:has(+ .empty-state-action.excalidraw-new-drawing) {
+  order: 1;
+}
+
 .nav-folder.is-being-dragged-over {
   border-radius: var(--radius-s);
   background: unset;
@@ -5416,63 +5423,485 @@ body.glassive-community-page .community-modal-details .setting-page-back-button 
 .excalidraw {
   --ui-font: system-ui, assistant, blinkmacsystemfont,-apple-system,segoe ui,roboto,helvetica,arial,sans-serif;
   --viewport-status-frame-border-width: 0px;
+  --button-hover-color: color-mix(in oklch, var(--mono-100) 7.5%, transparent);
 }
 
-.excalidraw .context-menu-popover,
-.excalidraw .context-menu-popover .context-menu,
-.excalidraw .dropdown-menu .dropdown-menu-container {
-  padding: 6px;
-  border-radius: 24px;
-  corner-shape: squircle;
+.excalidraw {
+  --lg-button-size: 32px !important;
 }
 
-.excalidraw .context-menu-popover hr,
-.excalidraw .context-menu-popover div[style*="height: 1px"],
-.excalidraw .context-menu-popover .context-menu hr,
-.excalidraw .context-menu-popover .context-menu div[style*="height: 1px"],
-.excalidraw .dropdown-menu .dropdown-menu-container hr,
-.excalidraw .dropdown-menu .dropdown-menu-container div[style*="height: 1px"] {
-  --default-border-color: color-mix(in oklch, var(--mono-100) 12%, transparent);
-
-  border-color: color-mix(in oklch, var(--mono-100) 12%, transparent);
-  margin: 4px 8px !important;
+.excalidraw {
+  --color-on-primary-container: var(--text-on-accent) !important;
+  --color-surface-primary-container: color-mix(in oklch, var(--interactive-accent) 80%, transparent) !important;
+  --default-border-color: color-mix(in oklch, var(--mono-100) 12%, transparent) !important;
+  --button-hover-bg: var(--background-modifier-hover) !important;
 }
 
-.excalidraw .context-menu li .context-menu-item,
-.excalidraw .dropdown-menu .dropdown-menu-item {
+.excalidraw .HelpDialog__btn {
+  column-gap: 10px;
   font-size: 13px;
-  cursor: default;
-  border-radius: 99px;
-  corner-shape: squircle;
+  font-weight: 400;
+  letter-spacing: 0;
+  padding: 4px 8px;
 }
 
-.excalidraw .context-menu li .context-menu-item:hover,
-.excalidraw .dropdown-menu .dropdown-menu-item:hover {
-  background-color: color-mix(in oklch, var(--mono-100) 7.5%, transparent) !important;
+.excalidraw .HelpDialog__shortcut {
+  font-size: 15px;
 }
 
-.excalidraw .context-menu li .context-menu-item {
-  height: 24px;
+.excalidraw {
+  --color-border-outline: color-mix(in oklch, var(--mono-100) 12%, transparent);
 }
 
-.context-menu {
+.excalidraw .dropdown-menu .dropdown-menu-container {
+  border: var(--menu-border-width) solid var(--menu-border-color);
+  border-radius: var(--menu-radius);
+  corner-shape: var(--menu-corner-shape);
+  box-shadow: var(--menu-shadow);
+}
+
+.excalidraw .dropdown-menu .dropdown-menu-container {
+  background: unset;
+  -webkit-backdrop-filter: unset;
+          backdrop-filter: unset;
+}
+
+.excalidraw .dropdown-menu .dropdown-menu-container::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background-color: transparent;
   background: var(--background-glass);
   -webkit-backdrop-filter: var(--backdrop-filter-glass);
           backdrop-filter: var(--backdrop-filter-glass);
-  border: 1px solid color-mix(in oklch, var(--mono-100) 12%, transparent);
+  background-color: var(--menu-background);
 }
 
-.popover.context-menu-popover {
-  animation: none;
+.excalidraw .dropdown-menu .dropdown-menu-item-base {
+  font-size: 13px;
+  cursor: default;
+  border-radius: 99px;
+  corner-shape: squircle;
+  height: 28px;
+  gap: 6px;
+
+  --button-hover: color-mix(in oklch, var(--mono-100) 7.5%, transparent);
 }
 
-.excalidraw .dropdown-menu .dropdown-menu-item {
+.excalidraw .dropdown-menu .dropdown-menu-item-base svg {
+  height: var(--icon-s);
+  width: var(--icon-s);
+
+  --icon-stroke: 1.6px;
+}
+
+.excalidraw .dropdown-menu.context-menu .dropdown-menu-item {
+  font-size: 13px;
   height: 28px;
 }
 
-.excalidraw .dropdown-menu [data-testid="canvas-background-label"] {
-  font-size: 13px !important;
+.excalidraw .dropdown-menu button {
+  cursor: default;
+}
+
+.Stack_horizontal.App-toolbar-container .Island.App-toolbar {
+  box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
+  min-width: 28px;
+  margin: unset;
+  padding: 4px;
+  border: unset;
+  border-radius: 99px;
+  corner-shape: unset;
+  background: var(--glassive-control-background);
+  -webkit-backdrop-filter: var(--glassive-control-backdrop-filter);
+          backdrop-filter: var(--glassive-control-backdrop-filter);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.Stack_horizontal.App-toolbar-container .Island.App-toolbar {
+  color: var(--mono-100);
+}
+
+.Stack_horizontal.App-toolbar-container .Island.App-toolbar {
+  height: 100%;
+  max-height: 32px;
+}
+
+.Stack_horizontal.App-toolbar-container .Island.App-toolbar svg.svg-icon {
+  --icon-size: 16px;
+  --icon-stroke: 1.7px;
+}
+
+.Stack_horizontal.App-toolbar-container .Island.App-toolbar {
+  gap: 3px;
+  min-width: fit-content;
+  height: 32px;
+}
+
+.Stack_horizontal.App-toolbar-container .Island.App-toolbar > :is(button) {
+  box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
+  min-width: 28px;
+  margin: unset;
+  padding: 4px;
+  border: unset;
+  border-radius: 99px;
+  corner-shape: unset;
+  background: var(--glassive-control-background);
+  -webkit-backdrop-filter: var(--glassive-control-backdrop-filter);
+          backdrop-filter: var(--glassive-control-backdrop-filter);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.Stack_horizontal.App-toolbar-container .Island.App-toolbar > :is(button) {
+  color: var(--mono-100);
+}
+
+.Stack_horizontal.App-toolbar-container .Island.App-toolbar > :is(button) {
+  height: 100%;
+  max-height: 32px;
+}
+
+.theme-light .Stack_horizontal.App-toolbar-container .Island.App-toolbar > :is(button):hover {
+  background-color: var(--color-base-25);
+}
+
+.theme-dark .Stack_horizontal.App-toolbar-container .Island.App-toolbar > :is(button):hover {
+  background-color: color-mix(in oklch, rgb(80 80 80) 95%, var(--color-accent-1));
+}
+
+.theme-light .Stack_horizontal.App-toolbar-container .Island.App-toolbar > :is(button):active {
+  background-color: var(--color-base-30);
+}
+
+.theme-dark .Stack_horizontal.App-toolbar-container .Island.App-toolbar > :is(button):active {
+  background-color: color-mix(in oklch, rgb(80 80 80) 95%, var(--color-accent-1));
+}
+
+.Stack_horizontal.App-toolbar-container .Island.App-toolbar > :is(button) {
+  background: unset;
+  -webkit-backdrop-filter: unset;
+          backdrop-filter: unset;
+  box-shadow: unset;
+}
+
+.Stack_horizontal.App-toolbar-container .Island.App-toolbar:has(> *:only-child) {
+  padding: unset;
+}
+
+.Stack_horizontal.App-toolbar-container .Island.App-toolbar:has(> *:only-child) > :is(button) {
+  width: 32px;
+}
+
+.Stack_horizontal.App-toolbar-container .Island.App-toolbar button {
+  align-items: normal;
+  height: auto;
+}
+
+.Stack_horizontal.App-toolbar-container .Island.App-toolbar #radix-_r_2_,
+.Stack_horizontal.App-toolbar-container .Island.App-toolbar #radix-_r_0_,
+.Stack_horizontal.App-toolbar-container .Island.App-toolbar .ToolIcon__icon {
+  border-radius: 99px;
+  corner-shape: unset;
+  height: auto;
+  align-items: center;
+}
+
+.Stack_horizontal.App-toolbar-container .Island.App-toolbar #radix-_r_2_,
+.Stack_horizontal.App-toolbar-container .Island.App-toolbar #radix-_r_0_,
+.Stack_horizontal.App-toolbar-container .Island.App-toolbar .ToolIcon {
+  cursor: default;
+
+  --button-active-border: transparent;
+}
+
+.Stack_horizontal.App-toolbar-container .Island.App-toolbar #radix-_r_2_:hover,
+.Stack_horizontal.App-toolbar-container .Island.App-toolbar #radix-_r_0_:hover {
+  background-color: var(--button-hover-bg);
+}
+
+.excalidraw .sidebar {
+  background-color: transparent;
+  background: var(--background-glass);
+  -webkit-backdrop-filter: var(--backdrop-filter-glass);
+          backdrop-filter: var(--backdrop-filter-glass);
+  border-left: 1px solid var(--sidebar-border-color);
+}
+
+.excalidraw .sidebar button {
+  cursor: default;
+}
+
+.excalidraw .sidebar-tabs-root {
+  padding: 0 0 16px;
+}
+
+.excalidraw .sidebar__header::after {
+  display: none;
+}
+
+.excalidraw .sidebar-tabs-root > .sidebar__header {
+  padding: 8px;
+}
+
+.excalidraw .library-menu-items-container > .library-menu-items-header {
+  padding: 8px;
+}
+
+.excalidraw .library-menu-items__no-items__label {
+  font-size: 20px;
+  font-weight: 600;
+  color: rgb(var(--mono-rgb-100), 55%);
+}
+
+.excalidraw .library-menu-items__no-items__hint {
+  color: rgb(var(--mono-rgb-100), 25%);
+  font-size: 13px;
+  text-align: start;
+  padding: 4px 10px;
+}
+
+.excalidraw .sidebar__header__buttons button {
+  box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
+  min-width: 28px;
+  margin: unset;
+  padding: 4px;
+  border: unset;
+  border-radius: 99px;
+  corner-shape: unset;
+  background: var(--glassive-control-background);
+  -webkit-backdrop-filter: var(--glassive-control-backdrop-filter);
+          backdrop-filter: var(--glassive-control-backdrop-filter);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.excalidraw .sidebar__header__buttons button {
+  color: var(--mono-100);
+}
+
+.excalidraw .sidebar__header__buttons button {
+  height: 100%;
+  max-height: 32px;
+}
+
+.excalidraw .sidebar__header__buttons button svg.svg-icon {
+  --icon-size: 16px;
+  --icon-stroke: 1.7px;
+}
+
+.theme-light .excalidraw .sidebar__header__buttons button:hover {
+  background-color: var(--color-base-25);
+}
+
+.theme-dark .excalidraw .sidebar__header__buttons button:hover {
+  background-color: color-mix(in oklch, rgb(80 80 80) 95%, var(--color-accent-1));
+}
+
+.theme-light .excalidraw .sidebar__header__buttons button:active {
+  background-color: var(--color-base-30);
+}
+
+.theme-dark .excalidraw .sidebar__header__buttons button:active {
+  background-color: color-mix(in oklch, rgb(80 80 80) 95%, var(--color-accent-1));
+}
+
+.excalidraw .sidebar__header__buttons button {
+  padding: 4px;
+  min-width: 32px;
+  min-height: 32px;
+  margin-left: 8px;
+}
+
+.excalidraw .default-sidebar .sidebar-triggers {
+  background: var(--default-bg-color);
+  border: 1px solid var(--sidebar-border-color);
+  border-radius: 0.625rem;
+  display: flex;
+  gap: 0;
+  margin-bottom: -3px;
+  margin-top: -3px;
+  padding: 2px;
+  box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
+  min-width: 28px;
+  margin: unset;
+  padding: 4px;
+  border: unset;
+  border-radius: 99px;
+  corner-shape: unset;
+  background: var(--glassive-control-background);
+  -webkit-backdrop-filter: var(--glassive-control-backdrop-filter);
+          backdrop-filter: var(--glassive-control-backdrop-filter);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.excalidraw .default-sidebar .sidebar-triggers {
+  color: var(--mono-100);
+}
+
+.excalidraw .default-sidebar .sidebar-triggers {
+  height: 100%;
+  max-height: 32px;
+}
+
+.excalidraw .default-sidebar .sidebar-triggers svg.svg-icon {
+  --icon-size: 16px;
+  --icon-stroke: 1.7px;
+}
+
+.excalidraw .default-sidebar .sidebar-triggers {
+  gap: 3px;
+  min-width: fit-content;
+  height: 32px;
+}
+
+.excalidraw .default-sidebar .sidebar-triggers > :is(button) {
+  box-shadow: 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%), var(--shadow-glass-border);
+  min-width: 28px;
+  margin: unset;
+  padding: 4px;
+  border: unset;
+  border-radius: 99px;
+  corner-shape: unset;
+  background: var(--glassive-control-background);
+  -webkit-backdrop-filter: var(--glassive-control-backdrop-filter);
+          backdrop-filter: var(--glassive-control-backdrop-filter);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.excalidraw .default-sidebar .sidebar-triggers > :is(button) {
+  color: var(--mono-100);
+}
+
+.excalidraw .default-sidebar .sidebar-triggers > :is(button) {
+  height: 100%;
+  max-height: 32px;
+}
+
+.theme-light .excalidraw .default-sidebar .sidebar-triggers > :is(button):hover {
+  background-color: var(--color-base-25);
+}
+
+.theme-dark .excalidraw .default-sidebar .sidebar-triggers > :is(button):hover {
+  background-color: color-mix(in oklch, rgb(80 80 80) 95%, var(--color-accent-1));
+}
+
+.theme-light .excalidraw .default-sidebar .sidebar-triggers > :is(button):active {
+  background-color: var(--color-base-30);
+}
+
+.theme-dark .excalidraw .default-sidebar .sidebar-triggers > :is(button):active {
+  background-color: color-mix(in oklch, rgb(80 80 80) 95%, var(--color-accent-1));
+}
+
+.excalidraw .default-sidebar .sidebar-triggers > :is(button) {
+  background: unset;
+  -webkit-backdrop-filter: unset;
+          backdrop-filter: unset;
+  box-shadow: unset;
+}
+
+.excalidraw .default-sidebar .sidebar-triggers:has(> *:only-child) {
+  padding: unset;
+}
+
+.excalidraw .default-sidebar .sidebar-triggers:has(> *:only-child) > :is(button) {
+  width: 32px;
+}
+
+.excalidraw .default-sidebar .sidebar-triggers .sidebar-tab-trigger {
+  height: 28px;
+  width: 32px;
+}
+
+.excalidraw .library-menu-control-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: auto;
+  justify-content: center;
+  align-items: center;
+}
+
+.excalidraw .library-menu-control-buttons a {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.excalidraw .library-menu-browse-button {
+  border-radius: 99px;
+  order: -1;
+  flex-basis: 32px;
+}
+
+.excalidraw .library-menu-items-container__search .ExcTextField__input {
+  height: 28px;
+  background: color-mix(in oklch, var(--mono-100) 7.5%, transparent);
+  border-radius: 99px;
+  padding: unset;
+}
+
+.excalidraw .layer-ui__search-header .ExcTextField__input {
+  border-radius: 99px;
+  height: 28px;
+  background-color: color-mix(in oklch, var(--mono-100) 7.5%, transparent);
+}
+
+.excalidraw .ExcTextField--hasIcon .ExcTextField__input {
+  padding-left: 28px;
+}
+
+.excalidraw .ExcTextField .ExcTextField__input input {
+  padding-left: 12px;
+  border-radius: 99px;
+  font-size: 13px;
+  height: 28px;
+}
+
+.excalidraw .ExcTextField .ExcTextField__input input::placeholder {
+  color: rgb(var(--mono-rgb-100), 55%);
+}
+
+.excalidraw .ExcTextField svg {
+  left: 8px;
+}
+
+.excalidraw .sidebar .dropdown-menu-button {
+  rotate: 90deg;
+  background-color: transparent;
+  border: unset;
+  height: 28px;
+  width: 28px;
+}
+
+.excalidraw .dropdown-menu-button:active {
+  box-shadow: none;
 }
 
 .iconic-scroller {

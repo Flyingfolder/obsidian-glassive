@@ -1,0 +1,42 @@
+@use '../../abstracts' as *;
+
+
+
+
+
+.Stack_horizontal.App-toolbar-container {
+    .Island.App-toolbar {
+        @include glassive-control-group-with-icons(true, button);
+
+        button {
+            align-items: normal;
+            height: auto;
+        }
+
+        #radix-_r_2_,
+        #radix-_r_0_,
+        .ToolIcon__icon {
+            border-radius: 99px;
+            corner-shape: unset;
+            height: auto;
+            align-items: center;
+            // cursor: default;
+            
+        }
+
+        #radix-_r_2_,
+        #radix-_r_0_,
+        .ToolIcon {
+            cursor: default;
+
+            --button-active-border: transparent;
+            // &:hover {background-color: var(--button-hover-bg);}
+        }
+
+        #radix-_r_2_,
+        #radix-_r_0_ {
+            &:hover {background-color: var(--button-hover-bg);}
+        }
+    }
+
+}

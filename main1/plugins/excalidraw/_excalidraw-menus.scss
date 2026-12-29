@@ -1,0 +1,110 @@
+@use '../../abstracts' as *; 
+
+
+
+
+// .excalidraw .context-menu-popover,
+// .excalidraw .context-menu-popover .context-menu,
+// .excalidraw .dropdown-menu .dropdown-menu-container{
+//     padding: 6px;
+//     border-radius: 24px;
+//     corner-shape: squircle;
+//     background-color: unset;
+
+//     hr,
+//     div[style*="height: 1px"] {
+//         --default-border-color: #{$background-modifier-seperator};
+
+//         border-color: $background-modifier-seperator;
+//         margin: 4px 8px !important;
+//     }
+// }
+
+
+// 右下角的menu-container
+.excalidraw .dropdown-menu .dropdown-menu-container {
+    border: var(--menu-border-width) solid var(--menu-border-color);
+    border-radius: var(--menu-radius);
+    corner-shape: var(--menu-corner-shape);
+    box-shadow: var(--menu-shadow);
+
+
+}
+
+// menu：
+.excalidraw .dropdown-menu .dropdown-menu-container {
+    background: unset;
+    backdrop-filter: unset;
+
+
+    &::before {
+        content: '';
+        display: block;
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+
+        @include liquid-glass-bg-normal($with-border: false);
+
+        background-color: var(--menu-background);
+    }
+}
+
+
+
+
+
+// .excalidraw .context-menu li .context-menu-item,
+.excalidraw .dropdown-menu .dropdown-menu-item-base {
+    font-size: $font-ui-small;
+    cursor: default;
+    border-radius: 99px;
+    corner-shape: squircle;
+    height: $control-height-m;
+    gap: 6px;
+
+    --button-hover: #{$background-modifier-hover};
+
+     svg {
+    height: var(--icon-s);
+    width:  var(--icon-s);
+
+    --icon-stroke: 1.6px;
+}
+
+}
+
+.excalidraw .dropdown-menu.context-menu .dropdown-menu-item {
+    font-size: $font-ui-small;
+    height: $control-height-m;
+}
+
+.excalidraw .dropdown-menu button {
+    cursor: default;
+}
+
+
+// .excalidraw .context-menu li .context-menu-item {
+//     height: $control-height-s;
+// }
+
+
+// .context-menu {
+//     @include liquid-glass-bg-normal;
+
+// }
+
+
+// .popover.context-menu-popover {
+//     animation: none;
+// }
+
+// .excalidraw .dropdown-menu .dropdown-menu-item {
+//     height: $control-height-m;
+// }
+
+// .excalidraw .dropdown-menu {
+//     [data-testid="canvas-background-label"] {
+//         font-size: $font-ui-small !important;
+//     }
+// }
