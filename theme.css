@@ -3550,6 +3550,46 @@ body {
   cursor: unset;
 }
 
+.canvas-node.is-themed.canvas-node-group .canvas-node-content {
+  background-color: transparent;
+  background-image: repeating-linear-gradient(-60deg, color-mix(in oklch, var(--canvas-color) 50%, transparent) 0 1px, transparent 1px 15px);
+}
+
+.canvas-node.is-themed .canvas-node-content {
+  background-color: color-mix(in oklch, var(--canvas-color) 6%, transparent);
+}
+
+.canvas-group-label {
+  white-space: nowrap;
+  pointer-events: initial;
+  font-size: var(--font-preferred-size);
+  padding: var(--size-4-1) var(--size-4-2);
+  border-radius: 99px;
+  corner-shape: squircle;
+  background-color: color-mix(in oklch, var(--canvas-color) 10%, transparent);
+  line-height: 1;
+}
+
+.canvas-node-group.is-themed .canvas-group-label:not([contenteditable="true"]) {
+  background-color: color-mix(in oklch, var(--canvas-color) 6%, transparent);
+}
+
+.canvas-node-group.is-themed .canvas-group-label:not([contenteditable="true"]).mod-foreground-light {
+  color: rgb(var(--mono-rgb-100), 55%);
+}
+
+.canvas-path-label {
+  --font-ui-large: var(--font-preferred-size);
+
+  background-color: transparent;
+  -webkit-backdrop-filter: blur(3px);
+          backdrop-filter: blur(3px);
+  border-radius: 99px;
+  corner-shape: squircle;
+  border: 1px solid color-mix(in oklch, var(--mono-100) 12%, transparent);
+  color: rgb(var(--mono-rgb-100), 55%);
+}
+
 .modal.mod-sync-history.mod-sidebar-layout {
   border-radius: var(--modal-radius);
   corner-shape: squircle;

@@ -57,3 +57,61 @@
 
 
 
+
+
+.canvas-node.is-themed.canvas-node-group .canvas-node-content {
+    // background-color: color-mix(in oklch, var(--canvas-color) 7%, transparent);
+    background-color: transparent;
+    background-image: repeating-linear-gradient(-60deg,
+        color-mix(in oklch, var(--canvas-color) 50%, transparent) 0 1px,
+        transparent 1px 15px);
+}
+
+.canvas-node.is-themed .canvas-node-content {
+    background-color: color-mix(in oklch,var(--canvas-color) 6%,transparent);
+}
+
+
+
+
+// label
+
+.canvas-group-label {
+    // position: absolute;
+    // left: 0;
+    // top: calc(-1 * var(--size-4-1) * var(--zoom-multiplier));
+    // transform: translateY(-100%) scale(var(--zoom-multiplier));
+    // transform-origin: bottom left;
+    // max-width: calc(100% / var(--zoom-multiplier));
+    // overflow: hidden;
+    // text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: initial;
+    font-size: var(--font-preferred-size);
+    padding: var(--size-4-1) var(--size-4-2);
+    border-radius: 99px;
+    corner-shape: squircle;
+    background-color: color-mix(in oklch,var(--canvas-color) 10%,transparent);
+    line-height: 1;
+
+    .canvas-node-group.is-themed &:not([contenteditable="true"]) {
+        background-color: color-mix(in oklch,var(--canvas-color) 6%,transparent);
+    }
+
+    .canvas-node-group.is-themed &:not([contenteditable="true"]).mod-foreground-light {
+        color: $text-muted;
+    }
+}
+
+
+.canvas-path-label {
+    --font-ui-large: var(--font-preferred-size);
+
+    background-color: transparent;
+    backdrop-filter: blur(3px);
+    border-radius: 99px;
+    corner-shape: squircle;
+    border: 1px solid $background-modifier-seperator;
+    color: $text-muted;
+
+}
