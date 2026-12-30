@@ -76,7 +76,7 @@
 
 // 3. Active tab close button -------------------------------------
 
-.workspace .mod-root .workspace-tab-header.mod-active .workspace-tab-header-inner-close-button {
+.workspace .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-close-button {
     position: absolute;
     z-index: 2;
     inset: auto 6px auto auto;

@@ -1,5 +1,18 @@
 @use '../../abstracts' as *;
 
+
+
+body.glassive-sidebar-tab-header.glassive-main-tab-bar {
+    .workspace-split.mod-sidedock .workspace-tabs .workspace-tab-header-container-inner {
+        box-shadow: var(--shadow-glass-border),
+            0 1px 12px rgb(0 0 0 / 4.5%),
+            0 4px 23px rgb(0 0 0 / 2.4%);
+    }
+}
+
+
+body.glassive-sidebar-tab-header {
+
 // ================================================================
 // Sidebar Top Header — left/right sidedock tab-header pill bar,
 // secondary-split pinned tabs, single-tab stacked split layout,
@@ -41,7 +54,7 @@
 }
 
 // 增加一点点空间占用
-.workspace-split.mod-right-split {
+.workspace-split.mod-sidedock {
     .workspace-tab-header-container::after {
         content: '';
         display: block;
@@ -138,9 +151,6 @@
             max-width: unset;
             width: auto;
         }
-
-        
-
     }
 
     .nav-buttons-container {
@@ -158,16 +168,5 @@
     }
 }
 
-// 4. Sidebar nav-header search input -----------------------------
 
-.nav-header {
-    .search-input-container input {
-        background-color: $background-modifier-hover-exsubtle;
-        animation: none;
-        box-shadow: none;
-    }
-
-    .nav-buttons-container {
-        align-items: center;
-    }
 }

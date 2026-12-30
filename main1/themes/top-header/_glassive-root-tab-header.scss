@@ -1,0 +1,94 @@
+
+@use '../../abstracts' as *; 
+
+
+
+
+body.glassive-main-tab-bar .workspace-split.mod-root .workspace-tab-header-container {
+    .workspace-tab-header-container-inner {
+        flex-grow: 1;
+        background-color: var(--color-base-25);
+        // background-color: $background-modifier-hover;
+        border-radius: 99px;
+        height: 32px;
+        // padding: 2px;
+        padding: 0;
+        gap: 3px;
+        // margin-right: 4px;
+        margin: 5px 0 0;
+    }
+
+    .workspace-tab-header {
+        padding: 0 12px;
+        padding: 0;
+        border-radius: 99px;
+        corner-shape: unset;
+        overflow: hidden;
+
+        --tab-max-width: none;
+
+
+        &.is-active {
+            padding: 1px;
+
+            --tab-text-color-focused-active: var(--mono-100);
+        }
+
+        &.is-active .workspace-tab-header-inner {
+            background-color: var(--card-background);
+            box-shadow: var(--shadow-glass-border);
+            border-radius: 99px;
+            corner-shape: unset;
+        }
+    }
+
+    .workspace-tab-header-inner {
+        flex-grow: 1;
+        padding: 0 16px;
+        background-color: unset;
+        box-shadow: unset;
+        width: fit-content;
+        &:hover {background-color: $background-modifier-hover;}
+    }
+
+
+    .workspace-tab-header-inner-title {
+        flex-grow: 0;
+        width: auto;
+        mask-image: unset;
+        text-overflow: ellipsis;
+    }
+
+    .workspace-tab-header-inner-close-button {
+        position: absolute;
+        z-index: 2;
+        inset: auto 6px auto auto;
+        border-radius: 99px;
+        corner-shape: unset;
+        color: $text-muted;
+
+        --icon-size: 14px;
+        &:hover {background: $background-modifier-hover-strong;}
+    }
+
+    .workspace-tab-header-new-tab {
+        margin-left: 4px;
+
+        .clickable-icon {
+            border-radius: 99px;
+            corner-shape: unset;
+        }
+    }
+
+}
+
+
+
+body.hide-main-new-tab-icon .mod-root .workspace-tab-header-new-tab {
+    display: none;
+}
+
+
+body.show-tab-bar-icon .workspace .mod-root .workspace-tab-header:is([data-type="markdown"], [data-type="empty"]) .workspace-tab-header-inner-icon  {
+    display: flex;
+}

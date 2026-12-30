@@ -244,9 +244,6 @@ settings:
             -
                 label: Brown
                 value: theme-glassive-accent-brown
-            -
-                label: Black
-                value: theme-glassive-accent-black
 
     - 
         id: interface
@@ -256,35 +253,11 @@ settings:
         level: 1
         collapsed: false
     -   
-        id: nav-item-size-smaller
-        title: small nav item size
-        title.zh: 更小的导航项尺寸
-        description: Use smaller button sizes in navigation areas such as the file explorer and outline.
-        description.zh: 使用更小的导航按钮尺寸，例如文件浏览器和大纲中的按钮。
-        type: class-toggle
-        default: false
-    -   
         id: glassive-left-sidebar-background
         title: Left sidebar background color
         title.zh: 左侧边栏背景色
         description: Add a background color to the left sidebar.
         description.zh: 给左侧边栏增加背景颜色。
-        type: class-toggle
-        default: true
-    -
-        id: vault-switcher-no-grow-narrow
-        title: Auto-switch vault name style
-        title.zh: 自动切换仓库名的样式
-        description: The vault name in the bottom-left corner adapts its style automatically as the left sidebar width changes.
-        description.zh: 左下角仓库名的样式会随着左侧栏的宽度变化自动调整。
-        type: class-toggle
-        default: true
-    -
-        id: glassive-top-bar
-        title: Glassive top bar (experimental)
-        title.zh: Glassive 顶部栏（测试版）
-        description: Frosted-glass top bar that blurs content scrolling behind it.
-        description.zh: 顶部栏使用毛玻璃效果；向上滚动内容时，内容会从顶部栏后方模糊穿过。
         type: class-toggle
         default: true
     -
@@ -297,12 +270,19 @@ settings:
         default: false
     -
         id: glassive-community-page
-        title: New plugin/theme page
-        title.zh: 全新的插件和主题界面
-        description: 
-        description.zh: 
+        title: Community detail card
+        title.zh: 卡片式社区详情
+        description: Open community plugin and theme details as a floating card.
+        description.zh: 浏览社区插件与主题时，以浮层卡片形式打开详情。
         type: class-toggle
         default: true
+    -
+        id: tab-bar
+        title: Tab bar
+        title.zh: 标签栏
+        type: heading
+        level: 1
+        collapsed: false
     -
         id: glassive-bases-header-auto-collapse
         title: Auto-collapse Bases header
@@ -311,6 +291,38 @@ settings:
         description.zh: 自动折叠 Bases 视图的顶部栏，以节省垂直空间。
         type: class-toggle
         default: false
+    -
+        id: glassive-main-tab-bar
+        title: Glassive main tab bar
+        title.zh: Glassive 主区域标签栏
+        description: Use a rounded segmented-pill style for the main workspace tab bar.
+        description.zh: 为主工作区标签栏启用圆角分段胶囊样式。
+        type: class-toggle
+        default: true
+    -
+        id: glassive-sidebar-tab-header
+        title: Glassive sidebar tab bar
+        title.zh: Glassive 侧边栏标签栏
+        description: Use a floating pill style for the left and right sidebar tab bars.
+        description.zh: 为左右侧边栏标签栏启用悬浮胶囊样式。
+        type: class-toggle
+        default: true
+    -
+        id: hide-main-new-tab-icon
+        title: Hide new tab button
+        title.zh: 隐藏新建标签页按钮
+        description: Hide the "+" new tab button in the main workspace tab bar.
+        description.zh: 隐藏主工作区标签栏中的新建标签页（+）按钮。
+        type: class-toggle
+        default: false
+    -
+        id: show-tab-bar-icon
+        title: Show tab icons
+        title.zh: 显示标签页图标
+        description: Show icons on Markdown and empty tabs in the main workspace tab bar.
+        description.zh: 在主工作区标签栏中显示 Markdown 与空白标签页的图标。
+        type: class-toggle
+        default: true
     -
         id: animation
         title: Animation
@@ -328,6 +340,28 @@ settings:
         description.zh: 当 popover 进入编辑状态时，展示展开过渡动画。
         type: class-toggle
         default: false
+    -
+        id: experimental
+        title: Experimental
+        title.zh: 实验性功能
+        type: heading
+        level: 1
+        collapsed: false
+    -
+        id: experimental-warning
+        title: ""
+        description: '<span class="mod-warning">Experimental features may cause layout issues. Turn them off if anything looks broken.</span>'
+        description.zh: '<span class="mod-warning">以下为实验性功能，可能会导致布局混乱。如遇显示异常，请关闭对应开关。</span>'
+        type: info-text
+        markdown: true
+    -
+        id: glassive-top-bar
+        title: Glassive tab bar
+        title.zh: Glassive 标签栏
+        description: Frosted-glass tab bar that blurs content scrolling behind it.
+        description.zh: 标签栏使用毛玻璃效果；向上滚动内容时，内容会从标签栏后方模糊穿过。
+        type: class-toggle
+        default: true
  */
 .is-focused {
   --liquid-sidebar-background-image:
@@ -5911,14 +5945,14 @@ body {
   box-shadow: var(--glass-shadow-inset-for-control), 0 1px 12px rgb(0 0 0 / 6.5%), 0 4px 23px rgb(0 0 0 / 3.4%);
 }
 
-.workspace .mod-root .workspace-tab-header.mod-active .workspace-tab-header-inner-close-button {
+.workspace .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-close-button {
   position: absolute;
   z-index: 2;
   inset: auto 6px auto auto;
   background: linear-gradient(to right, color-mix(in oklch, var(--card-background) 60%, transparent) 0, color-mix(in oklch, var(--card-background) 95%, transparent) 5px, color-mix(in oklch, var(--card-background) 95%, transparent));
 }
 
-.workspace .mod-root .workspace-tab-header.mod-active .workspace-tab-header-inner-close-button:hover {
+.workspace .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-close-button:hover {
   background: var(--color-base-30);
 }
 
@@ -5955,11 +5989,15 @@ body {
   border-top: 1px solid color-mix(in oklch, var(--mono-100) 7%, transparent);
 }
 
-.workspace-split.mod-sidedock .workspace-tabs .workspace-tab-header-container {
+body.glassive-sidebar-tab-header.glassive-main-tab-bar .workspace-split.mod-sidedock .workspace-tabs .workspace-tab-header-container-inner {
+  box-shadow: var(--shadow-glass-border), 0 1px 12px rgb(0 0 0 / 4.5%), 0 4px 23px rgb(0 0 0 / 2.4%);
+}
+
+body.glassive-sidebar-tab-header .workspace-split.mod-sidedock .workspace-tabs .workspace-tab-header-container {
   background-color: transparent;
 }
 
-.workspace-split.mod-sidedock .workspace-tabs .workspace-tab-header-container-inner {
+body.glassive-sidebar-tab-header .workspace-split.mod-sidedock .workspace-tabs .workspace-tab-header-container-inner {
   corner-shape: unset;
   border-radius: 99px;
   background: var(--glassive-control-background);
@@ -5969,64 +6007,64 @@ body {
   width: fit-content;
 }
 
-.workspace-split.mod-sidedock .workspace-tabs .workspace-tab-header-container-inner .workspace-tab-header {
+body.glassive-sidebar-tab-header .workspace-split.mod-sidedock .workspace-tabs .workspace-tab-header-container-inner .workspace-tab-header {
   max-width: 92px;
   width: 92px;
   flex-grow: 1;
 }
 
-.workspace-split.mod-sidedock .workspace-tabs .workspace-tab-header-container-inner {
+body.glassive-sidebar-tab-header .workspace-split.mod-sidedock .workspace-tabs .workspace-tab-header-container-inner {
   margin: 5px 4px 3px 0;
 }
 
-.workspace-split.mod-sidedock .workspace-tabs.mod-top .workspace-tab-header-container-inner {
+body.glassive-sidebar-tab-header .workspace-split.mod-sidedock .workspace-tabs.mod-top .workspace-tab-header-container-inner {
   margin-left: auto;
   margin-right: auto;
 }
 
-.workspace-split.mod-right-split .workspace-tab-header-container::after {
+body.glassive-sidebar-tab-header .workspace-split.mod-sidedock .workspace-tab-header-container::after {
   content: "";
   display: block;
   width: 12px;
   height: 100%;
 }
 
-.workspace-split.mod-sidedock .workspace-tab-header-container .workspace-tab-header {
+body.glassive-sidebar-tab-header .workspace-split.mod-sidedock .workspace-tab-header-container .workspace-tab-header {
   --icon-color-focused: var(--color-base-100);
   --tab-text-color-focused-active: var(--color-accent-1);
 
   flex-grow: 1;
 }
 
-.workspace-split.mod-sidedock .workspace-tab-header-container .workspace-tab-header:not(.is-active):hover {
+body.glassive-sidebar-tab-header .workspace-split.mod-sidedock .workspace-tab-header-container .workspace-tab-header:not(.is-active):hover {
   box-shadow: unset;
 }
 
-.workspace-split.mod-sidedock .workspace-tab-header-container .workspace-tab-header.is-active {
+body.glassive-sidebar-tab-header .workspace-split.mod-sidedock .workspace-tab-header-container .workspace-tab-header.is-active {
   background-color: color-mix(in oklch, var(--mono-100) 7.5%, transparent);
   border-radius: 99px;
   corner-shape: unset;
 }
 
-.workspace-split.mod-sidedock .workspace-tab-header-container .workspace-tab-header:active .workspace-tab-header-inner {
+body.glassive-sidebar-tab-header .workspace-split.mod-sidedock .workspace-tab-header-container .workspace-tab-header:active .workspace-tab-header-inner {
   background-color: color-mix(in oklch, var(--mono-100) 12%, transparent);
 }
 
-.workspace-split.mod-sidedock .workspace-tab-header-container .workspace-tab-header-inner {
+body.glassive-sidebar-tab-header .workspace-split.mod-sidedock .workspace-tab-header-container .workspace-tab-header-inner {
   border-radius: 99px;
   corner-shape: unset;
 }
 
-.workspace-split.mod-sidedock .workspace-tab-header-container .workspace-tab-header-inner svg.svg-icon {
+body.glassive-sidebar-tab-header .workspace-split.mod-sidedock .workspace-tab-header-container .workspace-tab-header-inner svg.svg-icon {
   color: var(--color-base-100);
 }
 
-.mod-secondary-split .workspace-tab-header-container .workspace-tab-header:has(.mod-pinned) {
+body.glassive-sidebar-tab-header .mod-secondary-split .workspace-tab-header-container .workspace-tab-header:has(.mod-pinned) {
   order: 1;
   margin-left: 2px;
 }
 
-.mod-secondary-split .workspace-tab-header-container .workspace-tab-header:has(.mod-pinned)::before {
+body.glassive-sidebar-tab-header .mod-secondary-split .workspace-tab-header-container .workspace-tab-header:has(.mod-pinned)::before {
   all: unset;
   content: "";
   display: block;
@@ -6035,61 +6073,57 @@ body {
   border-left: 1px solid color-mix(in oklch, var(--mono-100) 12%, transparent);
 }
 
-:is(.mod-secondary-split .workspace-tab-header-container .workspace-tab-header:has(.mod-pinned):hover, .mod-secondary-split .workspace-tab-header-container .workspace-tab-header:has(.mod-pinned).is-active)::before {
+:is(body.glassive-sidebar-tab-header .mod-secondary-split .workspace-tab-header-container .workspace-tab-header:has(.mod-pinned):hover, body.glassive-sidebar-tab-header .mod-secondary-split .workspace-tab-header-container .workspace-tab-header:has(.mod-pinned).is-active)::before {
   display: none;
 }
 
-.mod-secondary-split .workspace-tab-header-container .workspace-tab-header-status-icon.mod-pinned {
+body.glassive-sidebar-tab-header .mod-secondary-split .workspace-tab-header-container .workspace-tab-header-status-icon.mod-pinned {
   pointer-events: none;
 }
 
-.workspace-split.mod-sidedock .workspace-tabs + .workspace-tabs:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-tab-header-container {
+body.glassive-sidebar-tab-header .workspace-split.mod-sidedock .workspace-tabs + .workspace-tabs:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-tab-header-container {
   border-bottom: unset;
   position: absolute;
   z-index: 2;
   width: auto;
 }
 
-.workspace-split.mod-sidedock .workspace-tabs + .workspace-tabs:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-tab-header-container .workspace-tab-header-inner {
+body.glassive-sidebar-tab-header .workspace-split.mod-sidedock .workspace-tabs + .workspace-tabs:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-tab-header-container .workspace-tab-header-inner {
   --sidebar-tab-text-display: block;
 
   gap: 6px;
   color: var(--color-base-100);
 }
 
-.workspace-split.mod-sidedock .workspace-tabs + .workspace-tabs:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-tab-header-container .workspace-tab-header.is-active {
+body.glassive-sidebar-tab-header .workspace-split.mod-sidedock .workspace-tabs + .workspace-tabs:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-tab-header-container .workspace-tab-header.is-active {
   background-color: unset;
   max-width: unset;
   width: auto;
 }
 
-.workspace-split.mod-sidedock .workspace-tabs + .workspace-tabs:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .nav-buttons-container {
+body.glassive-sidebar-tab-header .workspace-split.mod-sidedock .workspace-tabs + .workspace-tabs:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .nav-buttons-container {
   justify-content: flex-end;
   min-height: 32px;
 }
 
-.workspace-split.mod-sidedock .workspace-tabs + .workspace-tabs:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-leaf-content[data-type="markdown"] .cm-scroller,
-.workspace-split.mod-sidedock .workspace-tabs + .workspace-tabs:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-leaf-content[data-type="markdown"] .markdown-preview-view {
+body.glassive-sidebar-tab-header .workspace-split.mod-sidedock .workspace-tabs + .workspace-tabs:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-leaf-content[data-type="markdown"] .cm-scroller,
+body.glassive-sidebar-tab-header .workspace-split.mod-sidedock .workspace-tabs + .workspace-tabs:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-leaf-content[data-type="markdown"] .markdown-preview-view {
   padding-top: calc(var(--header-height) + 8px);
 }
 
-.workspace-split.mod-sidedock .workspace-tabs + .workspace-tabs:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-leaf-content[data-type="markdown"] .cm-scroller .inline-title:not([data-level]),
-.workspace-split.mod-sidedock .workspace-tabs + .workspace-tabs:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-leaf-content[data-type="markdown"] .markdown-preview-view .inline-title:not([data-level]) {
+body.glassive-sidebar-tab-header .workspace-split.mod-sidedock .workspace-tabs + .workspace-tabs:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-leaf-content[data-type="markdown"] .cm-scroller .inline-title:not([data-level]),
+body.glassive-sidebar-tab-header .workspace-split.mod-sidedock .workspace-tabs + .workspace-tabs:has(> .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:only-child) .workspace-leaf-content[data-type="markdown"] .markdown-preview-view .inline-title:not([data-level]) {
   display: none;
+}
+
+.view-header {
+  padding: 0 8px;
 }
 
 .nav-header .search-input-container input {
   background-color: color-mix(in oklch, var(--mono-100) 3.5%, transparent);
   animation: none;
   box-shadow: none;
-}
-
-.nav-header .nav-buttons-container {
-  align-items: center;
-}
-
-.view-header {
-  padding: 0 8px;
 }
 
 .nav-header {
@@ -6103,6 +6137,10 @@ body {
 
 .nav-header .nav-action-button[aria-label*="search" i] {
   order: 1;
+}
+
+.nav-header .nav-buttons-container {
+  align-items: center;
 }
 
 .nav-header .nav-buttons-container,
@@ -6698,6 +6736,91 @@ body.glassive-top-bar .workspace-leaf:not([style*="display: none"]) > .workspace
 
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgb(0 0 0 / 30%) calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height) - 18px), black calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height)), black 100%);
           mask-image: linear-gradient(to bottom, transparent 0, rgb(0 0 0 / 30%) calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height) - 18px), black calc(var(--glass-tab-bar-height) + var(--glass-view-header-height) + var(--glass-nav-header-height) + var(--glass-extra-height)), black 100%);
+}
+
+body.glassive-main-tab-bar .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header-container-inner {
+  flex-grow: 1;
+  background-color: var(--color-base-25);
+  border-radius: 99px;
+  height: 32px;
+  padding: 0;
+  gap: 3px;
+  margin: 5px 0 0;
+}
+
+body.glassive-main-tab-bar .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header {
+  padding: 0 12px;
+  padding: 0;
+  border-radius: 99px;
+  corner-shape: unset;
+  overflow: hidden;
+
+  --tab-max-width: none;
+}
+
+body.glassive-main-tab-bar .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header.is-active {
+  padding: 1px;
+
+  --tab-text-color-focused-active: var(--mono-100);
+}
+
+body.glassive-main-tab-bar .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner {
+  background-color: var(--card-background);
+  box-shadow: var(--shadow-glass-border);
+  border-radius: 99px;
+  corner-shape: unset;
+}
+
+body.glassive-main-tab-bar .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header-inner {
+  flex-grow: 1;
+  padding: 0 16px;
+  background-color: unset;
+  box-shadow: unset;
+  width: fit-content;
+}
+
+body.glassive-main-tab-bar .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header-inner:hover {
+  background-color: color-mix(in oklch, var(--mono-100) 7.5%, transparent);
+}
+
+body.glassive-main-tab-bar .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header-inner-title {
+  flex-grow: 0;
+  width: auto;
+  -webkit-mask-image: unset;
+          mask-image: unset;
+  text-overflow: ellipsis;
+}
+
+body.glassive-main-tab-bar .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header-inner-close-button {
+  position: absolute;
+  z-index: 2;
+  inset: auto 6px auto auto;
+  border-radius: 99px;
+  corner-shape: unset;
+  color: rgb(var(--mono-rgb-100), 55%);
+
+  --icon-size: 14px;
+}
+
+body.glassive-main-tab-bar .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header-inner-close-button:hover {
+  background: color-mix(in oklch, var(--mono-100) 12%, transparent);
+}
+
+body.glassive-main-tab-bar .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header-new-tab {
+  margin-left: 4px;
+}
+
+body.glassive-main-tab-bar .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header-new-tab .clickable-icon {
+  border-radius: 99px;
+  corner-shape: unset;
+}
+
+body.hide-main-new-tab-icon .mod-root .workspace-tab-header-new-tab {
+  display: none;
+}
+
+body.show-tab-bar-icon .workspace .mod-root .workspace-tab-header:is([data-type="markdown"], [data-type="empty"]) .workspace-tab-header-inner-icon {
+  display: flex;
 }
 
 .mod-root .workspace-split.mod-horizontal > * > .workspace-leaf-resize-handle,

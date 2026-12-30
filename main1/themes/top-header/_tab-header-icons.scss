@@ -15,6 +15,16 @@ $icon-book-open: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/
 
 
 .nav-header {
+    .search-input-container input {
+        background-color: $background-modifier-hover-exsubtle;
+        animation: none;
+        box-shadow: none;
+    }
+
+
+}
+
+.nav-header {
     padding: 6px 0 4px;
     margin: 0 16px;
     height: var(--view-header-height);
@@ -24,6 +34,10 @@ $icon-book-open: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/
 
     .nav-action-button[aria-label*="search" i] {
         order: 1;
+    }
+
+    .nav-buttons-container {
+        align-items: center;
     }
 }
 

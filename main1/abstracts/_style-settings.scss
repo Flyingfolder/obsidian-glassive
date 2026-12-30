@@ -62,9 +62,6 @@ settings:
             -
                 label: Brown
                 value: theme-glassive-accent-brown
-            -
-                label: Black
-                value: theme-glassive-accent-black
 
     - 
         id: interface
@@ -74,35 +71,11 @@ settings:
         level: 1
         collapsed: false
     -   
-        id: nav-item-size-smaller
-        title: small nav item size
-        title.zh: 更小的导航项尺寸
-        description: Use smaller button sizes in navigation areas such as the file explorer and outline.
-        description.zh: 使用更小的导航按钮尺寸，例如文件浏览器和大纲中的按钮。
-        type: class-toggle
-        default: false
-    -   
         id: glassive-left-sidebar-background
         title: Left sidebar background color
         title.zh: 左侧边栏背景色
         description: Add a background color to the left sidebar.
         description.zh: 给左侧边栏增加背景颜色。
-        type: class-toggle
-        default: true
-    -
-        id: vault-switcher-no-grow-narrow
-        title: Auto-switch vault name style
-        title.zh: 自动切换仓库名的样式
-        description: The vault name in the bottom-left corner adapts its style automatically as the left sidebar width changes.
-        description.zh: 左下角仓库名的样式会随着左侧栏的宽度变化自动调整。
-        type: class-toggle
-        default: true
-    -
-        id: glassive-top-bar
-        title: Glassive top bar (experimental)
-        title.zh: Glassive 顶部栏（测试版）
-        description: Frosted-glass top bar that blurs content scrolling behind it.
-        description.zh: 顶部栏使用毛玻璃效果；向上滚动内容时，内容会从顶部栏后方模糊穿过。
         type: class-toggle
         default: true
     -
@@ -115,12 +88,19 @@ settings:
         default: false
     -
         id: glassive-community-page
-        title: New plugin/theme page
-        title.zh: 全新的插件和主题界面
-        description: 
-        description.zh: 
+        title: Community detail card
+        title.zh: 卡片式社区详情
+        description: Open community plugin and theme details as a floating card.
+        description.zh: 浏览社区插件与主题时，以浮层卡片形式打开详情。
         type: class-toggle
         default: true
+    -
+        id: tab-bar
+        title: Tab bar
+        title.zh: 标签栏
+        type: heading
+        level: 1
+        collapsed: false
     -
         id: glassive-bases-header-auto-collapse
         title: Auto-collapse Bases header
@@ -129,6 +109,38 @@ settings:
         description.zh: 自动折叠 Bases 视图的顶部栏，以节省垂直空间。
         type: class-toggle
         default: false
+    -
+        id: glassive-main-tab-bar
+        title: Glassive main tab bar
+        title.zh: Glassive 主区域标签栏
+        description: Use a rounded segmented-pill style for the main workspace tab bar.
+        description.zh: 为主工作区标签栏启用圆角分段胶囊样式。
+        type: class-toggle
+        default: true
+    -
+        id: glassive-sidebar-tab-header
+        title: Glassive sidebar tab bar
+        title.zh: Glassive 侧边栏标签栏
+        description: Use a floating pill style for the left and right sidebar tab bars.
+        description.zh: 为左右侧边栏标签栏启用悬浮胶囊样式。
+        type: class-toggle
+        default: true
+    -
+        id: hide-main-new-tab-icon
+        title: Hide new tab button
+        title.zh: 隐藏新建标签页按钮
+        description: Hide the "+" new tab button in the main workspace tab bar.
+        description.zh: 隐藏主工作区标签栏中的新建标签页（+）按钮。
+        type: class-toggle
+        default: false
+    -
+        id: show-tab-bar-icon
+        title: Show tab icons
+        title.zh: 显示标签页图标
+        description: Show icons on Markdown and empty tabs in the main workspace tab bar.
+        description.zh: 在主工作区标签栏中显示 Markdown 与空白标签页的图标。
+        type: class-toggle
+        default: true
     -
         id: animation
         title: Animation
@@ -146,4 +158,26 @@ settings:
         description.zh: 当 popover 进入编辑状态时，展示展开过渡动画。
         type: class-toggle
         default: false
+    -
+        id: experimental
+        title: Experimental
+        title.zh: 实验性功能
+        type: heading
+        level: 1
+        collapsed: false
+    -
+        id: experimental-warning
+        title: ""
+        description: '<span class="mod-warning">Experimental features may cause layout issues. Turn them off if anything looks broken.</span>'
+        description.zh: '<span class="mod-warning">以下为实验性功能，可能会导致布局混乱。如遇显示异常，请关闭对应开关。</span>'
+        type: info-text
+        markdown: true
+    -
+        id: glassive-top-bar
+        title: Glassive tab bar
+        title.zh: Glassive 标签栏
+        description: Frosted-glass tab bar that blurs content scrolling behind it.
+        description.zh: 标签栏使用毛玻璃效果；向上滚动内容时，内容会从标签栏后方模糊穿过。
+        type: class-toggle
+        default: true
  */     
